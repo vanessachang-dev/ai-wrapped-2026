@@ -27,8 +27,8 @@ A Spotify Wrapped-style **17-card interactive year-in-review** built from your l
 ## Quick Start (Standalone)
 
 ```bash
-git clone https://github.com/<your-username>/ai-wrapped.git
-cd ai-wrapped
+git clone https://github.com/vanessachang-dev/ai-wrapped-2026.git
+cd ai-wrapped-2026
 npm install
 
 # Preview immediately with fictional demo data:
@@ -67,7 +67,7 @@ This repository ships as a **multi-harness bundle**—one repo works everywhere:
 
 ### Option 1: Cross-Agent Skill (Claude Code, Codex, Antigravity, Cursor)
 ```bash
-npx skills add <your-username>/ai-wrapped
+npx skills add vanessachang-dev/ai-wrapped-2026
 ```
 Then simply ask your agent: *"Generate my 2026 AI Wrapped."*
 

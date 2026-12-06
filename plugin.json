@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Generate a Spotify Wrapped-style 17-card interactive year-in-review from your local Claude Code and Codex logs—complete with beat-synced Web Audio, Reel auto-play, Story Share PNGs, and a Safe-to-Share privacy mode.",
   "logo": "assets/logo.svg",
+  "repository": "https://github.com/vanessachang-dev/ai-wrapped-2026",
   "suggestedPrompts": [
     "Generate my 2026 AI Wrapped from my local Claude Code and Codex logs",
     "Preview my AI Wrapped stats and let me review project aliases before building",
