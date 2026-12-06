@@ -11,13 +11,16 @@ import {
   X,
   AlertCircle,
   Lock,
+  Flame,
 } from 'lucide-react';
-import { WrappedData } from '../types/wrapped';
+import { WrappedData, WrappedVibe } from '../types/wrapped';
 import { parseExportFiles } from '../utils/parseWebExports';
 
 interface ImportModalProps {
   open: boolean;
   hasCustomData: boolean;
+  vibe: WrappedVibe;
+  onChangeVibe: (vibe: WrappedVibe) => void;
   onClose: () => void;
   onLoaded: (data: WrappedData, summary: { sources: string[]; prompts: number }) => void;
   onTryDemo: () => void;
@@ -30,6 +33,8 @@ interface ImportModalProps {
 export const ImportModal: React.FC<ImportModalProps> = ({
   open,
   hasCustomData,
+  vibe,
+  onChangeVibe,
   onClose,
   onLoaded,
   onTryDemo,
@@ -292,16 +297,50 @@ export const ImportModal: React.FC<ImportModalProps> = ({
               </div>
             )}
 
+            {/* Edition Vibe Picker: Classic vs Roasted */}
+            <div className="mt-3.5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/12 bg-black/40 p-1">
+              <button
+                type="button"
+                onClick={() => onChangeVibe('classic')}
+                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-[11px] font-extrabold uppercase tracking-wider transition ${
+                  vibe === 'classic'
+                    ? 'bg-[#1DB954] text-black'
+                    : 'text-white/65 hover:text-white'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Classic Wrapped
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeVibe('roast')}
+                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-[11px] font-extrabold uppercase tracking-wider transition ${
+                  vibe === 'roast'
+                    ? 'bg-[#FF3B00] text-white'
+                    : 'text-white/65 hover:text-white'
+                }`}
+              >
+                <Flame className="h-3.5 w-3.5" /> Roast Me
+              </button>
+            </div>
+
             {/* Primary CTA Buttons */}
-            <div className="mt-4 space-y-2">
+            <div className="mt-3 space-y-2">
               <button
                 type="button"
                 disabled={selectedFiles.length === 0 || loading}
                 onClick={handleGenerate}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D9FF00] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-black transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+                className={`flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-wider transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
+                  vibe === 'roast'
+                    ? 'bg-[#FF3B00] text-white'
+                    : 'bg-[#D9FF00] text-black'
+                }`}
               >
-                <Sparkles className="h-4 w-4" />
-                {loading ? 'Analyzing Your Year Locally...' : 'Generate My AI Wrapped'}
+                {vibe === 'roast' ? <Flame className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+                {loading
+                  ? 'Analyzing Your Year Locally...'
+                  : vibe === 'roast'
+                    ? 'Generate My AI Roast'
+                    : 'Generate My AI Wrapped'}
               </button>
 
               <button

@@ -57,8 +57,10 @@ npm run dev
 ## What's Inside (17 Cards + 3-Tab Thermal Receipts)
 
 - **Spotify Wrapped 2025/2026 Aesthetic:** Audio-reactive topographic contours, risograph grain, bold colorways, kinetic odometers, and 118 BPM beat-synced Web Audio groove.
-- **17 Bespoke Cards:** Title Drop · Intro Track · Scale & Novels Written · Unbroken Streak Heatmap · Interactive Quiz · Top 5 Models · Monthly Platform Sprint · Top 5 Projects/Themes · Under the Hood · 24h Peak Clock · **The Heat Index** (Praise vs. Frustration pull-quotes) · **Prompt Evolution** (Q1→Q4 arc, Taste vs. Plumbing, Learning Curve) · **Vibe-Coder Flex** (Leverage, Ship vs. Scratch, 1-Word Approvals) · Prompt DNA · Wildest Day · AI Archetype + Flippable 3D Book · 4-Colorway Share Card.
-- **3-Tab Receipts Drawer:** Monthly ledger, **Rubber Duck vs. Shipyard** session split, and full **Frustration/Praise Triggers & 6 Prompt Categories**.
+- **12-Card Tight Cut (~38s Reel) + Built-in 🔥 Roasted Edition (`?vibe=roast`):**
+  1. **Title Drop** · 2. **The Scale** · 3. **Unbroken Streak** · 4. **Top Companion Quiz** · 5. **Platform Sprint** · 6. **Top 5 Projects/Themes** · 7. **Agent Army & Firepower** · 8. **24h Peak Clock** · 9. **The Heat Index** (Praise vs. Frustration pull-quotes) · 10. **Evolution × Vibe-Coder Flex** (Q1→Q4 depth climb, AI Leverage, Ship Bias, 1-Word Commands, Learning Curve) · 11. **Archetype + Flippable 3D Book** · 12. **4-Colorway Share Card**.
+- **Classic ↔ 🔥 Roasted Switcher:** Flip live between Classic Spotify Wrapped and an unhinged comedy Roast Edition (`?vibe=roast` or `?vibe=roast&reel=1`)—full savage comedian energy in Personal Mode and sharp PG-13 snark in Safe-to-Share Mode.
+- **3-Tab Receipts Drawer:** Monthly ledger, **Rubber Duck vs. Shipyard + Deep Cuts Archive** (First Prompt, Top 5 Models, Wildest Day, Voice DNA), and full **Frustration/Praise Triggers & 6 Prompt Categories**.
 - **Privacy First:** Run `npm run build:public` before publishing your own Wrapped online—it physically strips all `personal` strings and masks profanity into `dist-public/` while keeping your local `wrapped-data.json` untouched and gitignored.
 
 ## License

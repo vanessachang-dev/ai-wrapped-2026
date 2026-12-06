@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Flame, Sparkles, TrendingUp, GraduationCap, Zap, Rocket, Quote } from 'lucide-react';
-import { PrivacyMode, WrappedData } from '../../types/wrapped';
+import { PrivacyMode, WrappedData, WrappedVibe } from '../../types/wrapped';
+import { buildRoastDeck } from '../../utils/roastCopy';
 import { CountUp } from '../CountUp';
 import { EyebrowPill } from '../StickerBadge';
 
@@ -10,13 +11,16 @@ const SPRING = { type: 'spring' as const, stiffness: 250, damping: 23 };
 interface DirectorCutProps {
   data: WrappedData;
   mode: PrivacyMode;
+  vibe?: WrappedVibe;
 }
 
 /* ============================================================================
  * CARD 11 — THE HEAT INDEX (WHO TOOK THE MOST HEAT + PULL-QUOTE KEYWORDS)
  * ========================================================================== */
-export const Card11HeatIndex: React.FC<DirectorCutProps> = ({ data, mode }) => {
+export const Card11HeatIndex: React.FC<DirectorCutProps> = ({ data, mode, vibe = 'classic' }) => {
   const h = data.card_heatIndex;
+  const isRoast = vibe === 'roast';
+  const roast = isRoast ? buildRoastDeck(data, mode).card09_heat : null;
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-white">
@@ -25,9 +29,9 @@ export const Card11HeatIndex: React.FC<DirectorCutProps> = ({ data, mode }) => {
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center justify-between"
       >
-        <EyebrowPill bg="rgba(255, 70, 50, 0.24)" color="#FF8A7A">
+        <EyebrowPill bg="rgba(255, 70, 50, 0.24)" color={isRoast ? '#FFE600' : '#FF8A7A'}>
           <Flame className="h-3.5 w-3.5" />
-          {h.eyebrow}
+          {isRoast ? roast!.eyebrow : h.eyebrow}
         </EyebrowPill>
         <span className="rounded-full bg-[#FFE047] px-2.5 py-0.5 font-mono-tabular text-[10px] font-extrabold uppercase text-[#111]">
           PEAK HEAT: {h.peakHeatHourLabel}
@@ -38,9 +42,9 @@ export const Card11HeatIndex: React.FC<DirectorCutProps> = ({ data, mode }) => {
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-display text-[25px] font-extrabold leading-[1.0] tracking-[-0.03em]"
+          className="font-display text-[23px] font-extrabold leading-[1.02] tracking-[-0.03em]"
         >
-          {h.headline}
+          {isRoast ? roast!.headline : h.headline}
         </motion.h2>
 
         {/* Ranked Heat Scoreboard */}
@@ -157,12 +161,13 @@ export const Card11HeatIndex: React.FC<DirectorCutProps> = ({ data, mode }) => {
           transition={{ delay: 0.68 }}
           className="mt-3 rounded-xl border border-white/15 bg-black/40 px-3.5 py-2 text-[11px] font-semibold leading-snug text-white/85"
         >
-          <span className="font-extrabold text-[#FFE047]">! Energy:</span> {h.exclSplitHeadline}
+          <span className="font-extrabold text-[#FFE047]">! Energy:</span>{' '}
+          {isRoast ? roast!.exclPunchline : h.exclSplitHeadline}
         </motion.div>
       </div>
 
       <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/55">
-        Full frustration &amp; praise ledger inside Receipts
+        {isRoast ? roast!.footer : 'Full frustration & praise ledger inside Receipts'}
       </div>
     </div>
   );

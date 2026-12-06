@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Clock, Mic, Zap, Sparkles, Newspaper } from 'lucide-react';
-import { PrivacyMode, WrappedData } from '../../types/wrapped';
+import { PrivacyMode, WrappedData, WrappedVibe } from '../../types/wrapped';
+import { buildRoastDeck } from '../../utils/roastCopy';
 import { CountUp } from '../CountUp';
 import { EyebrowPill, pickText } from '../StickerBadge';
 
@@ -10,13 +11,16 @@ const SPRING = { type: 'spring' as const, stiffness: 250, damping: 23 };
 interface ActThreeProps {
   data: WrappedData;
   mode: PrivacyMode;
+  vibe?: WrappedVibe;
 }
 
 /* ============================================================================
  * CARD 09 — AGENT ARMY & BUILDER FIREPOWER (BRUTALIST ACID-LIME BENTO)
  * ========================================================================== */
-export const Card09AgentArmy: React.FC<ActThreeProps> = ({ data }) => {
+export const Card09AgentArmy: React.FC<ActThreeProps> = ({ data, mode, vibe = 'classic' }) => {
   const a = data.card09_agentArmy;
+  const isRoast = vibe === 'roast';
+  const roast = isRoast ? buildRoastDeck(data, mode).card07_agentArmy : null;
 
   const stats = [
     { label: 'Shell Commands', val: a.shellCommands, bg: '#121212', fg: '#D4FA00' },
@@ -30,9 +34,9 @@ export const Card09AgentArmy: React.FC<ActThreeProps> = ({ data }) => {
   return (
     <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-[#121212]">
       <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
-        <EyebrowPill bg="#121212" color="#D4FA00">
+        <EyebrowPill bg="#121212" color={isRoast ? '#FFE600' : '#D4FA00'}>
           <Cpu className="h-3.5 w-3.5" />
-          {a.eyebrow}
+          {isRoast ? roast!.eyebrow : a.eyebrow}
         </EyebrowPill>
       </motion.div>
 
@@ -40,9 +44,9 @@ export const Card09AgentArmy: React.FC<ActThreeProps> = ({ data }) => {
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-display text-[22px] font-extrabold leading-[1.03] tracking-[-0.03em]"
+          className="font-display text-[21px] font-extrabold leading-[1.03] tracking-[-0.03em]"
         >
-          {a.headline}
+          {isRoast ? roast!.headline : a.headline}
         </motion.h2>
 
         <div className="mt-3.5 grid grid-cols-2 gap-2">
@@ -73,7 +77,7 @@ export const Card09AgentArmy: React.FC<ActThreeProps> = ({ data }) => {
           className="mt-3 rounded-2xl border-2 border-[#121212] bg-[#121212] p-3 text-white zine-shadow-sm"
         >
           <div className="flex items-center justify-between text-[9.5px] font-extrabold uppercase tracking-[0.13em] text-[#D4FA00]">
-            <span>Codex Celebrity Subagent Squad</span>
+            <span>{isRoast ? roast!.squadTitle : 'Codex Celebrity Subagent Squad'}</span>
             <span className="font-mono-tabular text-white/60">+{a.guardianChecks} guardians</span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -93,7 +97,9 @@ export const Card09AgentArmy: React.FC<ActThreeProps> = ({ data }) => {
       </div>
 
       <div className="text-[10.5px] font-extrabold uppercase tracking-[0.11em] text-[#121212]/70">
-        {a.plansWritten} plans written · {a.webSearches.toLocaleString()} web searches · {a.imagesGenerated} images
+        {isRoast
+          ? roast!.footer
+          : `${a.plansWritten} plans written · ${a.webSearches.toLocaleString()} web searches · ${a.imagesGenerated} images`}
       </div>
     </div>
   );
@@ -102,8 +108,10 @@ export const Card09AgentArmy: React.FC<ActThreeProps> = ({ data }) => {
 /* ============================================================================
  * CARD 10 — PEAK HOURS & LISTENING PLACE (24H RADIAL TOPOGRAPHIC DIAL)
  * ========================================================================== */
-export const Card10PeakHours: React.FC<ActThreeProps> = ({ data }) => {
+export const Card10PeakHours: React.FC<ActThreeProps> = ({ data, mode, vibe = 'classic' }) => {
   const p = data.card10_peakHours;
+  const isRoast = vibe === 'roast';
+  const roast = isRoast ? buildRoastDeck(data, mode).card08_peakHours : null;
   const maxH = Math.max(1, ...p.hourlyPrompts.map((h) => h.count));
   const maxW = Math.max(1, ...p.weekdays.map((w) => w.count));
 
@@ -120,12 +128,15 @@ export const Card10PeakHours: React.FC<ActThreeProps> = ({ data }) => {
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center justify-between"
       >
-        <EyebrowPill bg="rgba(255, 138, 43, 0.22)" color="#FFA552">
+        <EyebrowPill
+          bg={isRoast ? 'rgba(255, 59, 0, 0.25)' : 'rgba(255, 138, 43, 0.22)'}
+          color={isRoast ? '#FFE600' : '#FFA552'}
+        >
           <Clock className="h-3.5 w-3.5" />
-          {p.eyebrow}
+          {isRoast ? roast!.eyebrow : p.eyebrow}
         </EyebrowPill>
         <span className="rounded-full bg-white/12 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80">
-          {p.listeningPlace.vibeTag}
+          {isRoast ? roast!.vibeTag : p.listeningPlace.vibeTag}
         </span>
       </motion.div>
 
@@ -135,10 +146,10 @@ export const Card10PeakHours: React.FC<ActThreeProps> = ({ data }) => {
           animate={{ opacity: 1, y: 0 }}
           className="w-full font-display text-[30px] font-extrabold leading-[0.96] tracking-[-0.04em]"
         >
-          {p.listeningPlace.title}
+          {isRoast ? roast!.title : p.listeningPlace.title}
         </motion.h2>
         <p className="mt-1.5 w-full text-xs leading-snug text-white/75">
-          {p.listeningPlace.subtitle}
+          {isRoast ? roast!.subtitle : p.listeningPlace.subtitle}
         </p>
 
         {/* 24-Hour Radial Clock SVG */}

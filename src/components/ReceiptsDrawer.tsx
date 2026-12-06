@@ -204,6 +204,68 @@ export const ReceiptsDrawer: React.FC<ReceiptsDrawerProps> = ({
                       )}
                     </div>
                   </div>
+
+                  {/* Deep Cuts Archive (stats tucked from the 12-card stage) */}
+                  <div className="rounded-2xl border-2 border-[#121212] bg-white p-3.5 space-y-2.5">
+                    <div className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#D92D20]">
+                      DEEP CUTS ARCHIVE
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                      <div className="rounded-xl bg-[#FAF4E8] p-2.5 border border-[#121212]/12">
+                        <div className="text-[9px] font-extrabold uppercase text-[#121212]/55">First Prompt</div>
+                        <div className="mt-0.5 font-grotesk font-extrabold leading-tight">
+                          {data.card02_firstPrompt.displayDate}
+                        </div>
+                        <div className="font-mono-tabular text-[10px] text-[#121212]/70">
+                          {data.card02_firstPrompt.time} · {data.card02_firstPrompt.platform}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl bg-[#FAF4E8] p-2.5 border border-[#121212]/12">
+                        <div className="text-[9px] font-extrabold uppercase text-[#121212]/55">Wildest Single Day</div>
+                        <div className="mt-0.5 font-grotesk font-extrabold leading-tight">
+                          {data.card12_wildestDay.displayDate}
+                        </div>
+                        <div className="font-mono-tabular text-[10px] text-[#D92D20] font-bold">
+                          {data.card12_wildestDay.totalPrompts} prompts · {data.card12_wildestDay.sessions} sessions
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Top 5 Models Compact List */}
+                    <div className="border-t border-dashed border-[#121212]/15 pt-2">
+                      <div className="text-[9.5px] font-extrabold uppercase tracking-wider text-[#121212]/60 mb-1.5">
+                        Top Models
+                      </div>
+                      <div className="space-y-1">
+                        {data.card06_topModels.models.slice(0, 5).map((m) => (
+                          <div key={m.name} className="flex items-center justify-between text-[11px] font-bold">
+                            <span className="truncate">
+                              <span className="mr-1.5 font-mono-tabular text-[10px] text-[#5B2EFF]">#{m.rank}</span>
+                              {m.displayName}
+                            </span>
+                            <span className="font-mono-tabular text-[10.5px] text-[#121212]/70">
+                              {m.tokensFormatted} ({m.sharePct}%)
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Voice & Prompt DNA */}
+                    <div className="border-t border-dashed border-[#121212]/15 pt-2 text-[11px] font-semibold text-[#121212]/75 space-y-1">
+                      <div>
+                        <strong>#1 Opener:</strong> “{data.card11_quirks.topOpener.phrase}” ({data.card11_quirks.topOpener.count}×) ·{' '}
+                        <strong>Politeness:</strong> {data.card11_quirks.politeness.politeCount}× (nicer to {data.card11_quirks.politeness.nicerTo})
+                      </div>
+                      {data.card11_quirks.voiceDna.cloudCodeCount > 0 && (
+                        <div>
+                          <strong>Voice Tell:</strong> {data.card11_quirks.voiceDna.headline}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )}
 
