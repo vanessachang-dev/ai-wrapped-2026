@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-public/
+.herenow/
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+
+# Never commit personal extracted data!
+src/data/wrapped-data.json

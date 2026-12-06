@@ -1,0 +1,3385 @@
+{
+  "meta": {
+    "year": 2026,
+    "generatedAt": "2026-12-05T18:00:00-08:00",
+    "dateRange": {
+      "start": "2026-01-01",
+      "end": "2026-12-05"
+    },
+    "ownerName": {
+      "personal": "Alex",
+      "safe": "A"
+    },
+    "platforms": [
+      {
+        "name": "Claude Code",
+        "color": "#D97706",
+        "prompts": 6583,
+        "sessions": 612,
+        "tokens": 26600000000,
+        "sharePct": 63.0
+      },
+      {
+        "name": "Codex",
+        "color": "#1ED760",
+        "prompts": 3874,
+        "sessions": 348,
+        "tokens": 8100000000,
+        "sharePct": 37.0
+      }
+    ],
+    "dataNotes": [
+      "Fictional demo dataset illustrating a 12-month dual-platform AI Wrapped build.",
+      "All project names, token totals, and voice metrics represent sample data for previewing the experience."
+    ]
+  },
+  "card01_intro": {
+    "year": 2026,
+    "eyebrow": "2026 AI WRAPPED",
+    "headline": "You didn't just use AI this year. You built with a fleet.",
+    "subline": "10,457 human prompts across Claude Code & Codex \u00b7 34.7B tokens burned."
+  },
+  "card02_firstPrompt": {
+    "date": "2026-01-03",
+    "displayDate": "January 3, 2026",
+    "time": "9:42 PM PST",
+    "platform": "Claude Code",
+    "project": {
+      "personal": "orbit-app",
+      "safe": "SaaS App"
+    },
+    "theme": {
+      "personal": "Late-night webhook cleanup and test scaffolding",
+      "safe": "Opening workspace setup & test suite check"
+    },
+    "footnote": "First Saturday night of the year, already refactoring in the terminal."
+  },
+  "card03_scale": {
+    "totalTokens": 34700000000,
+    "totalTokensFormatted": "34.7B",
+    "claudeTokensFormatted": "26.6B",
+    "codexTokensFormatted": "8.1B",
+    "totalPrompts": 10457,
+    "claudePrompts": 6583,
+    "codexPrompts": 3874,
+    "totalSessions": 960,
+    "totalWords": 1198372,
+    "novelsEquivalent": 15.0,
+    "activeDays": 278,
+    "estimatedHours": 412,
+    "codexTurnHours": 118.4
+  },
+  "card04_streak": {
+    "longestStreakDays": 202,
+    "streakStart": "2026-05-18",
+    "streakEnd": "2026-12-05",
+    "isStillActive": true,
+    "activeDaysTotal": 278,
+    "totalDaysElapsed": 339,
+    "dailyActivity": [
+      {
+        "date": "2026-01-01",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-02",
+        "count": 20,
+        "claude": 20,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-03",
+        "count": 14,
+        "claude": 14,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-04",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-05",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-06",
+        "count": 33,
+        "claude": 33,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-07",
+        "count": 33,
+        "claude": 33,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-08",
+        "count": 28,
+        "claude": 28,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-09",
+        "count": 24,
+        "claude": 24,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-10",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-11",
+        "count": 20,
+        "claude": 20,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-12",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-13",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-14",
+        "count": 31,
+        "claude": 31,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-15",
+        "count": 15,
+        "claude": 15,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-16",
+        "count": 27,
+        "claude": 27,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-17",
+        "count": 7,
+        "claude": 7,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-18",
+        "count": 16,
+        "claude": 16,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-19",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-20",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-21",
+        "count": 18,
+        "claude": 18,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-22",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-23",
+        "count": 6,
+        "claude": 6,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-24",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-25",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-26",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-27",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-28",
+        "count": 22,
+        "claude": 22,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-29",
+        "count": 26,
+        "claude": 26,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-30",
+        "count": 24,
+        "claude": 24,
+        "codex": 0
+      },
+      {
+        "date": "2026-01-31",
+        "count": 7,
+        "claude": 7,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-01",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-02",
+        "count": 32,
+        "claude": 32,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-03",
+        "count": 25,
+        "claude": 25,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-04",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-05",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-06",
+        "count": 39,
+        "claude": 39,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-07",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-08",
+        "count": 2,
+        "claude": 2,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-09",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-10",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-11",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-12",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-13",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-14",
+        "count": 26,
+        "claude": 26,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-15",
+        "count": 7,
+        "claude": 7,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-16",
+        "count": 26,
+        "claude": 26,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-17",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-18",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-19",
+        "count": 23,
+        "claude": 23,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-20",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-21",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-22",
+        "count": 3,
+        "claude": 3,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-23",
+        "count": 15,
+        "claude": 15,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-24",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-25",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-26",
+        "count": 25,
+        "claude": 25,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-27",
+        "count": 30,
+        "claude": 30,
+        "codex": 0
+      },
+      {
+        "date": "2026-02-28",
+        "count": 9,
+        "claude": 9,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-01",
+        "count": 18,
+        "claude": 18,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-02",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-03",
+        "count": 34,
+        "claude": 34,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-04",
+        "count": 7,
+        "claude": 7,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-05",
+        "count": 45,
+        "claude": 45,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-06",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-07",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-08",
+        "count": 7,
+        "claude": 7,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-09",
+        "count": 8,
+        "claude": 8,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-10",
+        "count": 25,
+        "claude": 25,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-11",
+        "count": 24,
+        "claude": 24,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-12",
+        "count": 43,
+        "claude": 43,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-13",
+        "count": 16,
+        "claude": 16,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-14",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-15",
+        "count": 23,
+        "claude": 23,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-16",
+        "count": 12,
+        "claude": 12,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-17",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-18",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-19",
+        "count": 28,
+        "claude": 28,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-20",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-21",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-22",
+        "count": 2,
+        "claude": 2,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-23",
+        "count": 39,
+        "claude": 39,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-24",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-25",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-26",
+        "count": 29,
+        "claude": 29,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-27",
+        "count": 34,
+        "claude": 34,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-28",
+        "count": 2,
+        "claude": 2,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-29",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-30",
+        "count": 21,
+        "claude": 21,
+        "codex": 0
+      },
+      {
+        "date": "2026-03-31",
+        "count": 13,
+        "claude": 13,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-01",
+        "count": 21,
+        "claude": 21,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-02",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-03",
+        "count": 18,
+        "claude": 18,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-04",
+        "count": 2,
+        "claude": 2,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-05",
+        "count": 6,
+        "claude": 6,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-06",
+        "count": 32,
+        "claude": 32,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-07",
+        "count": 27,
+        "claude": 27,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-08",
+        "count": 31,
+        "claude": 31,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-09",
+        "count": 31,
+        "claude": 31,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-10",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-11",
+        "count": 10,
+        "claude": 10,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-12",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-13",
+        "count": 23,
+        "claude": 23,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-14",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-15",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-16",
+        "count": 28,
+        "claude": 28,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-17",
+        "count": 32,
+        "claude": 32,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-18",
+        "count": 19,
+        "claude": 19,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-19",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-20",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-21",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-22",
+        "count": 23,
+        "claude": 23,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-23",
+        "count": 19,
+        "claude": 19,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-24",
+        "count": 24,
+        "claude": 24,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-25",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-26",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-27",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-28",
+        "count": 21,
+        "claude": 21,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-29",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-04-30",
+        "count": 31,
+        "claude": 31,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-01",
+        "count": 28,
+        "claude": 20,
+        "codex": 8
+      },
+      {
+        "date": "2026-05-02",
+        "count": 26,
+        "claude": 26,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-03",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-04",
+        "count": 26,
+        "claude": 26,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-05",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-06",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-07",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-08",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-09",
+        "count": 10,
+        "claude": 7,
+        "codex": 3
+      },
+      {
+        "date": "2026-05-10",
+        "count": 15,
+        "claude": 4,
+        "codex": 11
+      },
+      {
+        "date": "2026-05-11",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-12",
+        "count": 15,
+        "claude": 15,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-13",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-14",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-15",
+        "count": 58,
+        "claude": 46,
+        "codex": 12
+      },
+      {
+        "date": "2026-05-16",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-17",
+        "count": 0,
+        "claude": 0,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-18",
+        "count": 32,
+        "claude": 29,
+        "codex": 3
+      },
+      {
+        "date": "2026-05-19",
+        "count": 35,
+        "claude": 35,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-20",
+        "count": 77,
+        "claude": 59,
+        "codex": 18
+      },
+      {
+        "date": "2026-05-21",
+        "count": 62,
+        "claude": 48,
+        "codex": 14
+      },
+      {
+        "date": "2026-05-22",
+        "count": 32,
+        "claude": 32,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-23",
+        "count": 21,
+        "claude": 21,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-24",
+        "count": 5,
+        "claude": 5,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-25",
+        "count": 24,
+        "claude": 24,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-26",
+        "count": 63,
+        "claude": 47,
+        "codex": 16
+      },
+      {
+        "date": "2026-05-27",
+        "count": 41,
+        "claude": 28,
+        "codex": 13
+      },
+      {
+        "date": "2026-05-28",
+        "count": 50,
+        "claude": 34,
+        "codex": 16
+      },
+      {
+        "date": "2026-05-29",
+        "count": 4,
+        "claude": 4,
+        "codex": 0
+      },
+      {
+        "date": "2026-05-30",
+        "count": 30,
+        "claude": 26,
+        "codex": 4
+      },
+      {
+        "date": "2026-05-31",
+        "count": 24,
+        "claude": 24,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-01",
+        "count": 52,
+        "claude": 50,
+        "codex": 2
+      },
+      {
+        "date": "2026-06-02",
+        "count": 54,
+        "claude": 54,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-03",
+        "count": 76,
+        "claude": 61,
+        "codex": 15
+      },
+      {
+        "date": "2026-06-04",
+        "count": 52,
+        "claude": 41,
+        "codex": 11
+      },
+      {
+        "date": "2026-06-05",
+        "count": 32,
+        "claude": 23,
+        "codex": 9
+      },
+      {
+        "date": "2026-06-06",
+        "count": 19,
+        "claude": 12,
+        "codex": 7
+      },
+      {
+        "date": "2026-06-07",
+        "count": 24,
+        "claude": 24,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-08",
+        "count": 25,
+        "claude": 20,
+        "codex": 5
+      },
+      {
+        "date": "2026-06-09",
+        "count": 51,
+        "claude": 35,
+        "codex": 16
+      },
+      {
+        "date": "2026-06-10",
+        "count": 36,
+        "claude": 29,
+        "codex": 7
+      },
+      {
+        "date": "2026-06-11",
+        "count": 56,
+        "claude": 46,
+        "codex": 10
+      },
+      {
+        "date": "2026-06-12",
+        "count": 22,
+        "claude": 15,
+        "codex": 7
+      },
+      {
+        "date": "2026-06-13",
+        "count": 9,
+        "claude": 4,
+        "codex": 5
+      },
+      {
+        "date": "2026-06-14",
+        "count": 15,
+        "claude": 15,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-15",
+        "count": 44,
+        "claude": 44,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-16",
+        "count": 44,
+        "claude": 33,
+        "codex": 11
+      },
+      {
+        "date": "2026-06-17",
+        "count": 62,
+        "claude": 47,
+        "codex": 15
+      },
+      {
+        "date": "2026-06-18",
+        "count": 29,
+        "claude": 29,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-19",
+        "count": 43,
+        "claude": 38,
+        "codex": 5
+      },
+      {
+        "date": "2026-06-20",
+        "count": 31,
+        "claude": 31,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-21",
+        "count": 28,
+        "claude": 27,
+        "codex": 1
+      },
+      {
+        "date": "2026-06-22",
+        "count": 27,
+        "claude": 27,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-23",
+        "count": 64,
+        "claude": 64,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-24",
+        "count": 17,
+        "claude": 17,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-25",
+        "count": 72,
+        "claude": 61,
+        "codex": 11
+      },
+      {
+        "date": "2026-06-26",
+        "count": 51,
+        "claude": 51,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-27",
+        "count": 6,
+        "claude": 6,
+        "codex": 0
+      },
+      {
+        "date": "2026-06-28",
+        "count": 23,
+        "claude": 13,
+        "codex": 10
+      },
+      {
+        "date": "2026-06-29",
+        "count": 49,
+        "claude": 48,
+        "codex": 1
+      },
+      {
+        "date": "2026-06-30",
+        "count": 52,
+        "claude": 47,
+        "codex": 5
+      },
+      {
+        "date": "2026-07-01",
+        "count": 51,
+        "claude": 44,
+        "codex": 7
+      },
+      {
+        "date": "2026-07-02",
+        "count": 46,
+        "claude": 46,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-03",
+        "count": 42,
+        "claude": 42,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-04",
+        "count": 21,
+        "claude": 12,
+        "codex": 9
+      },
+      {
+        "date": "2026-07-05",
+        "count": 30,
+        "claude": 30,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-06",
+        "count": 40,
+        "claude": 30,
+        "codex": 10
+      },
+      {
+        "date": "2026-07-07",
+        "count": 41,
+        "claude": 41,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-08",
+        "count": 52,
+        "claude": 41,
+        "codex": 11
+      },
+      {
+        "date": "2026-07-09",
+        "count": 47,
+        "claude": 41,
+        "codex": 6
+      },
+      {
+        "date": "2026-07-10",
+        "count": 27,
+        "claude": 20,
+        "codex": 7
+      },
+      {
+        "date": "2026-07-11",
+        "count": 23,
+        "claude": 14,
+        "codex": 9
+      },
+      {
+        "date": "2026-07-12",
+        "count": 28,
+        "claude": 28,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-13",
+        "count": 25,
+        "claude": 25,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-14",
+        "count": 43,
+        "claude": 37,
+        "codex": 6
+      },
+      {
+        "date": "2026-07-15",
+        "count": 42,
+        "claude": 36,
+        "codex": 6
+      },
+      {
+        "date": "2026-07-16",
+        "count": 57,
+        "claude": 53,
+        "codex": 4
+      },
+      {
+        "date": "2026-07-17",
+        "count": 38,
+        "claude": 27,
+        "codex": 11
+      },
+      {
+        "date": "2026-07-18",
+        "count": 18,
+        "claude": 13,
+        "codex": 5
+      },
+      {
+        "date": "2026-07-19",
+        "count": 32,
+        "claude": 32,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-20",
+        "count": 31,
+        "claude": 25,
+        "codex": 6
+      },
+      {
+        "date": "2026-07-21",
+        "count": 65,
+        "claude": 56,
+        "codex": 9
+      },
+      {
+        "date": "2026-07-22",
+        "count": 61,
+        "claude": 54,
+        "codex": 7
+      },
+      {
+        "date": "2026-07-23",
+        "count": 42,
+        "claude": 31,
+        "codex": 11
+      },
+      {
+        "date": "2026-07-24",
+        "count": 45,
+        "claude": 45,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-25",
+        "count": 18,
+        "claude": 17,
+        "codex": 1
+      },
+      {
+        "date": "2026-07-26",
+        "count": 7,
+        "claude": 4,
+        "codex": 3
+      },
+      {
+        "date": "2026-07-27",
+        "count": 41,
+        "claude": 40,
+        "codex": 1
+      },
+      {
+        "date": "2026-07-28",
+        "count": 55,
+        "claude": 43,
+        "codex": 12
+      },
+      {
+        "date": "2026-07-29",
+        "count": 42,
+        "claude": 42,
+        "codex": 0
+      },
+      {
+        "date": "2026-07-30",
+        "count": 61,
+        "claude": 56,
+        "codex": 5
+      },
+      {
+        "date": "2026-07-31",
+        "count": 46,
+        "claude": 40,
+        "codex": 6
+      },
+      {
+        "date": "2026-08-01",
+        "count": 17,
+        "claude": 2,
+        "codex": 15
+      },
+      {
+        "date": "2026-08-02",
+        "count": 57,
+        "claude": 25,
+        "codex": 32
+      },
+      {
+        "date": "2026-08-03",
+        "count": 54,
+        "claude": 23,
+        "codex": 31
+      },
+      {
+        "date": "2026-08-04",
+        "count": 58,
+        "claude": 25,
+        "codex": 33
+      },
+      {
+        "date": "2026-08-05",
+        "count": 84,
+        "claude": 32,
+        "codex": 52
+      },
+      {
+        "date": "2026-08-06",
+        "count": 73,
+        "claude": 26,
+        "codex": 47
+      },
+      {
+        "date": "2026-08-07",
+        "count": 62,
+        "claude": 25,
+        "codex": 37
+      },
+      {
+        "date": "2026-08-08",
+        "count": 21,
+        "claude": 2,
+        "codex": 19
+      },
+      {
+        "date": "2026-08-09",
+        "count": 31,
+        "claude": 2,
+        "codex": 29
+      },
+      {
+        "date": "2026-08-10",
+        "count": 73,
+        "claude": 21,
+        "codex": 52
+      },
+      {
+        "date": "2026-08-11",
+        "count": 49,
+        "claude": 23,
+        "codex": 26
+      },
+      {
+        "date": "2026-08-12",
+        "count": 38,
+        "claude": 19,
+        "codex": 19
+      },
+      {
+        "date": "2026-08-13",
+        "count": 46,
+        "claude": 29,
+        "codex": 17
+      },
+      {
+        "date": "2026-08-14",
+        "count": 45,
+        "claude": 16,
+        "codex": 29
+      },
+      {
+        "date": "2026-08-15",
+        "count": 15,
+        "claude": 2,
+        "codex": 13
+      },
+      {
+        "date": "2026-08-16",
+        "count": 20,
+        "claude": 18,
+        "codex": 2
+      },
+      {
+        "date": "2026-08-17",
+        "count": 24,
+        "claude": 9,
+        "codex": 15
+      },
+      {
+        "date": "2026-08-18",
+        "count": 67,
+        "claude": 28,
+        "codex": 39
+      },
+      {
+        "date": "2026-08-19",
+        "count": 71,
+        "claude": 33,
+        "codex": 38
+      },
+      {
+        "date": "2026-08-20",
+        "count": 71,
+        "claude": 37,
+        "codex": 34
+      },
+      {
+        "date": "2026-08-21",
+        "count": 69,
+        "claude": 34,
+        "codex": 35
+      },
+      {
+        "date": "2026-08-22",
+        "count": 24,
+        "claude": 16,
+        "codex": 8
+      },
+      {
+        "date": "2026-08-23",
+        "count": 26,
+        "claude": 2,
+        "codex": 24
+      },
+      {
+        "date": "2026-08-24",
+        "count": 45,
+        "claude": 26,
+        "codex": 19
+      },
+      {
+        "date": "2026-08-25",
+        "count": 70,
+        "claude": 27,
+        "codex": 43
+      },
+      {
+        "date": "2026-08-26",
+        "count": 92,
+        "claude": 40,
+        "codex": 52
+      },
+      {
+        "date": "2026-08-27",
+        "count": 54,
+        "claude": 22,
+        "codex": 32
+      },
+      {
+        "date": "2026-08-28",
+        "count": 35,
+        "claude": 4,
+        "codex": 31
+      },
+      {
+        "date": "2026-08-29",
+        "count": 26,
+        "claude": 2,
+        "codex": 24
+      },
+      {
+        "date": "2026-08-30",
+        "count": 25,
+        "claude": 11,
+        "codex": 14
+      },
+      {
+        "date": "2026-08-31",
+        "count": 44,
+        "claude": 3,
+        "codex": 41
+      },
+      {
+        "date": "2026-09-01",
+        "count": 65,
+        "claude": 26,
+        "codex": 39
+      },
+      {
+        "date": "2026-09-02",
+        "count": 50,
+        "claude": 17,
+        "codex": 33
+      },
+      {
+        "date": "2026-09-03",
+        "count": 67,
+        "claude": 25,
+        "codex": 42
+      },
+      {
+        "date": "2026-09-04",
+        "count": 73,
+        "claude": 33,
+        "codex": 40
+      },
+      {
+        "date": "2026-09-05",
+        "count": 21,
+        "claude": 12,
+        "codex": 9
+      },
+      {
+        "date": "2026-09-06",
+        "count": 22,
+        "claude": 2,
+        "codex": 20
+      },
+      {
+        "date": "2026-09-07",
+        "count": 73,
+        "claude": 32,
+        "codex": 41
+      },
+      {
+        "date": "2026-09-08",
+        "count": 90,
+        "claude": 40,
+        "codex": 50
+      },
+      {
+        "date": "2026-09-09",
+        "count": 68,
+        "claude": 31,
+        "codex": 37
+      },
+      {
+        "date": "2026-09-10",
+        "count": 65,
+        "claude": 29,
+        "codex": 36
+      },
+      {
+        "date": "2026-09-11",
+        "count": 44,
+        "claude": 18,
+        "codex": 26
+      },
+      {
+        "date": "2026-09-12",
+        "count": 19,
+        "claude": 11,
+        "codex": 8
+      },
+      {
+        "date": "2026-09-13",
+        "count": 20,
+        "claude": 15,
+        "codex": 5
+      },
+      {
+        "date": "2026-09-14",
+        "count": 54,
+        "claude": 37,
+        "codex": 17
+      },
+      {
+        "date": "2026-09-15",
+        "count": 85,
+        "claude": 41,
+        "codex": 44
+      },
+      {
+        "date": "2026-09-16",
+        "count": 64,
+        "claude": 23,
+        "codex": 41
+      },
+      {
+        "date": "2026-09-17",
+        "count": 214,
+        "claude": 112,
+        "codex": 102
+      },
+      {
+        "date": "2026-09-18",
+        "count": 25,
+        "claude": 23,
+        "codex": 2
+      },
+      {
+        "date": "2026-09-19",
+        "count": 7,
+        "claude": 2,
+        "codex": 5
+      },
+      {
+        "date": "2026-09-20",
+        "count": 39,
+        "claude": 22,
+        "codex": 17
+      },
+      {
+        "date": "2026-09-21",
+        "count": 39,
+        "claude": 8,
+        "codex": 31
+      },
+      {
+        "date": "2026-09-22",
+        "count": 45,
+        "claude": 5,
+        "codex": 40
+      },
+      {
+        "date": "2026-09-23",
+        "count": 74,
+        "claude": 31,
+        "codex": 43
+      },
+      {
+        "date": "2026-09-24",
+        "count": 67,
+        "claude": 34,
+        "codex": 33
+      },
+      {
+        "date": "2026-09-25",
+        "count": 44,
+        "claude": 11,
+        "codex": 33
+      },
+      {
+        "date": "2026-09-26",
+        "count": 40,
+        "claude": 25,
+        "codex": 15
+      },
+      {
+        "date": "2026-09-27",
+        "count": 6,
+        "claude": 4,
+        "codex": 2
+      },
+      {
+        "date": "2026-09-28",
+        "count": 57,
+        "claude": 12,
+        "codex": 45
+      },
+      {
+        "date": "2026-09-29",
+        "count": 87,
+        "claude": 42,
+        "codex": 45
+      },
+      {
+        "date": "2026-09-30",
+        "count": 77,
+        "claude": 28,
+        "codex": 49
+      },
+      {
+        "date": "2026-10-01",
+        "count": 58,
+        "claude": 31,
+        "codex": 27
+      },
+      {
+        "date": "2026-10-02",
+        "count": 18,
+        "claude": 2,
+        "codex": 16
+      },
+      {
+        "date": "2026-10-03",
+        "count": 49,
+        "claude": 20,
+        "codex": 29
+      },
+      {
+        "date": "2026-10-04",
+        "count": 27,
+        "claude": 17,
+        "codex": 10
+      },
+      {
+        "date": "2026-10-05",
+        "count": 52,
+        "claude": 19,
+        "codex": 33
+      },
+      {
+        "date": "2026-10-06",
+        "count": 45,
+        "claude": 10,
+        "codex": 35
+      },
+      {
+        "date": "2026-10-07",
+        "count": 86,
+        "claude": 27,
+        "codex": 59
+      },
+      {
+        "date": "2026-10-08",
+        "count": 61,
+        "claude": 28,
+        "codex": 33
+      },
+      {
+        "date": "2026-10-09",
+        "count": 52,
+        "claude": 31,
+        "codex": 21
+      },
+      {
+        "date": "2026-10-10",
+        "count": 21,
+        "claude": 19,
+        "codex": 2
+      },
+      {
+        "date": "2026-10-11",
+        "count": 43,
+        "claude": 27,
+        "codex": 16
+      },
+      {
+        "date": "2026-10-12",
+        "count": 63,
+        "claude": 18,
+        "codex": 45
+      },
+      {
+        "date": "2026-10-13",
+        "count": 74,
+        "claude": 26,
+        "codex": 48
+      },
+      {
+        "date": "2026-10-14",
+        "count": 39,
+        "claude": 16,
+        "codex": 23
+      },
+      {
+        "date": "2026-10-15",
+        "count": 84,
+        "claude": 36,
+        "codex": 48
+      },
+      {
+        "date": "2026-10-16",
+        "count": 56,
+        "claude": 21,
+        "codex": 35
+      },
+      {
+        "date": "2026-10-17",
+        "count": 4,
+        "claude": 2,
+        "codex": 2
+      },
+      {
+        "date": "2026-10-18",
+        "count": 24,
+        "claude": 11,
+        "codex": 13
+      },
+      {
+        "date": "2026-10-19",
+        "count": 56,
+        "claude": 14,
+        "codex": 42
+      },
+      {
+        "date": "2026-10-20",
+        "count": 73,
+        "claude": 14,
+        "codex": 59
+      },
+      {
+        "date": "2026-10-21",
+        "count": 80,
+        "claude": 40,
+        "codex": 40
+      },
+      {
+        "date": "2026-10-22",
+        "count": 72,
+        "claude": 41,
+        "codex": 31
+      },
+      {
+        "date": "2026-10-23",
+        "count": 67,
+        "claude": 16,
+        "codex": 51
+      },
+      {
+        "date": "2026-10-24",
+        "count": 31,
+        "claude": 14,
+        "codex": 17
+      },
+      {
+        "date": "2026-10-25",
+        "count": 34,
+        "claude": 17,
+        "codex": 17
+      },
+      {
+        "date": "2026-10-26",
+        "count": 56,
+        "claude": 14,
+        "codex": 42
+      },
+      {
+        "date": "2026-10-27",
+        "count": 58,
+        "claude": 19,
+        "codex": 39
+      },
+      {
+        "date": "2026-10-28",
+        "count": 75,
+        "claude": 31,
+        "codex": 44
+      },
+      {
+        "date": "2026-10-29",
+        "count": 65,
+        "claude": 28,
+        "codex": 37
+      },
+      {
+        "date": "2026-10-30",
+        "count": 42,
+        "claude": 11,
+        "codex": 31
+      },
+      {
+        "date": "2026-10-31",
+        "count": 8,
+        "claude": 2,
+        "codex": 6
+      },
+      {
+        "date": "2026-11-01",
+        "count": 11,
+        "claude": 1,
+        "codex": 10
+      },
+      {
+        "date": "2026-11-02",
+        "count": 33,
+        "claude": 10,
+        "codex": 23
+      },
+      {
+        "date": "2026-11-03",
+        "count": 49,
+        "claude": 26,
+        "codex": 23
+      },
+      {
+        "date": "2026-11-04",
+        "count": 40,
+        "claude": 24,
+        "codex": 16
+      },
+      {
+        "date": "2026-11-05",
+        "count": 32,
+        "claude": 18,
+        "codex": 14
+      },
+      {
+        "date": "2026-11-06",
+        "count": 31,
+        "claude": 17,
+        "codex": 14
+      },
+      {
+        "date": "2026-11-07",
+        "count": 23,
+        "claude": 14,
+        "codex": 9
+      },
+      {
+        "date": "2026-11-08",
+        "count": 24,
+        "claude": 10,
+        "codex": 14
+      },
+      {
+        "date": "2026-11-09",
+        "count": 44,
+        "claude": 15,
+        "codex": 29
+      },
+      {
+        "date": "2026-11-10",
+        "count": 49,
+        "claude": 22,
+        "codex": 27
+      },
+      {
+        "date": "2026-11-11",
+        "count": 42,
+        "claude": 13,
+        "codex": 29
+      },
+      {
+        "date": "2026-11-12",
+        "count": 47,
+        "claude": 24,
+        "codex": 23
+      },
+      {
+        "date": "2026-11-13",
+        "count": 14,
+        "claude": 1,
+        "codex": 13
+      },
+      {
+        "date": "2026-11-14",
+        "count": 19,
+        "claude": 5,
+        "codex": 14
+      },
+      {
+        "date": "2026-11-15",
+        "count": 18,
+        "claude": 8,
+        "codex": 10
+      },
+      {
+        "date": "2026-11-16",
+        "count": 48,
+        "claude": 17,
+        "codex": 31
+      },
+      {
+        "date": "2026-11-17",
+        "count": 41,
+        "claude": 18,
+        "codex": 23
+      },
+      {
+        "date": "2026-11-18",
+        "count": 47,
+        "claude": 33,
+        "codex": 14
+      },
+      {
+        "date": "2026-11-19",
+        "count": 54,
+        "claude": 14,
+        "codex": 40
+      },
+      {
+        "date": "2026-11-20",
+        "count": 23,
+        "claude": 21,
+        "codex": 2
+      },
+      {
+        "date": "2026-11-21",
+        "count": 7,
+        "claude": 6,
+        "codex": 1
+      },
+      {
+        "date": "2026-11-22",
+        "count": 7,
+        "claude": 3,
+        "codex": 4
+      },
+      {
+        "date": "2026-11-23",
+        "count": 55,
+        "claude": 14,
+        "codex": 41
+      },
+      {
+        "date": "2026-11-24",
+        "count": 32,
+        "claude": 22,
+        "codex": 10
+      },
+      {
+        "date": "2026-11-25",
+        "count": 43,
+        "claude": 19,
+        "codex": 24
+      },
+      {
+        "date": "2026-11-26",
+        "count": 43,
+        "claude": 18,
+        "codex": 25
+      },
+      {
+        "date": "2026-11-27",
+        "count": 38,
+        "claude": 11,
+        "codex": 27
+      },
+      {
+        "date": "2026-11-28",
+        "count": 13,
+        "claude": 12,
+        "codex": 1
+      },
+      {
+        "date": "2026-11-29",
+        "count": 45,
+        "claude": 24,
+        "codex": 21
+      },
+      {
+        "date": "2026-11-30",
+        "count": 28,
+        "claude": 20,
+        "codex": 8
+      },
+      {
+        "date": "2026-12-01",
+        "count": 39,
+        "claude": 10,
+        "codex": 29
+      },
+      {
+        "date": "2026-12-02",
+        "count": 42,
+        "claude": 24,
+        "codex": 18
+      },
+      {
+        "date": "2026-12-03",
+        "count": 63,
+        "claude": 19,
+        "codex": 44
+      },
+      {
+        "date": "2026-12-04",
+        "count": 17,
+        "claude": 1,
+        "codex": 16
+      },
+      {
+        "date": "2026-12-05",
+        "count": 15,
+        "claude": 14,
+        "codex": 1
+      }
+    ]
+  },
+  "card05_quiz": {
+    "eyebrow": "POP QUIZ",
+    "question": "Which model carried the heaviest token load in your 2026 stack?",
+    "options": [
+      {
+        "id": "claude-opus-4-8",
+        "label": "Claude Opus 4.8",
+        "sublabel": "Claude Code \u00b7 84,210 turns",
+        "isCorrect": true,
+        "statCallout": "22.4B tokens (64.6%)",
+        "accentColor": "#D97706"
+      },
+      {
+        "id": "gpt-5-6-sol",
+        "label": "GPT-5.6 Sol",
+        "sublabel": "Codex \u00b7 2,940 turns",
+        "isCorrect": false,
+        "statCallout": "4.8B tokens (13.8%)",
+        "accentColor": "#1ED760"
+      },
+      {
+        "id": "claude-sonnet-5",
+        "label": "Claude Sonnet 5",
+        "sublabel": "Claude Code \u00b7 18,400 turns",
+        "isCorrect": false,
+        "statCallout": "3.1B tokens (8.9%)",
+        "accentColor": "#8B5CF6"
+      },
+      {
+        "id": "gpt-6-1-sol",
+        "label": "GPT-6.1 Sol",
+        "sublabel": "Codex \u00b7 1,420 turns",
+        "isCorrect": false,
+        "statCallout": "2.4B tokens (6.9%)",
+        "accentColor": "#10B981"
+      }
+    ],
+    "winnerHeadline": "Claude Opus 4.8 took the crown.",
+    "winnerBody": "It processed 22.4B tokens across 84,210 turns\u201464.6% of your year's compute."
+  },
+  "card06_topModels": {
+    "eyebrow": "YOUR TOP MODELS",
+    "headline": "You rotated across 6 models\u2014and pushed Claude Opus 4.8 to 22.4B tokens.",
+    "models": [
+      {
+        "rank": 1,
+        "name": "claude-opus-4-8",
+        "displayName": "Claude Opus 4.8",
+        "platform": "Claude Code",
+        "turns": 84210,
+        "tokens": 22400000000,
+        "tokensFormatted": "22.4B",
+        "sharePct": 64.6,
+        "accentColor": "#D97706"
+      },
+      {
+        "rank": 2,
+        "name": "gpt-5.6-sol",
+        "displayName": "GPT-5.6 Sol",
+        "platform": "Codex",
+        "turns": 2940,
+        "tokens": 4800000000,
+        "tokensFormatted": "4.8B",
+        "sharePct": 13.8,
+        "accentColor": "#1ED760"
+      },
+      {
+        "rank": 3,
+        "name": "claude-sonnet-5",
+        "displayName": "Claude Sonnet 5",
+        "platform": "Claude Code",
+        "turns": 18400,
+        "tokens": 3100000000,
+        "tokensFormatted": "3.1B",
+        "sharePct": 8.9,
+        "accentColor": "#8B5CF6"
+      },
+      {
+        "rank": 4,
+        "name": "gpt-6.1-sol",
+        "displayName": "GPT-6.1 Sol",
+        "platform": "Codex",
+        "turns": 1420,
+        "tokens": 2400000000,
+        "tokensFormatted": "2.4B",
+        "sharePct": 6.9,
+        "accentColor": "#10B981"
+      },
+      {
+        "rank": 5,
+        "name": "claude-haiku-4-5",
+        "displayName": "Claude Haiku 4.5",
+        "platform": "Claude Code",
+        "turns": 9200,
+        "tokens": 1100000000,
+        "tokensFormatted": "1.1B",
+        "sharePct": 3.2,
+        "accentColor": "#38BDF8"
+      },
+      {
+        "rank": 6,
+        "name": "gpt-6-luna",
+        "displayName": "GPT-6 Luna",
+        "platform": "Codex",
+        "turns": 810,
+        "tokens": 900000000,
+        "tokensFormatted": "900.0M",
+        "sharePct": 2.6,
+        "accentColor": "#14B8A6"
+      }
+    ]
+  },
+  "card07_platformSprint": {
+    "eyebrow": "THE 2026 SPRINT",
+    "headline": "Claude Code owned the first half. Codex surged to win the fall.",
+    "plotTwistTitle": "The September Plot Twist",
+    "plotTwistSubtitle": "After 7 straight months of Claude Code leads, Codex flipped the script in August and September.",
+    "months": [
+      {
+        "month": "2026-01",
+        "label": "Jan",
+        "claude": 371,
+        "codex": 0,
+        "total": 371,
+        "winner": "Claude Code"
+      },
+      {
+        "month": "2026-02",
+        "label": "Feb",
+        "claude": 262,
+        "codex": 0,
+        "total": 262,
+        "winner": "Claude Code"
+      },
+      {
+        "month": "2026-03",
+        "label": "Mar",
+        "claude": 430,
+        "codex": 0,
+        "total": 430,
+        "winner": "Claude Code",
+        "callout": "First big spring sprint"
+      },
+      {
+        "month": "2026-04",
+        "label": "Apr",
+        "claude": 398,
+        "codex": 0,
+        "total": 398,
+        "winner": "Claude Code"
+      },
+      {
+        "month": "2026-05",
+        "label": "May",
+        "claude": 560,
+        "codex": 118,
+        "total": 678,
+        "winner": "Claude Code"
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun",
+        "claude": 1012,
+        "codex": 153,
+        "total": 1165,
+        "winner": "Claude Code",
+        "callout": "Peak Claude Code month"
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul",
+        "claude": 1065,
+        "codex": 152,
+        "total": 1217,
+        "winner": "Claude Code"
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug",
+        "claude": 584,
+        "codex": 902,
+        "total": 1486,
+        "winner": "Codex"
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep",
+        "claude": 751,
+        "codex": 950,
+        "total": 1701,
+        "winner": "Codex",
+        "callout": "The Codex takeover"
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct",
+        "claude": 622,
+        "codex": 951,
+        "total": 1573,
+        "winner": "Codex"
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov",
+        "claude": 460,
+        "codex": 540,
+        "total": 1000,
+        "winner": "Codex"
+      },
+      {
+        "month": "2026-12",
+        "label": "Dec",
+        "claude": 68,
+        "codex": 108,
+        "total": 176,
+        "winner": "Codex"
+      }
+    ]
+  },
+  "card08_topProjects": {
+    "eyebrow": "WHAT YOU BUILT",
+    "headline": "10 named repos, collapsed across every git worktree.",
+    "projects": [
+      {
+        "rank": 1,
+        "name": {
+          "personal": "orbit-app",
+          "safe": "SaaS App"
+        },
+        "category": "Full-Stack Product",
+        "prompts": 1420,
+        "sessions": 138,
+        "primaryPlatform": "Both",
+        "tagline": {
+          "personal": "Multi-worktree SaaS sprints shipping billing, webhooks, and dashboards.",
+          "safe": "Core web application with automated billing and customer workflows."
+        },
+        "accentColor": "#1ED760"
+      },
+      {
+        "rank": 2,
+        "name": {
+          "personal": "agent-kit",
+          "safe": "Agent Toolkit"
+        },
+        "category": "Agent Infrastructure",
+        "prompts": 1185,
+        "sessions": 112,
+        "primaryPlatform": "Both",
+        "tagline": {
+          "personal": "Reusable skills, hooks, and MCP servers powering your daily workflows.",
+          "safe": "Shared agent orchestration framework and tool connectors."
+        },
+        "accentColor": "#8B5CF6"
+      },
+      {
+        "rank": 3,
+        "name": {
+          "personal": "pixel-studio",
+          "safe": "Design Lab"
+        },
+        "category": "Creative Tooling",
+        "prompts": 890,
+        "sessions": 84,
+        "primaryPlatform": "Claude Code",
+        "tagline": {
+          "personal": "Canvas shaders, motion curves, and interactive component prototypes.",
+          "safe": "Visual design system and interactive media prototyping."
+        },
+        "accentColor": "#F59E0B"
+      },
+      {
+        "rank": 4,
+        "name": {
+          "personal": "docs-brain",
+          "safe": "Knowledge Base"
+        },
+        "category": "PKM & Writing",
+        "prompts": 760,
+        "sessions": 92,
+        "primaryPlatform": "Claude Code",
+        "tagline": {
+          "personal": "Markdown notes, architecture ADRs, and searchable daily logs.",
+          "safe": "Structured documentation vault and editorial workspace."
+        },
+        "accentColor": "#EC4899"
+      },
+      {
+        "rank": 5,
+        "name": {
+          "personal": "cli-forge",
+          "safe": "Dev CLI"
+        },
+        "category": "Developer Tooling",
+        "prompts": 640,
+        "sessions": 68,
+        "primaryPlatform": "Codex",
+        "tagline": {
+          "personal": "Fast terminal scaffolding, test runners, and release automation.",
+          "safe": "Command-line developer productivity and release utilities."
+        },
+        "accentColor": "#06B6D4"
+      },
+      {
+        "rank": 6,
+        "name": {
+          "personal": "pulse-api",
+          "safe": "Backend API"
+        },
+        "category": "Backend Service",
+        "prompts": 495,
+        "sessions": 51,
+        "primaryPlatform": "Codex",
+        "tagline": {
+          "personal": "Low-latency ingestion workers, queues, and rate-limiter middleware.",
+          "safe": "High-throughput API gateway and background job processor."
+        },
+        "accentColor": "#10B981"
+      },
+      {
+        "rank": 7,
+        "name": {
+          "personal": "note-sync",
+          "safe": "Sync Engine"
+        },
+        "category": "Local-First App",
+        "prompts": 370,
+        "sessions": 39,
+        "primaryPlatform": "Claude Code",
+        "tagline": {
+          "personal": "CRDT conflict resolution and offline-first file indexing.",
+          "safe": "Cross-device file synchronization and indexing daemon."
+        },
+        "accentColor": "#F97316"
+      },
+      {
+        "rank": 8,
+        "name": {
+          "personal": "voice-deck",
+          "safe": "Audio Tool"
+        },
+        "category": "Voice AI",
+        "prompts": 290,
+        "sessions": 31,
+        "primaryPlatform": "Codex",
+        "tagline": {
+          "personal": "Realtime WebRTC voice experiments and push-to-talk transcripts.",
+          "safe": "Low-latency realtime voice interface prototype."
+        },
+        "accentColor": "#6366F1"
+      },
+      {
+        "rank": 9,
+        "name": {
+          "personal": "cron-pilot",
+          "safe": "Task Runner"
+        },
+        "category": "Automation",
+        "prompts": 215,
+        "sessions": 28,
+        "primaryPlatform": "Codex",
+        "tagline": {
+          "personal": "Scheduled digests, health checks, and Slack/webhook alerts.",
+          "safe": "Automated job scheduler and operational alerting."
+        },
+        "accentColor": "#14B8A6"
+      },
+      {
+        "rank": 10,
+        "name": {
+          "personal": "alex-dev",
+          "safe": "Portfolio Site"
+        },
+        "category": "Web & Brand",
+        "prompts": 165,
+        "sessions": 22,
+        "primaryPlatform": "Claude Code",
+        "tagline": {
+          "personal": "Interactive writing archive, playground demos, and RSS feeds.",
+          "safe": "Personal engineering site and interactive demos."
+        },
+        "accentColor": "#EAB308"
+      }
+    ]
+  },
+  "card09_agentArmy": {
+    "eyebrow": "BEHIND THE SCENES",
+    "headline": "Your 10,457 prompts triggered 42,180 shell commands and 1,890 subagents.",
+    "shellCommands": 42180,
+    "fileEdits": 13840,
+    "mcpCalls": 18420,
+    "contextCompactions": 214,
+    "customSkills": 48,
+    "plansWritten": 94,
+    "subagentsDispatched": 1890,
+    "claudeSubagents": 1540,
+    "codexSubagents": 350,
+    "guardianChecks": 412,
+    "webSearches": 2640,
+    "imagesGenerated": 36,
+    "celebritySquad": [
+      {
+        "name": "Curie",
+        "count": 12
+      },
+      {
+        "name": "Newton",
+        "count": 10
+      },
+      {
+        "name": "Ada",
+        "count": 9
+      },
+      {
+        "name": "Turing",
+        "count": 8
+      },
+      {
+        "name": "Euler",
+        "count": 7
+      },
+      {
+        "name": "Hopper",
+        "count": 7
+      },
+      {
+        "name": "Gauss",
+        "count": 6
+      },
+      {
+        "name": "Noether",
+        "count": 6
+      }
+    ]
+  },
+  "card10_peakHours": {
+    "eyebrow": "YOUR AI CLOCK",
+    "headline": "Peak flow hit at 4 PM\u2014plus an evening second wind.",
+    "hourlyPrompts": [
+      {
+        "hour": 0,
+        "label": "12 AM",
+        "count": 106,
+        "claude": 73,
+        "codex": 33
+      },
+      {
+        "hour": 1,
+        "label": "1 AM",
+        "count": 42,
+        "claude": 30,
+        "codex": 12
+      },
+      {
+        "hour": 2,
+        "label": "2 AM",
+        "count": 16,
+        "claude": 12,
+        "codex": 4
+      },
+      {
+        "hour": 3,
+        "label": "3 AM",
+        "count": 6,
+        "claude": 6,
+        "codex": 0
+      },
+      {
+        "hour": 4,
+        "label": "4 AM",
+        "count": 6,
+        "claude": 6,
+        "codex": 0
+      },
+      {
+        "hour": 5,
+        "label": "5 AM",
+        "count": 16,
+        "claude": 12,
+        "codex": 4
+      },
+      {
+        "hour": 6,
+        "label": "6 AM",
+        "count": 42,
+        "claude": 30,
+        "codex": 12
+      },
+      {
+        "hour": 7,
+        "label": "7 AM",
+        "count": 126,
+        "claude": 85,
+        "codex": 41
+      },
+      {
+        "hour": 8,
+        "label": "8 AM",
+        "count": 315,
+        "claude": 207,
+        "codex": 108
+      },
+      {
+        "hour": 9,
+        "label": "9 AM",
+        "count": 553,
+        "claude": 353,
+        "codex": 200
+      },
+      {
+        "hour": 10,
+        "label": "10 AM",
+        "count": 707,
+        "claude": 439,
+        "codex": 268
+      },
+      {
+        "hour": 11,
+        "label": "11 AM",
+        "count": 768,
+        "claude": 475,
+        "codex": 293
+      },
+      {
+        "hour": 12,
+        "label": "12 PM",
+        "count": 632,
+        "claude": 402,
+        "codex": 230
+      },
+      {
+        "hour": 13,
+        "label": "1 PM",
+        "count": 687,
+        "claude": 427,
+        "codex": 260
+      },
+      {
+        "hour": 14,
+        "label": "2 PM",
+        "count": 810,
+        "claude": 500,
+        "codex": 310
+      },
+      {
+        "hour": 15,
+        "label": "3 PM",
+        "count": 871,
+        "claude": 536,
+        "codex": 335
+      },
+      {
+        "hour": 16,
+        "label": "4 PM",
+        "count": 964,
+        "claude": 579,
+        "codex": 385
+      },
+      {
+        "hour": 17,
+        "label": "5 PM",
+        "count": 764,
+        "claude": 463,
+        "codex": 301
+      },
+      {
+        "hour": 18,
+        "label": "6 PM",
+        "count": 574,
+        "claude": 365,
+        "codex": 209
+      },
+      {
+        "hour": 19,
+        "label": "7 PM",
+        "count": 511,
+        "claude": 328,
+        "codex": 183
+      },
+      {
+        "hour": 20,
+        "label": "8 PM",
+        "count": 596,
+        "claude": 378,
+        "codex": 218
+      },
+      {
+        "hour": 21,
+        "label": "9 PM",
+        "count": 658,
+        "claude": 415,
+        "codex": 243
+      },
+      {
+        "hour": 22,
+        "label": "10 PM",
+        "count": 442,
+        "claude": 292,
+        "codex": 150
+      },
+      {
+        "hour": 23,
+        "label": "11 PM",
+        "count": 245,
+        "claude": 170,
+        "codex": 75
+      }
+    ],
+    "peakHour": 16,
+    "peakHourLabel": "4 PM",
+    "peakHourCount": 964,
+    "morningPeakLabel": "11 AM",
+    "secondWindLabel": "9 PM",
+    "nightOwlPrompts": 857,
+    "weekdays": [
+      {
+        "day": "Mon",
+        "count": 1522
+      },
+      {
+        "day": "Tue",
+        "count": 1836
+      },
+      {
+        "day": "Wed",
+        "count": 1879
+      },
+      {
+        "day": "Thu",
+        "count": 2181
+      },
+      {
+        "day": "Fri",
+        "count": 1517
+      },
+      {
+        "day": "Sat",
+        "count": 708
+      },
+      {
+        "day": "Sun",
+        "count": 814
+      }
+    ],
+    "busiestWeekday": "Thu",
+    "quietestWeekday": "Sat",
+    "busiestMultiplier": 3.1,
+    "listeningPlace": {
+      "title": "The Midnight Terminal",
+      "subtitle": "857 prompts fired between 10 PM and 3 AM.",
+      "vibeTag": "Thu ran 3.1\u00d7 hotter than Sat"
+    }
+  },
+  "card11_quirks": {
+    "eyebrow": "PROMPT DNA",
+    "headline": "How you actually talk to machines when nobody's editing.",
+    "topOpener": {
+      "phrase": "Okay, so",
+      "count": 284,
+      "detail": "Your signature conversational ramp-up\u2014used 284 times to kick off a thought."
+    },
+    "voiceDna": {
+      "cloudCodeCount": 42,
+      "realtimeSessions": 19,
+      "realtimeSegments": 940,
+      "umUhCount": 1480,
+      "headline": "940 realtime voice segments + 42 dictation 'Cloud Code' slips."
+    },
+    "pivotIndex": {
+      "pivotCount": 984,
+      "pivotPct": 9.4,
+      "urgencyRatio": 1.4,
+      "claudeUrgentPct": 4.2,
+      "codexUrgentPct": 5.9
+    },
+    "politeness": {
+      "politeCount": 512,
+      "claudePolitePct": 5.1,
+      "codexPolitePct": 6.4,
+      "nicerTo": "Codex"
+    },
+    "longestPromptWords": 4820,
+    "avgPromptWords": 114.6
+  },
+  "card12_wildestDay": {
+    "eyebrow": "YOUR WILDEST SINGLE DAY",
+    "date": "2026-09-17",
+    "displayDate": "September 17, 2026",
+    "dayOfWeek": "Thursday",
+    "totalPrompts": 214,
+    "claudePrompts": 112,
+    "codexPrompts": 102,
+    "sessions": 19,
+    "headline": {
+      "personal": "214 prompts in one Thursday marathon.",
+      "safe": "214 prompts across 19 active sessions."
+    },
+    "subheadline": {
+      "personal": "Dual-wielding orbit-app billing hooks and agent-kit refactors past midnight.",
+      "safe": "High-concurrency SaaS shipping and agent-infrastructure sprint."
+    },
+    "topProject": {
+      "personal": "orbit-app",
+      "safe": "SaaS App"
+    },
+    "peakHourLabel": "4 PM"
+  },
+  "card13_archetypeBook": {
+    "archetype": {
+      "eyebrow": "YOUR 2026 AI ARCHETYPE",
+      "title": "The Multi-Agent Conductor",
+      "badge": "TOP 0.1% POWER BUILDER",
+      "description": "You orchestrated parallel worktrees across Claude Code and Codex, dispatched 1,890 subagents, and held a 202-day unbroken build streak.",
+      "receipts": [
+        "202-day longest streak (2026-05-18 \u2192 2026-12-05)",
+        "42,180 shell commands \u00b7 13,840 file edits",
+        "412 guardian checks \u00b7 214 compactions",
+        "15.0 novels' worth of prompts (1,198,372 words)"
+      ]
+    },
+    "book": {
+      "title": {
+        "personal": "Okay, So: 202 Unbroken Days of Building with AI",
+        "safe": "The Orchestrator's Log: 202 Days in Production"
+      },
+      "subtitle": {
+        "personal": "10,457 prompts, parallel worktrees, and late-night terminals",
+        "safe": "10,457 prompts across 960 sessions and 6 models"
+      },
+      "authorLine": {
+        "personal": "By Alex \u00b7 Co-authored with Claude Opus 4.8 & GPT-5.6 Sol",
+        "safe": "By A \u00b7 Co-authored with Claude Code & Codex"
+      },
+      "spineTag": "2026 EDITION",
+      "blurb": {
+        "personal": "Starting on a Saturday night in January, this field guide traces a year of turning ideas into shipped code\u2014spanning 34.7B tokens, a 214-prompt September peak, and 10 active repositories.",
+        "safe": "A 12-month engineering chronicle spanning 278 active days, 34.7B tokens, and 1,890 subagents across SaaS apps and tooling."
+      },
+      "chapterTitles": {
+        "personal": [
+          "Ch. 1: 9:42 PM in orbit-app (Jan\u2013Mar)",
+          "Ch. 2: Worktrees & Pixel Studio (Apr\u2013Jun)",
+          "Ch. 3: The 214-Prompt September Sprint (Jul\u2013Sep)",
+          "Ch. 4: Dual-Wielding Codex & Claude (Oct)",
+          "Ch. 5: Autonomous Agent Loops (Nov\u2013Dec)"
+        ],
+        "safe": [
+          "Ch. 1: Cold Start & Foundations (Jan\u2013Mar)",
+          "Ch. 2: Parallel Worktrees at Scale (Apr\u2013Jun)",
+          "Ch. 3: Peak Velocity & System Builds (Jul\u2013Sep)",
+          "Ch. 4: Dual-Platform Convergence (Oct)",
+          "Ch. 5: Multi-Agent Autonomy (Nov\u2013Dec)"
+        ]
+      }
+    }
+  },
+  "card14_summary": {
+    "topPlatform": "Claude Code",
+    "topModel": "Claude Opus 4.8",
+    "totalTokensFormatted": "34.7B",
+    "totalPromptsFormatted": "10,457",
+    "totalWordsFormatted": "1,198,372",
+    "streakLabel": "202 days",
+    "archetypeTitle": "The Multi-Agent Conductor",
+    "peakHourLabel": "4 PM",
+    "topProjects": {
+      "personal": [
+        "orbit-app",
+        "agent-kit",
+        "pixel-studio",
+        "docs-brain",
+        "cli-forge"
+      ],
+      "safe": [
+        "SaaS App",
+        "Agent Toolkit",
+        "Design Lab",
+        "Knowledge Base",
+        "Dev CLI"
+      ]
+    },
+    "monthlyReceipts": [
+      {
+        "month": "2026-01",
+        "label": "Jan",
+        "claudePrompts": 371,
+        "codexPrompts": 0,
+        "totalPrompts": 371,
+        "topProject": {
+          "personal": "orbit-app",
+          "safe": "SaaS App"
+        },
+        "topModel": "Claude Sonnet 5"
+      },
+      {
+        "month": "2026-02",
+        "label": "Feb",
+        "claudePrompts": 262,
+        "codexPrompts": 0,
+        "totalPrompts": 262,
+        "topProject": {
+          "personal": "orbit-app",
+          "safe": "SaaS App"
+        },
+        "topModel": "Claude Sonnet 5"
+      },
+      {
+        "month": "2026-03",
+        "label": "Mar",
+        "claudePrompts": 430,
+        "codexPrompts": 0,
+        "totalPrompts": 430,
+        "topProject": {
+          "personal": "docs-brain",
+          "safe": "Knowledge Base"
+        },
+        "topModel": "Claude Opus 4.8"
+      },
+      {
+        "month": "2026-04",
+        "label": "Apr",
+        "claudePrompts": 398,
+        "codexPrompts": 0,
+        "totalPrompts": 398,
+        "topProject": {
+          "personal": "docs-brain",
+          "safe": "Knowledge Base"
+        },
+        "topModel": "Claude Opus 4.8"
+      },
+      {
+        "month": "2026-05",
+        "label": "May",
+        "claudePrompts": 560,
+        "codexPrompts": 118,
+        "totalPrompts": 678,
+        "topProject": {
+          "personal": "orbit-app",
+          "safe": "SaaS App"
+        },
+        "topModel": "Claude Opus 4.8"
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun",
+        "claudePrompts": 1012,
+        "codexPrompts": 153,
+        "totalPrompts": 1165,
+        "topProject": {
+          "personal": "pixel-studio",
+          "safe": "Design Lab"
+        },
+        "topModel": "Claude Opus 4.8"
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul",
+        "claudePrompts": 1065,
+        "codexPrompts": 152,
+        "totalPrompts": 1217,
+        "topProject": {
+          "personal": "agent-kit",
+          "safe": "Agent Toolkit"
+        },
+        "topModel": "Claude Opus 4.8"
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug",
+        "claudePrompts": 584,
+        "codexPrompts": 902,
+        "totalPrompts": 1486,
+        "topProject": {
+          "personal": "agent-kit",
+          "safe": "Agent Toolkit"
+        },
+        "topModel": "GPT-5.6 Sol"
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep",
+        "claudePrompts": 751,
+        "codexPrompts": 950,
+        "totalPrompts": 1701,
+        "topProject": {
+          "personal": "cli-forge",
+          "safe": "Dev CLI"
+        },
+        "topModel": "GPT-5.6 Sol"
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct",
+        "claudePrompts": 622,
+        "codexPrompts": 951,
+        "totalPrompts": 1573,
+        "topProject": {
+          "personal": "pulse-api",
+          "safe": "Backend API"
+        },
+        "topModel": "GPT-6.1 Sol"
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov",
+        "claudePrompts": 460,
+        "codexPrompts": 540,
+        "totalPrompts": 1000,
+        "topProject": {
+          "personal": "note-sync",
+          "safe": "Sync Engine"
+        },
+        "topModel": "GPT-6.1 Sol"
+      },
+      {
+        "month": "2026-12",
+        "label": "Dec",
+        "claudePrompts": 68,
+        "codexPrompts": 108,
+        "totalPrompts": 176,
+        "topProject": {
+          "personal": "orbit-app",
+          "safe": "SaaS App"
+        },
+        "topModel": "GPT-6.1 Sol"
+      }
+    ]
+  },
+  "card_heatIndex": {
+    "eyebrow": "THE HEAT INDEX",
+    "headline": "Claude Code caught the most heat\u2014and 24.4\u00d7 the exclamation marks.",
+    "winnerCallout": "Claude Code ran hotter (5.4% heated vs. 2.6% praise), while Codex logged a 0.66\u00d7 praise-to-heat ratio.",
+    "peakHeatHourLabel": "11 PM",
+    "peakHeatNote": "11 PM hit a 9.2% heat rate\u2014nearly 2\u00d7 your afternoon baseline.",
+    "exclSplitHeadline": "854 exclamation marks on Claude Code vs. just 35 on Codex.",
+    "platforms": [
+      {
+        "rank": 1,
+        "platform": "Claude Code",
+        "annoyedCount": 355,
+        "annoyedPct": 5.4,
+        "praiseCount": 171,
+        "praisePct": 2.6,
+        "praiseToHeatRatio": 0.48,
+        "capsCount": 1420,
+        "exclCount": 854,
+        "accentColor": "#FF5A36"
+      },
+      {
+        "rank": 2,
+        "platform": "Codex",
+        "annoyedCount": 112,
+        "annoyedPct": 2.9,
+        "praiseCount": 74,
+        "praisePct": 1.9,
+        "praiseToHeatRatio": 0.66,
+        "capsCount": 210,
+        "exclCount": 35,
+        "accentColor": "#00E5A3"
+      }
+    ],
+    "praiseQuotes": [
+      {
+        "word": "amazing",
+        "count": 148
+      },
+      {
+        "word": "perfect",
+        "count": 74
+      },
+      {
+        "word": "fire",
+        "count": 46
+      },
+      {
+        "word": "looks great",
+        "count": 29
+      },
+      {
+        "word": "love this",
+        "count": 21
+      },
+      {
+        "word": "sick",
+        "count": 14
+      }
+    ],
+    "frustrationQuotes": [
+      {
+        "word": "wrong",
+        "safeWord": "wrong",
+        "count": 214
+      },
+      {
+        "word": "broken",
+        "safeWord": "broken",
+        "count": 96
+      },
+      {
+        "word": "why",
+        "safeWord": "why",
+        "count": 72
+      },
+      {
+        "word": "shit",
+        "safeWord": "sh*t",
+        "count": 34
+      },
+      {
+        "word": "fuck",
+        "safeWord": "f**k",
+        "count": 28
+      },
+      {
+        "word": "hate",
+        "safeWord": "hate",
+        "count": 24
+      }
+    ]
+  },
+  "card_promptEvolution": {
+    "eyebrow": "PROMPT EVOLUTION",
+    "headline": "Your prompts grew 9.4\u00d7 deeper from Q1 to Q4\u2014from terse CLI commands to full briefs.",
+    "growthMultiplier": 9.4,
+    "voiceNote": "OS dictation blends directly into text prompts (no separate mic tag), alongside 19 logged Codex Realtime Voice sessions (940 segments).",
+    "quarters": [
+      {
+        "quarter": "Q1",
+        "label": "Jan\u2013Mar (Claude Code)",
+        "avgWords": 28.4,
+        "prompts": 1063,
+        "note": "Short CLI commands"
+      },
+      {
+        "quarter": "Q2",
+        "label": "Apr\u2013Jun (Claude Code)",
+        "avgWords": 98.2,
+        "prompts": 1970,
+        "note": "Multi-sentence specs"
+      },
+      {
+        "quarter": "Q3",
+        "label": "Jul\u2013Sep (Claude Code)",
+        "avgWords": 168.5,
+        "prompts": 2400,
+        "note": "Full-context briefs"
+      },
+      {
+        "quarter": "Q4",
+        "label": "Oct\u2013Dec (Claude Code)",
+        "avgWords": 267.0,
+        "prompts": 1150,
+        "note": "Executive delegation"
+      }
+    ],
+    "tasteCount": 3139,
+    "plumbingCount": 1881,
+    "tasteSharePct": 62.5,
+    "learningCount": 835,
+    "learningHeadline": "835 prompts asked 'why' or 'how'\u2014balancing shipping speed with curiosity."
+  },
+  "card_vibeCoderFlex": {
+    "eyebrow": "EXECUTIVE DELEGATION",
+    "headline": "Every prompt triggered 7.6\u00d7 autonomous agent actions downstream.",
+    "autonomyRatio": 7.6,
+    "totalActions": 78970,
+    "totalPrompts": 10457,
+    "autonomySubline": "78,970 tool calls, edits, searches & subagents from 10,457 human prompts.",
+    "shipCount": 1120,
+    "scratchCount": 154,
+    "shipToScratchRatio": 7.3,
+    "oneWordApprovals": [
+      {
+        "word": "proceed",
+        "count": 118
+      },
+      {
+        "word": "yes",
+        "count": 94
+      },
+      {
+        "word": "done",
+        "count": 36
+      },
+      {
+        "word": "approve",
+        "count": 29
+      },
+      {
+        "word": "merged",
+        "count": 24
+      },
+      {
+        "word": "go",
+        "count": 19
+      },
+      {
+        "word": "agreed",
+        "count": 15
+      },
+      {
+        "word": "ship",
+        "count": 12
+      }
+    ]
+  },
+  "extraReceipts": {
+    "rubberDuckVsShipyard": {
+      "rubberDuckSessions": 398,
+      "rubberDuckPct": 41.5,
+      "shipyardSessions": 562,
+      "shipyardPct": 58.5,
+      "claudeRubberDuck": 274,
+      "claudeShipyard": 338,
+      "codexRubberDuck": 124,
+      "codexShipyard": 224,
+      "tagline": "562 tool-logged sessions shipped file edits vs. 398 pure thinking & exploration threads."
+    },
+    "frustrationTriggers": [
+      {
+        "word": "wrong",
+        "safeWord": "wrong",
+        "count": 214
+      },
+      {
+        "word": "broken",
+        "safeWord": "broken",
+        "count": 96
+      },
+      {
+        "word": "why",
+        "safeWord": "why",
+        "count": 72
+      },
+      {
+        "word": "shit",
+        "safeWord": "sh*t",
+        "count": 34
+      },
+      {
+        "word": "fuck",
+        "safeWord": "f**k",
+        "count": 28
+      },
+      {
+        "word": "hate",
+        "safeWord": "hate",
+        "count": 24
+      },
+      {
+        "word": "fucking",
+        "safeWord": "f***ing",
+        "count": 21
+      },
+      {
+        "word": "doesn't work",
+        "safeWord": "doesn't work",
+        "count": 19
+      },
+      {
+        "word": "stupid",
+        "safeWord": "stupid",
+        "count": 14
+      },
+      {
+        "word": "wtf",
+        "safeWord": "wtf",
+        "count": 11
+      }
+    ],
+    "praiseKeywords": [
+      {
+        "word": "amazing",
+        "count": 148
+      },
+      {
+        "word": "perfect",
+        "count": 74
+      },
+      {
+        "word": "fire",
+        "count": 46
+      },
+      {
+        "word": "looks great",
+        "count": 29
+      },
+      {
+        "word": "love this",
+        "count": 21
+      },
+      {
+        "word": "sick",
+        "count": 14
+      },
+      {
+        "word": "awesome",
+        "count": 13
+      },
+      {
+        "word": "brilliant",
+        "count": 9
+      },
+      {
+        "word": "so good",
+        "count": 6
+      },
+      {
+        "word": "super clean",
+        "count": 5
+      }
+    ],
+    "promptCategories": [
+      {
+        "name": "Building & Shipping",
+        "count": 4602,
+        "claude": 2897,
+        "codex": 1705,
+        "sharePct": 44.0,
+        "group": "build",
+        "accentColor": "#1ED760"
+      },
+      {
+        "name": "Knowledge & Thinking",
+        "count": 1779,
+        "claude": 1120,
+        "codex": 659,
+        "sharePct": 17.0,
+        "group": "taste",
+        "accentColor": "#EC4899"
+      },
+      {
+        "name": "Design & Vibe-Tweaking",
+        "count": 1360,
+        "claude": 856,
+        "codex": 504,
+        "sharePct": 13.0,
+        "group": "taste",
+        "accentColor": "#8B5CF6"
+      },
+      {
+        "name": "Ops & Agent Orchestration",
+        "count": 1150,
+        "claude": 724,
+        "codex": 426,
+        "sharePct": 11.0,
+        "group": "plumbing",
+        "accentColor": "#06B6D4"
+      },
+      {
+        "name": "Learning & Asking Why",
+        "count": 835,
+        "claude": 526,
+        "codex": 309,
+        "sharePct": 8.0,
+        "group": "learn",
+        "accentColor": "#F59E0B"
+      },
+      {
+        "name": "Debugging & Fixing",
+        "count": 731,
+        "claude": 460,
+        "codex": 271,
+        "sharePct": 7.0,
+        "group": "plumbing",
+        "accentColor": "#FF5A36"
+      }
+    ]
+  }
+}

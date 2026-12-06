@@ -1,0 +1,442 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Flame, Sparkles, TrendingUp, GraduationCap, Zap, Rocket, Quote } from 'lucide-react';
+import { PrivacyMode, WrappedData } from '../../types/wrapped';
+import { CountUp } from '../CountUp';
+import { EyebrowPill } from '../StickerBadge';
+
+const SPRING = { type: 'spring' as const, stiffness: 250, damping: 23 };
+
+interface DirectorCutProps {
+  data: WrappedData;
+  mode: PrivacyMode;
+}
+
+/* ============================================================================
+ * CARD 11 — THE HEAT INDEX (WHO TOOK THE MOST HEAT + PULL-QUOTE KEYWORDS)
+ * ========================================================================== */
+export const Card11HeatIndex: React.FC<DirectorCutProps> = ({ data, mode }) => {
+  const h = data.card_heatIndex;
+
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-white">
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center justify-between"
+      >
+        <EyebrowPill bg="rgba(255, 70, 50, 0.24)" color="#FF8A7A">
+          <Flame className="h-3.5 w-3.5" />
+          {h.eyebrow}
+        </EyebrowPill>
+        <span className="rounded-full bg-[#FFE047] px-2.5 py-0.5 font-mono-tabular text-[10px] font-extrabold uppercase text-[#111]">
+          PEAK HEAT: {h.peakHeatHourLabel}
+        </span>
+      </motion.div>
+
+      <div className="my-auto">
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="font-display text-[25px] font-extrabold leading-[1.0] tracking-[-0.03em]"
+        >
+          {h.headline}
+        </motion.h2>
+
+        {/* Ranked Heat Scoreboard */}
+        <div className="mt-3.5 space-y-2">
+          {h.platforms.map((p, idx) => (
+            <motion.div
+              key={p.platform}
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.16 + idx * 0.1, ...SPRING }}
+              className={`rounded-2xl border px-3.5 py-2.5 backdrop-blur-md ${
+                idx === 0
+                  ? 'border-[#FF5A36]/60 bg-[#FF5A36]/18'
+                  : 'border-white/15 bg-black/35'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="flex h-7 w-7 items-center justify-center rounded-lg font-display text-sm font-extrabold text-[#111]"
+                    style={{ backgroundColor: idx === 0 ? '#FFE047' : '#00E5A3' }}
+                  >
+                    #{p.rank}
+                  </span>
+                  <div>
+                    <div className="font-grotesk text-[15px] font-extrabold leading-tight">
+                      {p.platform}
+                    </div>
+                    <div className="font-mono-tabular text-[10px] text-white/70">
+                      {p.annoyedCount} heated · {p.praiseCount} praise · {p.exclCount.toLocaleString()} !
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div
+                    className="font-grotesk text-[21px] font-extrabold leading-none tabular-nums"
+                    style={{ color: idx === 0 ? '#FFE047' : '#00E5A3' }}
+                  >
+                    {p.annoyedPct}%
+                  </div>
+                  <div className="mt-0.5 text-[9.5px] font-bold uppercase text-white/55">
+                    heat rate
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Editorial Pull-Quote Keyword Cards: Praise vs. Frustration */}
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+          {/* Praise Pull-Quotes */}
+          <motion.div
+            initial={{ opacity: 0, y: 18, rotate: -2 }}
+            animate={{ opacity: 1, y: 0, rotate: -1 }}
+            transition={{ delay: 0.42, ...SPRING }}
+            className="rounded-2xl border-2 border-[#121212] bg-[#D9FF00] p-3 text-[#121212] zine-shadow-sm"
+          >
+            <div className="flex items-center justify-between text-[9.5px] font-extrabold uppercase tracking-[0.13em]">
+              <span className="flex items-center gap-1">
+                <Quote className="h-3 w-3" /> High Praise
+              </span>
+              <Sparkles className="h-3 w-3" />
+            </div>
+            <div className="mt-2 space-y-1">
+              {h.praiseQuotes.slice(0, 4).map((kw) => (
+                <div key={kw.word} className="flex items-baseline justify-between gap-1">
+                  <span className="truncate font-grotesk text-[13px] font-extrabold italic leading-tight">
+                    “{kw.word}”
+                  </span>
+                  <span className="shrink-0 font-mono-tabular text-[10px] font-extrabold opacity-70">
+                    {kw.count}×
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Frustration Pull-Quotes (uncensored in Personal, lightly bleeped in Safe) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18, rotate: 2 }}
+            animate={{ opacity: 1, y: 0, rotate: 1 }}
+            transition={{ delay: 0.54, ...SPRING }}
+            className="rounded-2xl border-2 border-[#121212] bg-[#FFF4EB] p-3 text-[#121212] zine-shadow-sm"
+          >
+            <div className="flex items-center justify-between text-[9.5px] font-extrabold uppercase tracking-[0.13em] text-[#D92D20]">
+              <span className="flex items-center gap-1">
+                <Quote className="h-3 w-3" /> Peak Heat
+              </span>
+              <span>{mode === 'safe' ? 'PG' : 'RAW'}</span>
+            </div>
+            <div className="mt-2 space-y-1">
+              {h.frustrationQuotes.slice(0, 4).map((kw) => {
+                const label = mode === 'safe' && kw.safeWord ? kw.safeWord : kw.word;
+                return (
+                  <div key={kw.word} className="flex items-baseline justify-between gap-1">
+                    <span className="truncate font-grotesk text-[13px] font-extrabold italic leading-tight">
+                      “{label}”
+                    </span>
+                    <span className="shrink-0 font-mono-tabular text-[10px] font-extrabold text-[#D92D20]">
+                      {kw.count}×
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Exclamation Point Contrast Pill */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.68 }}
+          className="mt-3 rounded-xl border border-white/15 bg-black/40 px-3.5 py-2 text-[11px] font-semibold leading-snug text-white/85"
+        >
+          <span className="font-extrabold text-[#FFE047]">! Energy:</span> {h.exclSplitHeadline}
+        </motion.div>
+      </div>
+
+      <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/55">
+        Full frustration &amp; praise ledger inside Receipts
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+ * CARD 12 — EVOLUTION OF A PROMPT (Q1->Q4 ARC + TASTE VS PLUMBING + LEARNING)
+ * ========================================================================== */
+export const Card12PromptEvolution: React.FC<DirectorCutProps> = ({ data }) => {
+  const e = data.card_promptEvolution;
+  const maxW = Math.max(1, ...e.quarters.map((q) => q.avgWords));
+  const plumbingPct = Math.max(0, Math.round((100 - e.tasteSharePct) * 10) / 10);
+
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-white">
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center justify-between"
+      >
+        <EyebrowPill bg="rgba(0, 229, 255, 0.18)" color="#00E5FF">
+          <TrendingUp className="h-3.5 w-3.5" />
+          {e.eyebrow}
+        </EyebrowPill>
+        <span className="rounded-full bg-[#D9FF00] px-2.5 py-0.5 font-mono-tabular text-[10px] font-extrabold text-[#111]">
+          {e.growthMultiplier}× DEEPER
+        </span>
+      </motion.div>
+
+      <div className="my-auto">
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="font-display text-[25px] font-extrabold leading-[1.0] tracking-[-0.03em]"
+        >
+          {e.headline}
+        </motion.h2>
+
+        {/* Q1 -> Q4 Escalating Prompt Depth Chart */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.18 }}
+          className="mt-3.5 rounded-2xl border border-white/15 bg-black/35 p-3.5 backdrop-blur-md"
+        >
+          <div className="mb-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.13em] text-white/65">
+            <span>Avg Words / Prompt (Q1 → Q4)</span>
+            <span className="text-[#D9FF00]">Claude Code Arc</span>
+          </div>
+
+          <div className="grid grid-cols-4 gap-2 items-end h-[118px]">
+            {e.quarters.map((q, idx) => {
+              const barPct = Math.max(14, Math.round((q.avgWords / maxW) * 100));
+              const isPeak = idx === e.quarters.length - 1;
+              return (
+                <div key={q.quarter} className="flex h-full flex-col items-center justify-end gap-1">
+                  <span
+                    className={`font-mono-tabular text-[11px] font-extrabold ${
+                      isPeak ? 'text-[#D9FF00]' : 'text-white/90'
+                    }`}
+                  >
+                    {Math.round(q.avgWords)}w
+                  </span>
+                  <div className="flex h-[78px] w-full items-end">
+                    <motion.div
+                      initial={{ height: 0 }}
+                      animate={{ height: `${barPct}%` }}
+                      transition={{ delay: 0.25 + idx * 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                      className="w-full rounded-t-xl"
+                      style={{
+                        background: isPeak
+                          ? 'linear-gradient(180deg, #D9FF00 0%, #1DB954 100%)'
+                          : 'linear-gradient(180deg, #00E5FF 0%, #2563EB 100%)',
+                      }}
+                    />
+                  </div>
+                  <span className="font-mono-tabular text-[10px] font-extrabold text-white/75">
+                    {q.quarter}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-2 border-t border-white/10 pt-2 text-[10px] leading-snug text-white/65">
+            {e.voiceNote}
+          </p>
+        </motion.div>
+
+        {/* Taste vs. Plumbing Ratio */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="mt-3 rounded-2xl border border-white/15 bg-black/35 p-3.5 backdrop-blur-md"
+        >
+          <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.12em]">
+            <span className="text-[#D9FF00]">Taste &amp; Ideas ({e.tasteSharePct}%)</span>
+            <span className="text-[#FF80CC]">Plumbing &amp; Ops ({plumbingPct}%)</span>
+          </div>
+          <div className="mt-1.5 flex h-3.5 w-full overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${e.tasteSharePct}%` }}
+              transition={{ delay: 0.55, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full bg-gradient-to-r from-[#D9FF00] to-[#00E5A3]"
+            />
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${plumbingPct}%` }}
+              transition={{ delay: 0.62, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full bg-gradient-to-r from-[#F037A5] to-[#7C3AED]"
+            />
+          </div>
+          <div className="mt-1.5 flex items-center justify-between font-mono-tabular text-[10px] text-white/70">
+            <span>Knowledge + Design: {e.tasteCount.toLocaleString()}</span>
+            <span>Debug + Ops: {e.plumbingCount.toLocaleString()}</span>
+          </div>
+        </motion.div>
+
+        {/* Learning Curve Callout */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.65, ...SPRING }}
+          className="mt-3 flex items-center gap-3 rounded-2xl bg-[#121212] p-3 text-white zine-shadow-light"
+        >
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#00E5FF] text-[#111]">
+            <GraduationCap className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="font-mono-tabular text-[11px] font-extrabold text-[#00E5FF]">
+              {e.learningCount.toLocaleString()} “WAIT, HOW DOES THAT WORK?” PROMPTS
+            </div>
+            <p className="text-[11px] leading-snug text-white/80">
+              {e.learningHeadline}
+            </p>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/55">
+        See all 6 prompt categories inside Receipts
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+ * CARD 13 — THE VIBE-CODER FLEX (AI LEVERAGE + SHIP VS SCRATCH + 1-WORD BOSS)
+ * ========================================================================== */
+export const Card13VibeCoderFlex: React.FC<DirectorCutProps> = ({ data }) => {
+  const v = data.card_vibeCoderFlex;
+  const totalDecisions = Math.max(1, v.shipCount + v.scratchCount);
+  const shipPct = Math.round((v.shipCount / totalDecisions) * 100);
+
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-white">
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center justify-between"
+      >
+        <EyebrowPill bg="rgba(217, 255, 0, 0.18)" color="#D9FF00">
+          <Zap className="h-3.5 w-3.5" />
+          {v.eyebrow}
+        </EyebrowPill>
+        <span className="rounded-full bg-[#FF49B4] px-2.5 py-0.5 font-mono-tabular text-[10px] font-extrabold uppercase text-white">
+          LET AI DRIVE
+        </span>
+      </motion.div>
+
+      <div className="my-auto">
+        {/* Hero Leverage Multiplier */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.14, ...SPRING }}
+          className="flex items-baseline gap-2.5"
+        >
+          <span className="font-display text-[62px] font-extrabold leading-[0.86] text-[#D9FF00]">
+            <CountUp end={v.autonomyRatio} decimals={1} duration={1300} suffix="×" />
+          </span>
+          <div className="min-w-0 leading-tight">
+            <div className="font-grotesk text-[19px] font-extrabold uppercase tracking-tight text-white">
+              LEVERAGE
+            </div>
+            <div className="font-mono-tabular text-[10px] font-bold text-[#00E5FF]">
+              ACTIONS PER PROMPT
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.28 }}
+          className="mt-2 text-[12.5px] font-semibold leading-snug text-white/85"
+        >
+          {v.autonomySubline}
+        </motion.p>
+
+        {/* Ship It vs. Scratch That Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, ...SPRING }}
+          className="mt-4 rounded-2xl border border-white/15 bg-black/38 p-3.5 backdrop-blur-md"
+        >
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#1DB954]">
+              <Rocket className="h-3.5 w-3.5" />
+              Ship It vs. Scratch That
+            </span>
+            <span className="rounded-md bg-[#1DB954] px-2 py-0.5 font-mono-tabular text-[11px] font-extrabold text-black">
+              {v.shipToScratchRatio}× SHIP BIAS
+            </span>
+          </div>
+          <div className="mt-2 flex h-3.5 w-full overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${shipPct}%` }}
+              transition={{ delay: 0.5, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full bg-gradient-to-r from-[#1DB954] to-[#D9FF00]"
+            />
+            <div className="h-full flex-1 bg-[#FF4632]" />
+          </div>
+          <div className="mt-1.5 flex items-center justify-between font-mono-tabular text-[10.5px] font-bold">
+            <span className="text-[#D9FF00]">Ship / Approve: {v.shipCount.toLocaleString()}</span>
+            <span className="text-[#FF8A7A]">Revert / Undo: {v.scratchCount.toLocaleString()}</span>
+          </div>
+        </motion.div>
+
+        {/* 1-Word Executive Approvals Sticker Wall */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.58, ...SPRING }}
+          className="mt-3.5 rounded-2xl border-2 border-[#121212] bg-[#FAF4E8] p-3.5 text-[#121212] zine-shadow"
+        >
+          <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#5B2EFF]">
+            <span>1-Word Executive Commands</span>
+            <span className="font-mono-tabular text-[#121212]/60">TOP REPLIES</span>
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {v.oneWordApprovals.slice(0, 7).map((cmd, idx) => (
+              <motion.span
+                key={cmd.word}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.66 + idx * 0.05, ...SPRING }}
+                className={`inline-flex items-center gap-1 rounded-xl border-2 border-[#121212] px-2.5 py-1 font-grotesk text-[12px] font-extrabold uppercase ${
+                  idx === 0
+                    ? 'bg-[#D9FF00] text-[#121212]'
+                    : idx === 1
+                      ? 'bg-[#121212] text-[#D9FF00]'
+                      : idx === 2
+                        ? 'bg-[#FF49B4] text-white'
+                        : 'bg-white text-[#121212]'
+                }`}
+              >
+                {cmd.word}
+                <span className="font-mono-tabular text-[10px] opacity-75">
+                  {cmd.count}×
+                </span>
+              </motion.span>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/55">
+        You set direction · the fleet executed {v.totalActions.toLocaleString()} steps
+      </div>
+    </div>
+  );
+};
