@@ -354,6 +354,8 @@ export const Card11Quirks: React.FC<ActThreeProps> = ({ data }) => {
  * ========================================================================== */
 export const Card12WildestDay: React.FC<ActThreeProps> = ({ data, mode }) => {
   const w = data.card12_wildestDay;
+  const p1Name = data.meta.platforms[0]?.name ?? 'Primary AI';
+  const p2Name = data.meta.platforms[1]?.name;
   const total = Math.max(1, w.claudePrompts + w.codexPrompts);
   const claudePct = Math.round((w.claudePrompts / total) * 100);
   const codexPct = 100 - claudePct;
@@ -429,15 +431,15 @@ export const Card12WildestDay: React.FC<ActThreeProps> = ({ data, mode }) => {
             </div>
           </div>
 
-          {/* Dual platform bar */}
+          {/* Platform bar */}
           <div className="mt-3.5">
             <div className="mb-1 flex justify-between font-mono-tabular text-[10px] font-bold">
-              <span>Claude Code ({w.claudePrompts})</span>
-              <span>Codex ({w.codexPrompts})</span>
+              <span>{p1Name} ({w.claudePrompts})</span>
+              {p2Name && w.codexPrompts > 0 && <span>{p2Name} ({w.codexPrompts})</span>}
             </div>
             <div className="flex h-3 w-full overflow-hidden rounded-full border border-[#121212]">
               <div style={{ width: `${claudePct}%` }} className="bg-[#FF6B2C]" />
-              <div style={{ width: `${codexPct}%` }} className="bg-[#00C896]" />
+              {codexPct > 0 && <div style={{ width: `${codexPct}%` }} className="bg-[#00C896]" />}
             </div>
           </div>
 

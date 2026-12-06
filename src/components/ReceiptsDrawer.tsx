@@ -30,6 +30,10 @@ export const ReceiptsDrawer: React.FC<ReceiptsDrawerProps> = ({
   const praise = data.extraReceipts.praiseKeywords;
   const categories = data.extraReceipts.promptCategories;
 
+  const p1Name = data.meta.platforms[0]?.name ?? 'Primary AI';
+  const p2Name = data.meta.platforms[1]?.name;
+  const p1Short = p1Name.slice(0, 3).toUpperCase();
+  const p2Short = p2Name ? p2Name.slice(0, 3).toUpperCase() : '';
   const ccTotal = Math.max(1, rd.claudeRubberDuck + rd.claudeShipyard);
   const cxTotal = Math.max(1, rd.codexRubberDuck + rd.codexShipyard);
   const ccDuckPct = Math.round((rd.claudeRubberDuck / ccTotal) * 100);
@@ -126,7 +130,8 @@ export const ReceiptsDrawer: React.FC<ReceiptsDrawerProps> = ({
                           Top: <strong>{pickText(m.topProject, mode)}</strong>
                         </span>
                         <span className="font-mono-tabular text-[10px]">
-                          CC {m.claudePrompts} · CX {m.codexPrompts}
+                          {p1Short} {m.claudePrompts}
+                          {p2Short && m.codexPrompts > 0 ? ` · ${p2Short} ${m.codexPrompts}` : ''}
                         </span>
                       </div>
                       <div className="mt-0.5 font-mono-tabular text-[10px] text-[#121212]/55">
@@ -177,24 +182,26 @@ export const ReceiptsDrawer: React.FC<ReceiptsDrawerProps> = ({
                     <div className="mt-3.5 space-y-2.5 border-t border-dashed border-[#121212]/20 pt-3">
                       <div>
                         <div className="mb-1 flex justify-between font-mono-tabular text-[10.5px] font-bold">
-                          <span>Claude Code</span>
-                          <span>{ccDuckPct}% Duck · {100 - ccDuckPct}% Shipyard</span>
+                          <span>{p1Name}</span>
+                          <span>{ccDuckPct}% Think · {100 - ccDuckPct}% Build</span>
                         </div>
                         <div className="flex h-3 overflow-hidden rounded-full border border-[#121212]">
                           <div style={{ width: `${ccDuckPct}%` }} className="bg-[#F59B23]" />
                           <div className="flex-1 bg-[#1DB954]" />
                         </div>
                       </div>
+                      {p2Name && rd.codexRubberDuck + rd.codexShipyard > 0 && (
                       <div>
                         <div className="mb-1 flex justify-between font-mono-tabular text-[10.5px] font-bold">
-                          <span>Codex</span>
-                          <span>{cxDuckPct}% Duck · {100 - cxDuckPct}% Shipyard</span>
+                          <span>{p2Name}</span>
+                          <span>{cxDuckPct}% Think · {100 - cxDuckPct}% Build</span>
                         </div>
                         <div className="flex h-3 overflow-hidden rounded-full border border-[#121212]">
                           <div style={{ width: `${cxDuckPct}%` }} className="bg-[#F59B23]" />
                           <div className="flex-1 bg-[#1DB954]" />
                         </div>
                       </div>
+                      )}
                     </div>
                   </div>
                 </div>

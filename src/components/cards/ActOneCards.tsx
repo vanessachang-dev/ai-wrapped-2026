@@ -239,6 +239,10 @@ export const Card02FirstPrompt: React.FC<CardProps> = ({ data, mode }) => {
 export const Card03Scale: React.FC<CardProps> = ({ data }) => {
   const s = data.card03_scale;
   const billions = s.totalTokens / 1e9;
+  const p1 = data.meta.platforms[0];
+  const p2 = data.meta.platforms[1];
+  const p1Name = p1?.name ?? 'Primary AI';
+  const p2Name = p2?.name;
   return (
     <div className="relative flex h-full w-full flex-col justify-between px-6 pt-16 pb-20 text-white">
       <motion.div
@@ -267,7 +271,7 @@ export const Card03Scale: React.FC<CardProps> = ({ data }) => {
           transition={{ delay: 0.24, ...SPRING }}
           className="mt-1 font-display text-[76px] font-extrabold leading-[0.88] tracking-[-0.05em] text-white"
         >
-          <CountUp end={billions} decimals={1} duration={1550} suffix="B" />
+          <CountUp end={billions >= 0.1 ? billions : s.totalTokens / 1e6} decimals={1} duration={1550} suffix={billions >= 0.1 ? 'B' : 'M'} />
         </motion.div>
 
         <motion.div
@@ -276,9 +280,13 @@ export const Card03Scale: React.FC<CardProps> = ({ data }) => {
           transition={{ delay: 0.45 }}
           className="mt-2 flex items-center gap-2 font-mono-tabular text-xs font-semibold text-white/80"
         >
-          <span>Claude Code {s.claudeTokensFormatted}</span>
-          <span className="opacity-40">•</span>
-          <span>Codex {s.codexTokensFormatted}</span>
+          <span>{p1Name} {s.claudeTokensFormatted}</span>
+          {p2Name && s.codexPrompts > 0 && (
+            <>
+              <span className="opacity-40">•</span>
+              <span>{p2Name} {s.codexTokensFormatted}</span>
+            </>
+          )}
         </motion.div>
 
         {/* Stat Grid */}
@@ -331,7 +339,8 @@ export const Card03Scale: React.FC<CardProps> = ({ data }) => {
       </div>
 
       <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-        {s.claudePrompts.toLocaleString()} Claude Code · {s.codexPrompts.toLocaleString()} Codex
+        {s.claudePrompts.toLocaleString()} {p1Name}
+        {p2Name && s.codexPrompts > 0 ? ` · ${s.codexPrompts.toLocaleString()} ${p2Name}` : ''}
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sqlite3
+import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -151,7 +152,6 @@ def format_model_name(model_id: str) -> str:
     low = cleaned.lower()
     if low.startswith("claude-"):
         rest = cleaned[7:]
-        # Convert major-minor pairs like opus-4-8 -> Opus 4.8
         rest = re.sub(r"-(\d+)-(\d+)$", r" \1.\2", rest)
         rest = re.sub(r"-(\d+)$", r" \1", rest)
         parts = [p.capitalize() if not re.match(r"^\d", p) else p for p in rest.replace("-", " ").split()]
@@ -161,6 +161,9 @@ def format_model_name(model_id: str) -> str:
         head = "GPT-" + parts[1] if len(parts) > 1 else "GPT"
         tail = " ".join(p.capitalize() for p in parts[2:])
         return f"{head} {tail}".strip()
+    if re.match(r"^o\d+", low):
+        parts = cleaned.split("-")
+        return " ".join([parts[0].lower(), *(p.capitalize() for p in parts[1:])]).strip()
     if low == "codex-auto-review":
         return "Codex Auto Review"
     return " ".join(p.capitalize() for p in re.split(r"[-_]+", cleaned))
@@ -394,6 +397,68 @@ def extract_codex_user_text(item_json_str: str) -> str:
                 t = c.get("text") or c.get("input_text") or ""
                 if isinstance(t, str):
                     parts.append(t)
+        return " ".join(parts)
+    return ""
+
+
+def load_export_conversations(export_path: Path) -> list[dict[str, Any]]:
+    """Load conversations from a .json file (e.g. conversations.json) or a .zip export archive."""
+    if not export_path.exists():
+        return []
+    convs: list[dict[str, Any]] = []
+    if export_path.suffix.lower() == ".zip":
+        with zipfile.ZipFile(export_path, "r") as zf:
+            names = sorted(
+                n for n in zf.namelist()
+                if n.lower().endswith(".json") and "conversation" in os.path.basename(n).lower()
+            )
+            for name in names:
+                try:
+                    payload = json.loads(zf.read(name).decode("utf-8", errors="replace"))
+                    if isinstance(payload, list):
+                        convs.extend(x for x in payload if isinstance(x, dict))
+                except Exception:
+                    continue
+    else:
+        try:
+            payload = json.loads(export_path.read_text(encoding="utf-8", errors="replace"))
+            if isinstance(payload, list):
+                convs.extend(x for x in payload if isinstance(x, dict))
+        except Exception:
+            pass
+    return convs
+
+
+def _extract_chatgpt_text(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if not isinstance(content, dict):
+        return ""
+    if isinstance(content.get("text"), str):
+        return content["text"]
+    parts = content.get("parts")
+    if isinstance(parts, list):
+        out = []
+        for part in parts:
+            if isinstance(part, str):
+                out.append(part)
+            elif isinstance(part, dict) and isinstance(part.get("text"), str):
+                out.append(part["text"])
+        return " ".join(out)
+    return ""
+
+
+def _extract_claude_web_text(msg: dict[str, Any]) -> str:
+    if isinstance(msg.get("text"), str) and msg["text"].strip():
+        return msg["text"]
+    content = msg.get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            if isinstance(item, dict) and isinstance(item.get("text"), str):
+                parts.append(item["text"])
         return " ".join(parts)
     return ""
 
@@ -676,6 +741,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--tz", type=str, default=None, help="Optional IANA timezone (e.g. America/New_York); default: system local timezone")
     parser.add_argument("--claude-dir", type=Path, default=Path.home() / ".claude", help="Claude Code data directory (default: ~/.claude)")
     parser.add_argument("--codex-dir", type=Path, default=Path.home() / ".codex", help="Codex data directory (default: ~/.codex)")
+    parser.add_argument("--chatgpt-export", type=Path, default=None, help="Optional ChatGPT export (.zip or conversations.json)")
+    parser.add_argument("--claude-web-export", type=Path, default=None, help="Optional Claude.ai web export (.zip or conversations.json)")
     parser.add_argument("--exclude", type=str, default="", help="Comma-separated privacy exclusion keywords/paths")
     parser.add_argument("--output", type=Path, default=default_out, help="Output JSON path (default: src/data/wrapped-data.json)")
     return parser.parse_args()
@@ -711,6 +778,7 @@ def main() -> None:
 
     claude_sessions: set[str] = set()
     codex_sessions: set[str] = set()
+    codex_tool_logged_sessions: set[str] = set()
 
     proj_prompts_total: Counter[str] = Counter()
     proj_prompts_claude: Counter[str] = Counter()
@@ -1008,6 +1076,7 @@ def main() -> None:
                 hr = dt.hour
 
                 codex_sessions.add(tid)
+                codex_tool_logged_sessions.add(tid)
                 daily_codex[day] += 1
                 hourly_codex[hr] += 1
                 weekday_counts[dt.weekday()] += 1
@@ -1051,6 +1120,130 @@ def main() -> None:
         finally:
             sconn.close()
             hconn.close()
+
+    # 4. Optional ChatGPT web export (--chatgpt-export: .zip or conversations.json)
+    if args.chatgpt_export:
+        cgpt_path = args.chatgpt_export.expanduser()
+        cgpt_convs = load_export_conversations(cgpt_path)
+        cgpt_prompts = 0
+        cgpt_convs_used: set[str] = set()
+        for c_idx, conv in enumerate(cgpt_convs):
+            title = conv.get("title") or ""
+            if is_skipped(title, exclude_tokens):
+                continue
+            cid = str(conv.get("conversation_id") or conv.get("id") or f"cgpt:{c_idx}")
+            default_model = conv.get("default_model_slug") or ""
+            mapping = conv.get("mapping")
+            if not isinstance(mapping, dict):
+                continue
+            for node in mapping.values():
+                if not isinstance(node, dict):
+                    continue
+                msg = node.get("message")
+                if not isinstance(msg, dict):
+                    continue
+                author = msg.get("author") or {}
+                role = author.get("role")
+                ts_sec = msg.get("create_time") or conv.get("create_time")
+                if not ts_sec or not isinstance(ts_sec, (int, float)):
+                    continue
+                if not (jan1_s <= ts_sec < end_s_excl):
+                    continue
+                dt = datetime.datetime.fromtimestamp(ts_sec, tz=tz)
+                mon = dt.strftime("%Y-%m")
+                meta = msg.get("metadata") or {}
+                m_slug = meta.get("model_slug") or default_model
+                if role == "assistant":
+                    if m_slug:
+                        codex_model_turns[m_slug] += 1
+                        month_model_counts[mon][m_slug] += 1
+                    continue
+                if role != "user":
+                    continue
+                txt = _extract_chatgpt_text(msg.get("content"))
+                if not txt.strip() or is_skipped(txt, exclude_tokens):
+                    continue
+                ts_ms = int(ts_sec * 1000)
+                if earliest_prompt is None or ts_ms < earliest_prompt[0]:
+                    earliest_prompt = (ts_ms, dt, "Codex", "")
+                day = dt.strftime("%Y-%m-%d")
+                hr = dt.hour
+                codex_sessions.add(f"cgpt:{cid}")
+                cgpt_convs_used.add(cid)
+                cgpt_prompts += 1
+                daily_codex[day] += 1
+                hourly_codex[hr] += 1
+                weekday_counts[dt.weekday()] += 1
+                day_sessions[day].add(f"cgpt:{cid}")
+                day_hours[day][hr] += 1
+                if m_slug:
+                    month_model_counts[mon][m_slug] += 1
+                analyze_prompt_text(txt, codex_quirks, dt, ext_stats)
+        if cgpt_prompts > 0:
+            data_notes.append(
+                f"Included {cgpt_prompts:,} prompts across {len(cgpt_convs_used):,} conversations from ChatGPT web export (note: web exports omit token counts)."
+            )
+
+    # 5. Optional Claude.ai web export (--claude-web-export: .zip or conversations.json)
+    if args.claude_web_export:
+        cweb_path = args.claude_web_export.expanduser()
+        cweb_convs = load_export_conversations(cweb_path)
+        cweb_prompts = 0
+        cweb_convs_used: set[str] = set()
+        for c_idx, conv in enumerate(cweb_convs):
+            title = conv.get("name") or conv.get("title") or ""
+            if is_skipped(title, exclude_tokens):
+                continue
+            cid = str(conv.get("uuid") or conv.get("id") or f"cweb:{c_idx}")
+            default_model = conv.get("model") or "claude-sonnet-4"
+            msgs = conv.get("chat_messages")
+            if not isinstance(msgs, list):
+                continue
+            for m_obj in msgs:
+                if not isinstance(m_obj, dict):
+                    continue
+                sender = (m_obj.get("sender") or m_obj.get("role") or "").lower()
+                ts_raw = m_obj.get("created_at") or conv.get("created_at")
+                if not ts_raw or not isinstance(ts_raw, str):
+                    continue
+                try:
+                    dt = datetime.datetime.fromisoformat(ts_raw.replace("Z", "+00:00")).astimezone(tz)
+                except Exception:
+                    continue
+                if not (jan1_dt <= dt < end_dt_excl):
+                    continue
+                mon = dt.strftime("%Y-%m")
+                m_slug = m_obj.get("model") or default_model
+                if sender in ("assistant", "claude"):
+                    if m_slug:
+                        claude_models_turns[m_slug] += 1
+                        month_model_counts[mon][m_slug] += 1
+                    continue
+                if sender not in ("human", "user"):
+                    continue
+                txt = _extract_claude_web_text(m_obj)
+                if not txt.strip() or is_skipped(txt, exclude_tokens):
+                    continue
+                ts_ms = int(dt.timestamp() * 1000)
+                if earliest_prompt is None or ts_ms < earliest_prompt[0]:
+                    earliest_prompt = (ts_ms, dt, "Claude Code", "")
+                day = dt.strftime("%Y-%m-%d")
+                hr = dt.hour
+                claude_sessions.add(f"cweb:{cid}")
+                cweb_convs_used.add(cid)
+                cweb_prompts += 1
+                daily_claude[day] += 1
+                hourly_claude[hr] += 1
+                weekday_counts[dt.weekday()] += 1
+                day_sessions[day].add(f"cweb:{cid}")
+                day_hours[day][hr] += 1
+                if m_slug:
+                    month_model_counts[mon][m_slug] += 1
+                analyze_prompt_text(txt, claude_quirks, dt, ext_stats)
+        if cweb_prompts > 0:
+            data_notes.append(
+                f"Included {cweb_prompts:,} prompts across {len(cweb_convs_used):,} conversations from Claude.ai web export (note: web exports omit token counts)."
+            )
 
     # Aggregate totals
     claude_prompts = sum(daily_claude.values())
@@ -1097,13 +1290,18 @@ def main() -> None:
 
     # Top Models
     all_models: list[tuple[str, str, int, int]] = []
-    for m, tok in claude_models_tokens.items():
-        if m != "unknown" and tok > 0:
-            all_models.append((m, "Claude Code", claude_models_turns[m], tok))
-    for m, tok in codex_model_tokens.items():
-        if m != "unknown" and tok > 0:
-            all_models.append((m, "Codex", codex_model_turns[m], tok))
-    all_models.sort(key=lambda x: x[3], reverse=True)
+    seen_claude_m = set(claude_models_tokens.keys()) | set(claude_models_turns.keys())
+    for m in seen_claude_m:
+        tok, turns = claude_models_tokens[m], claude_models_turns[m]
+        if m != "unknown" and (tok > 0 or turns > 0):
+            all_models.append((m, "Claude Code", turns, tok))
+    seen_codex_m = set(codex_model_tokens.keys()) | set(codex_model_turns.keys())
+    for m in seen_codex_m:
+        tok, turns = codex_model_tokens[m], codex_model_turns[m]
+        if m != "unknown" and (tok > 0 or turns > 0):
+            all_models.append((m, "Codex", turns, tok))
+    all_models.sort(key=lambda x: (x[3], x[2]), reverse=True)
+    total_model_turns = sum(x[2] for x in all_models)
 
     top_models = []
     cl_idx, cx_idx = 0, 0
@@ -1114,6 +1312,7 @@ def main() -> None:
         else:
             color = MODEL_ACCENTS_CODEX[cx_idx % len(MODEL_ACCENTS_CODEX)]
             cx_idx += 1
+        share = round(tok * 100 / total_tokens, 1) if total_tokens else (round(turns * 100 / total_model_turns, 1) if total_model_turns else 0.0)
         top_models.append({
             "rank": idx,
             "name": m,
@@ -1122,7 +1321,7 @@ def main() -> None:
             "turns": turns,
             "tokens": tok,
             "tokensFormatted": format_tokens(tok),
-            "sharePct": round(tok * 100 / total_tokens, 1) if total_tokens else 0.0,
+            "sharePct": share,
             "accentColor": color,
         })
 
@@ -1306,12 +1505,17 @@ def main() -> None:
     # Quiz options from actual models (padded safely if fewer than 4 models)
     quiz_options = []
     for idx, m in enumerate(top_models[:4]):
+        callout = (
+            f"{m['tokensFormatted']} tokens ({m['sharePct']}%)"
+            if m["tokens"] > 0
+            else f"{m['turns']:,} turns ({m['sharePct']}%)"
+        )
         quiz_options.append({
             "id": re.sub(r"[^a-z0-9]+", "-", m["name"].lower()).strip("-") or f"model-{idx}",
             "label": m["displayName"],
             "sublabel": f"{m['platform']} · {m['turns']:,} turns",
             "isCorrect": idx == 0,
-            "statCallout": f"{m['tokensFormatted']} tokens ({m['sharePct']}%)",
+            "statCallout": callout,
             "accentColor": m["accentColor"],
         })
     fallback_labels = ["Claude Opus", "Claude Sonnet", "GPT Codex", "Claude Haiku"]
@@ -1409,14 +1613,22 @@ def main() -> None:
         },
         "card05_quiz": {
             "eyebrow": "POP QUIZ",
-            "question": f"Which model carried the heaviest token load in your {year} stack?",
+            "question": f"Which model carried the heaviest load in your {year} stack?",
             "options": quiz_options,
             "winnerHeadline": f"{top_model_obj['displayName']} took the crown.",
-            "winnerBody": f"It processed {top_model_obj['tokensFormatted']} tokens across {top_model_obj['turns']:,} turns—{top_model_obj['sharePct']}% of your logged compute.",
+            "winnerBody": (
+                f"It processed {top_model_obj['tokensFormatted']} tokens across {top_model_obj['turns']:,} turns—{top_model_obj['sharePct']}% of your logged compute."
+                if top_model_obj["tokens"] > 0
+                else f"It handled {top_model_obj['turns']:,} turns—{top_model_obj['sharePct']}% of your logged model replies."
+            ),
         },
         "card06_topModels": {
             "eyebrow": "YOUR TOP MODELS",
-            "headline": f"You cycled through {len(all_models)} models—and pushed {top_model_obj['displayName']} to {top_model_obj['tokensFormatted']}.",
+            "headline": (
+                f"You cycled through {len(all_models)} models—and pushed {top_model_obj['displayName']} to {top_model_obj['tokensFormatted']}."
+                if top_model_obj["tokens"] > 0
+                else f"You cycled through {len(all_models)} models—led by {top_model_obj['displayName']} ({top_model_obj['turns']:,} turns)."
+            ),
             "models": top_models,
         },
         "card07_platformSprint": {
@@ -1606,7 +1818,7 @@ def main() -> None:
             total_prompts, ext_stats["ship_count"], ext_stats["scratch_count"], ext_stats["one_word"],
         ),
         "extraReceipts": _build_extra_receipts(
-            proj_sids_seen, claude_session_edits, codex_sessions, codex_session_edits,
+            proj_sids_seen, claude_session_edits, codex_tool_logged_sessions, codex_session_edits,
             claude_quirks, codex_quirks, ext_stats["categories"], total_prompts,
         ),
     }

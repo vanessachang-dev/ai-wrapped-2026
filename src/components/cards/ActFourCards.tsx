@@ -423,7 +423,7 @@ export const Card14Summary: React.FC<Card14Props> = ({
 
         {/* Bottom Wrapped Watermark */}
         <div className="relative z-10 mt-3 flex items-center justify-between border-t border-current/15 pt-2.5 text-[9.5px] font-extrabold uppercase tracking-[0.14em]" style={{ color: theme.muted }}>
-          <span>CLAUDE CODE × CODEX</span>
+          <span>{data.meta.platforms.map((p) => p.name.toUpperCase()).join(' × ')}</span>
           <span className="font-mono-tabular">{s.totalWordsFormatted} WORDS</span>
         </div>
       </motion.div>

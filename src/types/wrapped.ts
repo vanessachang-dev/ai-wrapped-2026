@@ -32,7 +32,7 @@ export interface TopModel {
   rank: number;
   name: string;
   displayName: string;
-  platform: 'Claude Code' | 'Codex';
+  platform: string;
   turns: number;
   tokens: number;
   tokensFormatted: string;
@@ -46,7 +46,7 @@ export interface SprintMonth {
   claude: number;
   codex: number;
   total: number;
-  winner: 'Claude Code' | 'Codex' | 'Tie';
+  winner: string;
   callout?: string;
 }
 
@@ -56,7 +56,7 @@ export interface TopProject {
   category: string;
   prompts: number;
   sessions: number;
-  primaryPlatform: 'Claude Code' | 'Codex' | 'Both';
+  primaryPlatform: string;
   tagline: DualText;
   accentColor: string;
 }
@@ -86,7 +86,7 @@ export interface MonthlyReceipt {
 
 export interface HeatPlatformRank {
   rank: number;
-  platform: 'Claude Code' | 'Codex';
+  platform: string;
   annoyedCount: number;
   annoyedPct: number;
   praiseCount: number;
@@ -152,7 +152,7 @@ export interface WrappedData {
     date: string;
     displayDate: string;
     time: string;
-    platform: 'Claude Code' | 'Codex';
+    platform: string;
     project: DualText;
     theme: DualText;
     footnote: string;

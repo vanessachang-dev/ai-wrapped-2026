@@ -10,17 +10,19 @@ import {
   RotateCcw,
   Share2,
   ShieldCheck,
+  Upload,
   User,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
-import { wrappedData } from './data/loadWrappedData';
-import { PrivacyMode } from './types/wrapped';
+import { isDemoData, wrappedData as initialWrappedData } from './data/loadWrappedData';
+import { PrivacyMode, WrappedData } from './types/wrapped';
 import { wrappedAudio } from './audio/wrappedAudio';
 import { exportElementAsPng } from './utils/exportPng';
 import { TopographicCanvas } from './components/TopographicCanvas';
 import { ReceiptsDrawer } from './components/ReceiptsDrawer';
+import { ImportModal } from './components/ImportModal';
 import {
   Card01Intro,
   Card02FirstPrompt,
@@ -312,6 +314,11 @@ const cardVariants = {
 };
 
 export function App() {
+  const [activeData, setActiveData] = useState<WrappedData>(initialWrappedData);
+  const [hasCustomData, setHasCustomData] = useState(!isDemoData);
+  const [importOpen, setImportOpen] = useState<boolean>(
+    isDemoData && !getInitialReelMode()
+  );
   const [cardIndex, setCardIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [progress, setProgress] = useState(0); // 0..100
@@ -333,7 +340,8 @@ export function App() {
   const theme = CARD_THEMES[cardIndex];
   const isSummary = cardIndex === TOTAL_CARDS - 1;
   const isQuizWaiting = cardIndex === 4 && !quizAnswered && !reelMode;
-  const effectivePaused = isPaused || isHolding || receiptsOpen || isQuizWaiting || isSummary;
+  const effectivePaused =
+    isPaused || isHolding || receiptsOpen || importOpen || isQuizWaiting || isSummary;
   const activeDurationMs = reelMode
     ? cardIndex === 4 || cardIndex === 6
       ? 3800
@@ -545,7 +553,7 @@ export function App() {
       case 0:
         return (
           <Card01Intro
-            data={wrappedData}
+            data={activeData}
             mode={mode}
             audioStarted={audioStarted && !muted}
             onStartAudio={() => {
@@ -557,15 +565,15 @@ export function App() {
           />
         );
       case 1:
-        return <Card02FirstPrompt data={wrappedData} mode={mode} />;
+        return <Card02FirstPrompt data={activeData} mode={mode} />;
       case 2:
-        return <Card03Scale data={wrappedData} mode={mode} />;
+        return <Card03Scale data={activeData} mode={mode} />;
       case 3:
-        return <Card04Streak data={wrappedData} mode={mode} />;
+        return <Card04Streak data={activeData} mode={mode} />;
       case 4:
         return (
           <Card05Quiz
-            data={wrappedData}
+            data={activeData}
             mode={mode}
             reelMode={reelMode}
             onQuizAnswered={(correct) => {
@@ -576,11 +584,11 @@ export function App() {
           />
         );
       case 5:
-        return <Card06TopModels data={wrappedData} mode={mode} />;
+        return <Card06TopModels data={activeData} mode={mode} />;
       case 6:
         return (
           <Card07PlatformSprint
-            data={wrappedData}
+            data={activeData}
             mode={mode}
             paused={effectivePaused}
             reelMode={reelMode}
@@ -588,25 +596,25 @@ export function App() {
           />
         );
       case 7:
-        return <Card08TopProjects data={wrappedData} mode={mode} />;
+        return <Card08TopProjects data={activeData} mode={mode} />;
       case 8:
-        return <Card09AgentArmy data={wrappedData} mode={mode} />;
+        return <Card09AgentArmy data={activeData} mode={mode} />;
       case 9:
-        return <Card10PeakHours data={wrappedData} mode={mode} />;
+        return <Card10PeakHours data={activeData} mode={mode} />;
       case 10:
-        return <Card11HeatIndex data={wrappedData} mode={mode} />;
+        return <Card11HeatIndex data={activeData} mode={mode} />;
       case 11:
-        return <Card12PromptEvolution data={wrappedData} mode={mode} />;
+        return <Card12PromptEvolution data={activeData} mode={mode} />;
       case 12:
-        return <Card13VibeCoderFlex data={wrappedData} mode={mode} />;
+        return <Card13VibeCoderFlex data={activeData} mode={mode} />;
       case 13:
-        return <Card11Quirks data={wrappedData} mode={mode} />;
+        return <Card11Quirks data={activeData} mode={mode} />;
       case 14:
-        return <Card12WildestDay data={wrappedData} mode={mode} />;
+        return <Card12WildestDay data={activeData} mode={mode} />;
       case 15:
         return (
           <Card13ArchetypeBook
-            data={wrappedData}
+            data={activeData}
             mode={mode}
             reelMode={reelMode}
             onTapSfx={() => wrappedAudio.playTap()}
@@ -615,7 +623,7 @@ export function App() {
       case 16:
         return (
           <Card14Summary
-            data={wrappedData}
+            data={activeData}
             mode={mode}
             publicSafeOnly={PUBLIC_SAFE_ONLY}
             reelMode={reelMode}
@@ -752,6 +760,23 @@ export function App() {
                 </button>
               ) : (
               <div data-no-export="true" className="flex items-center gap-1.5">
+                {/* Upload / Make Your Own button */}
+                <button
+                  type="button"
+                  title="Upload ChatGPT or Claude.ai export to generate your own Wrapped"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setImportOpen(true);
+                  }}
+                  className={`flex h-7 items-center gap-1 rounded-full px-2.5 text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${
+                    !hasCustomData
+                      ? 'bg-[#D9FF00] text-black hover:brightness-105'
+                      : chromePill
+                  }`}
+                >
+                  <Upload className="h-3 w-3" /> {hasCustomData ? 'Import' : 'Make Yours'}
+                </button>
+
                 {/* Reel Auto-Play Mode */}
                 <button
                   type="button"
@@ -872,11 +897,32 @@ export function App() {
           <ReceiptsDrawer
             open={receiptsOpen}
             onClose={() => setReceiptsOpen(false)}
-            data={wrappedData}
+            data={activeData}
             mode={mode}
           />
         </div>
       </div>
+
+      {/* Zero-Code Drag-and-Drop Generator Modal */}
+      <ImportModal
+        open={importOpen}
+        hasCustomData={hasCustomData}
+        onClose={() => setImportOpen(false)}
+        onTryDemo={() => setImportOpen(false)}
+        onLoaded={(loadedData) => {
+          setActiveData(loadedData);
+          setHasCustomData(true);
+          setImportOpen(false);
+          setQuizAnswered(false);
+          setCardIndex(0);
+          setProgress(0);
+          setIsPaused(false);
+          wrappedAudio.start();
+          wrappedAudio.setCardMood(0);
+          setAudioStarted(true);
+          setMuted(false);
+        }}
+      />
 
       {/* Desktop Right Nav Arrow + Quick Jump Stack */}
       {!reelMode && (

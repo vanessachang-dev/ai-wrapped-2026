@@ -289,6 +289,9 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, paused, reel
     return () => window.clearTimeout(id);
   }, [activeIdx, autoRunning, paused, reelMode, months.length]);
 
+  const p1Name = data.meta.platforms[0]?.name ?? 'Claude Code';
+  const p2Name = data.meta.platforms[1]?.name ?? 'Codex';
+  const hasTwoPlatforms = data.meta.platforms.length > 1 && months.some((m) => m.codex > 0);
   const current = months[activeIdx] || months[0];
   const maxMonthVal = Math.max(1, ...months.map((m) => Math.max(m.claude, m.codex)));
   const claudePct = Math.max(6, Math.round((current.claude / maxMonthVal) * 100));
@@ -336,13 +339,13 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, paused, reel
 
         {/* Live Racing Bars */}
         <div className="mt-3.5 space-y-3 rounded-2xl border border-white/15 bg-black/35 p-3.5 backdrop-blur-md">
-          {/* Claude Code lane */}
+          {/* Primary platform lane */}
           <div>
             <div className="mb-1 flex items-center justify-between text-xs font-bold">
               <span className="flex items-center gap-2 text-[#FF7A45]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B2C]" />
-                Claude Code
-                {current.winner === 'Claude Code' && (
+                {p1Name}
+                {current.winner === p1Name && (
                   <span className="rounded bg-[#FF6B2C] px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-black">
                     #1
                   </span>
@@ -361,13 +364,14 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, paused, reel
             </div>
           </div>
 
-          {/* Codex lane */}
+          {/* Secondary platform lane (only if 2nd platform present) */}
+          {hasTwoPlatforms && (
           <div>
             <div className="mb-1 flex items-center justify-between text-xs font-bold">
               <span className="flex items-center gap-2 text-[#00E5A3]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#00E5A3]" />
-                Codex
-                {current.winner === 'Codex' && (
+                {p2Name}
+                {current.winner === p2Name && (
                   <span className="rounded bg-[#00E5A3] px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-black">
                     #1
                   </span>
@@ -385,6 +389,7 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, paused, reel
               />
             </div>
           </div>
+          )}
 
           {/* Ribbon Race Sparkline */}
           <div className="pt-1">

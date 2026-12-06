@@ -1,23 +1,25 @@
 ---
 name: ai-wrapped
-description: Generate a Spotify Wrapped-style 17-card interactive year-in-review from local Claude Code and Codex logs with audio, Reel auto-play, Story PNG sharing, and Safe-to-Share privacy controls. Use when the user asks to create their AI Wrapped, year-in-review, coding stats recap, or Spotify Wrapped for AI interactions.
+description: Generate a Spotify Wrapped-style 17-card interactive year-in-review from ChatGPT, Claude.ai web exports, Claude Code, or Codex logs—either via zero-code browser drag-and-drop or local Python extraction. Use when the user asks to create their AI Wrapped, year-in-review, or Spotify Wrapped for AI interactions.
 ---
 
 # AI Wrapped
 
-Build a 100% local, privacy-first, 17-card Spotify Wrapped experience from a user's Claude Code (`~/.claude`) and Codex (`~/.codex`) interaction history.
+Build a 100% local, privacy-first, 17-card Spotify Wrapped experience from **ChatGPT**, **Claude.ai**, **Claude Code**, or **Codex** history.
 
 ## Privacy Guardrails
 
-- Process all logs locally. Raw transcripts must never be copied into `src/` or published bundles.
-- Before extracting, ask the user for any sensitive folders, topics, or repos to exclude (pass via `--exclude`).
-- Always show a concise **Data Review Gate** (totals, top projects, Personal vs. Safe aliases) before publishing any public URL.
-- For public sharing, always run `npm run build:public`, which physically strips `personal` strings and masks profanity into `dist-public/`.
+- Process all chats 100% locally (either client-side in the browser or via local Python). Never upload raw transcripts.
+- Always confirm exclusion keywords (`--exclude` or the in-app exclusion box) before generating.
+- Always run `npm run build:public` before deploying a personal Wrapped publicly so `personal` fields and uncensored triggers are stripped from `dist-public/`.
 
-## Workflow
+## Workflows
 
-1. **Confirm Scope**: Ask the user which sources to scan (Claude Code, Codex, or both), target year (default: current year), display name, and any folders/projects to exclude.
-2. **Extract Local Stats**: Run the bundled privacy-first extractor from the repo root:
+### Path A — Non-Coder / ChatGPT & Claude.ai Web Users (Zero Terminal)
+Direct the user to open the app (`npm run dev` or the hosted generator URL) and drag-and-drop their `.zip` or `conversations.json` export from ChatGPT (`Settings → Data Controls → Export Data`) or Claude.ai (`Settings → Privacy → Export Data`). Everything parses client-side in seconds.
+
+### Path B — Terminal / Claude Code / Codex / Mixed Sources
+1. Run the local extractor:
    ```bash
    python3 scripts/extract_wrapped.py \
      --year 2026 \
@@ -25,15 +27,6 @@ Build a 100% local, privacy-first, 17-card Spotify Wrapped experience from a use
      --safe-name "Builder" \
      --exclude "therapy,private-client"
    ```
-   This writes a gitignored `src/data/wrapped-data.json` containing only aggregate stats and sanitized highlights.
-3. **Review Gate**: Summarize headline stats and Top 5 project `personal` ↔ `safe` mappings for user approval; edit `src/data/wrapped-data.json` if the user wants custom project aliases or book title tweaks.
-4. **Build & Preview**:
-   ```bash
-   npm install
-   npm run dev
-   ```
-   Verify the 17-card 9:16 experience locally (including Personal ↔ Safe toggle, Quiz, Platform Sprint, 3D Book flip, and 3-tab Receipts drawer).
-5. **Share & Export**:
-   - **Stories**: Tap **Share Story** on any card (or pick a colorway on Card 17) to export clean chrome-free 9:16 PNGs via the native Share Sheet / download.
-   - **Reels**: Open `?reel=1` (or click **Reel**) for clean ~60s auto-play screen recording.
-   - **Public Web Deploy**: Run `npm run build:public` and publish `dist-public/` (never `dist/`) to any static host (`here.now`, Vercel, Netlify, Cloudflare Pages).
+   Optionally include web exports with `--chatgpt-export <path>` and/or `--claude-web-export <path>`.
+2. Show the user a concise **Data Review Gate** (headline stats + Top 5 `personal` ↔ `safe` project aliases).
+3. Launch with `npm install && npm run dev`, and share via **Share Story** PNGs or **Reel Mode** (`?reel=1`).
