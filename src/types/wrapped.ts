@@ -367,6 +367,4 @@ export interface WrappedData {
 
 export type PrivacyMode = 'personal' | 'safe';
 
-export type WrappedVibe = 'classic' | 'roast';
-
 export type ShareColorwayId = 'spotify-neon' | 'mixtape-amber' | 'electric-violet' | 'risograph-noir';

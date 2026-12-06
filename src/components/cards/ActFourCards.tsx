@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import {
   Award,
   BookOpen,
-  Flame,
   Share2,
   Receipt,
   RotateCw,
@@ -12,8 +11,7 @@ import {
   Check,
   Sparkles,
 } from 'lucide-react';
-import { PrivacyMode, ShareColorwayId, WrappedData, WrappedVibe } from '../../types/wrapped';
-import { buildRoastDeck } from '../../utils/roastCopy';
+import { PrivacyMode, ShareColorwayId, WrappedData } from '../../types/wrapped';
 import { EyebrowPill, pickText } from '../StickerBadge';
 import { exportElementAsPng } from '../../utils/exportPng';
 
@@ -22,7 +20,6 @@ const SPRING = { type: 'spring' as const, stiffness: 240, damping: 22 };
 interface Card13Props {
   data: WrappedData;
   mode: PrivacyMode;
-  vibe?: WrappedVibe;
   reelMode?: boolean;
   onTapSfx?: () => void;
 }
@@ -30,10 +27,8 @@ interface Card13Props {
 /* ============================================================================
  * CARD 13 — AI ARCHETYPE + YOUR YEAR AS A BOOK (2026 SIGNATURE 3D COVER)
  * ========================================================================== */
-export const Card13ArchetypeBook: React.FC<Card13Props> = ({ data, mode, vibe = 'classic', reelMode, onTapSfx }) => {
+export const Card13ArchetypeBook: React.FC<Card13Props> = ({ data, mode, reelMode, onTapSfx }) => {
   const { archetype, book } = data.card13_archetypeBook;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card11_archetypeBook : null;
   const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
@@ -42,13 +37,7 @@ export const Card13ArchetypeBook: React.FC<Card13Props> = ({ data, mode, vibe = 
     return () => window.clearTimeout(id);
   }, [reelMode]);
 
-  const chapters = isRoast
-    ? roast!.chapters
-    : mode === 'safe'
-      ? book.chapterTitles.safe
-      : book.chapterTitles.personal;
-
-  const displayReceipts = isRoast ? roast!.receipts : archetype.receipts;
+  const chapters = mode === 'safe' ? book.chapterTitles.safe : book.chapterTitles.personal;
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between px-6 pt-16 pb-20 text-white">
@@ -57,15 +46,12 @@ export const Card13ArchetypeBook: React.FC<Card13Props> = ({ data, mode, vibe = 
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center justify-between"
       >
-        <EyebrowPill
-          bg={isRoast ? 'rgba(255, 59, 0, 0.28)' : 'rgba(217, 255, 0, 0.16)'}
-          color={isRoast ? '#FFE600' : '#D9FF00'}
-        >
-          {isRoast ? <Flame className="h-3.5 w-3.5" /> : <Award className="h-3.5 w-3.5" />}
-          {isRoast ? roast!.archetypeEyebrow : archetype.eyebrow}
+        <EyebrowPill bg="rgba(217, 255, 0, 0.16)" color="#D9FF00">
+          <Award className="h-3.5 w-3.5" />
+          {archetype.eyebrow}
         </EyebrowPill>
         <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/85">
-          {isRoast ? roast!.archetypeBadge : archetype.badge}
+          {archetype.badge}
         </span>
       </motion.div>
 
@@ -76,17 +62,14 @@ export const Card13ArchetypeBook: React.FC<Card13Props> = ({ data, mode, vibe = 
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12 }}
         >
-          <h2
-            className="font-display text-[28px] font-extrabold leading-[0.94] tracking-[-0.04em]"
-            style={{ color: isRoast ? '#FFE600' : '#D9FF00' }}
-          >
-            {isRoast ? roast!.archetypeTitle : archetype.title}
+          <h2 className="font-display text-[30px] font-extrabold leading-[0.94] tracking-[-0.04em] text-[#D9FF00]">
+            {archetype.title}
           </h2>
           <p className="mt-1.5 text-xs leading-snug text-white/80">
-            {isRoast ? roast!.archetypeDesc : archetype.description}
+            {archetype.description}
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {displayReceipts.map((r) => (
+            {archetype.receipts.map((r) => (
               <span
                 key={r}
                 className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-white/90"
@@ -147,11 +130,11 @@ export const Card13ArchetypeBook: React.FC<Card13Props> = ({ data, mode, vibe = 
                   <BookOpen className="h-3.5 w-3.5" />
                 </div>
 
-                <h3 className="mt-3 font-display text-[21px] font-extrabold leading-[1.0] text-white">
-                  {isRoast ? roast!.bookTitle : pickText(book.title, mode)}
+                <h3 className="mt-3 font-display text-[23px] font-extrabold leading-[0.98] text-white">
+                  {pickText(book.title, mode)}
                 </h3>
-                <p className="mt-2 text-[11px] font-medium leading-snug text-white/75">
-                  {isRoast ? roast!.bookSubtitle : pickText(book.subtitle, mode)}
+                <p className="mt-2 text-[11.5px] font-medium leading-snug text-white/75">
+                  {pickText(book.subtitle, mode)}
                 </p>
 
                 <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3">
@@ -180,7 +163,7 @@ export const Card13ArchetypeBook: React.FC<Card13Props> = ({ data, mode, vibe = 
                 </span>
               </div>
               <p className="mt-2 text-[11px] leading-snug text-white/80">
-                {isRoast ? roast!.bookBlurb : pickText(book.blurb, mode)}
+                {pickText(book.blurb, mode)}
               </p>
               <div className="mt-2.5 space-y-1 border-t border-white/15 pt-2">
                 {chapters.slice(0, 4).map((ch, idx) => (
@@ -271,11 +254,9 @@ const COLORWAYS: ColorwayTheme[] = [
 interface Card14Props {
   data: WrappedData;
   mode: PrivacyMode;
-  vibe?: WrappedVibe;
   publicSafeOnly?: boolean;
   reelMode?: boolean;
   onToggleMode: () => void;
-  onToggleVibe?: () => void;
   onOpenReceipts: () => void;
   onShutterSfx?: () => void;
   onTapSfx?: () => void;
@@ -284,28 +265,18 @@ interface Card14Props {
 export const Card14Summary: React.FC<Card14Props> = ({
   data,
   mode,
-  vibe = 'classic',
   publicSafeOnly,
   reelMode,
   onToggleMode,
-  onToggleVibe,
   onOpenReceipts,
   onShutterSfx,
   onTapSfx,
 }) => {
   const s = data.card14_summary;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card12_summary : null;
-  const [colorwayId, setColorwayId] = useState<ShareColorwayId>(
-    isRoast ? 'mixtape-amber' : 'spotify-neon'
-  );
+  const [colorwayId, setColorwayId] = useState<ShareColorwayId>('spotify-neon');
   const [exporting, setExporting] = useState(false);
   const [exportedLabel, setExportedLabel] = useState<string | null>(null);
   const shareRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    setColorwayId(isRoast ? 'mixtape-amber' : 'spotify-neon');
-  }, [isRoast]);
 
   const theme = COLORWAYS.find((c) => c.id === colorwayId) || COLORWAYS[0];
   const topProjects = mode === 'safe' ? s.topProjects.safe : s.topProjects.personal;
@@ -318,11 +289,8 @@ export const Card14Summary: React.FC<Card14Props> = ({
     try {
       const result = await exportElementAsPng(
         shareRef.current,
-        `${vibe}-${mode}-${colorwayId}`,
-        {
-          preferNativeShare: true,
-          shareTitle: isRoast ? 'My 2026 AI Roasted' : 'My 2026 AI Wrapped',
-        }
+        `${mode}-${colorwayId}`,
+        { preferNativeShare: true, shareTitle: 'My 2026 AI Wrapped' }
       );
       setExportedLabel(result === 'shared' ? 'Shared!' : 'Saved PNG');
       window.setTimeout(() => setExportedLabel(null), 2400);
@@ -373,18 +341,18 @@ export const Card14Summary: React.FC<Card14Props> = ({
         <div className="relative z-10 flex items-start justify-between">
           <div>
             <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em]" style={{ color: theme.muted }}>
-              {isRoast ? <Flame className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
+              <Sparkles className="h-3 w-3" />
               {pickText(data.meta.ownerName, mode)}
             </div>
-            <h2 className="mt-0.5 font-display text-[28px] font-extrabold leading-[0.88] tracking-[-0.04em]">
-              {isRoast ? roast!.headerTitle : `${data.meta.year} AI WRAPPED`}
+            <h2 className="mt-0.5 font-display text-[30px] font-extrabold leading-[0.88] tracking-[-0.04em]">
+              2026 AI WRAPPED
             </h2>
           </div>
           <span
             style={{ backgroundColor: theme.accent, color: theme.accentText }}
             className="rounded-lg px-2 py-1 font-mono-tabular text-[10px] font-extrabold uppercase"
           >
-            {isRoast ? roast!.badgeLabel : s.streakLabel}
+            {s.streakLabel}
           </span>
         </div>
 
@@ -429,7 +397,7 @@ export const Card14Summary: React.FC<Card14Props> = ({
               Archetype
             </div>
             <div className="mt-0.5 text-[11.5px] font-extrabold leading-tight">
-              {isRoast ? roast!.archetypeTitle : s.archetypeTitle}
+              {s.archetypeTitle}
             </div>
           </div>
 
@@ -485,50 +453,35 @@ export const Card14Summary: React.FC<Card14Props> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
-            {onToggleVibe && (
-              <button
-                type="button"
-                onClick={() => {
-                  onToggleVibe();
-                  onTapSfx?.();
-                }}
-                className={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider transition ${
-                  isRoast
-                    ? 'bg-[#FF3B00] text-white'
-                    : 'bg-white/15 text-white hover:bg-white/25'
-                }`}
-              >
-                <Flame className="h-3 w-3" /> {isRoast ? 'Roasted' : 'Roast Me'}
-              </button>
-            )}
-
-            {/* Personal vs Safe-to-Share Toggle (hidden on public safe-only builds) */}
-            {!publicSafeOnly && (
-              <button
-                type="button"
-                onClick={() => {
-                  onToggleMode();
-                  onTapSfx?.();
-                }}
-                className={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider transition ${
-                  mode === 'safe'
-                    ? 'bg-[#1DB954] text-black'
-                    : 'bg-white/15 text-white hover:bg-white/25'
-                }`}
-              >
-                {mode === 'safe' ? (
-                  <>
-                    <ShieldCheck className="h-3.5 w-3.5" /> Safe
-                  </>
-                ) : (
-                  <>
-                    <User className="h-3.5 w-3.5" /> Personal
-                  </>
-                )}
-              </button>
-            )}
-          </div>
+          {/* Personal vs Safe-to-Share Toggle (hidden on public safe-only builds) */}
+          {!publicSafeOnly ? (
+            <button
+              type="button"
+              onClick={() => {
+                onToggleMode();
+                onTapSfx?.();
+              }}
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition ${
+                mode === 'safe'
+                  ? 'bg-[#1DB954] text-black'
+                  : 'bg-white/15 text-white hover:bg-white/25'
+              }`}
+            >
+              {mode === 'safe' ? (
+                <>
+                  <ShieldCheck className="h-3.5 w-3.5" /> Safe to Share
+                </>
+              ) : (
+                <>
+                  <User className="h-3.5 w-3.5" /> Personal
+                </>
+              )}
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#1DB954]/20 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1DB954]">
+              <ShieldCheck className="h-3 w-3" /> Share Edition
+            </span>
+          )}
         </div>
 
         {/* Action Buttons */}

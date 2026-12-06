@@ -12,10 +12,11 @@ A Spotify Wrapped-style **17-card interactive year-in-review** for **ChatGPT**, 
    - **ChatGPT:** Profile icon → **Settings → Data Controls → Export Data** → download the `.zip` from your email.
    - **Claude.ai:** Profile icon → **Settings → Privacy → Export Data** → download the `.zip` from your email.
 2. **Open the AI Wrapped Generator** (live web link, or run `npm install && npm run dev` locally).
-3. **Drag & drop** your `.zip` or `conversations.json` (one or both!) → pick your name, year, and any private words to skip → click **Generate My AI Wrapped**.
-4. **Share like Spotify:**
+3. **Drag & drop** your `.zip` or `conversations.json` (one or both!) → pick your name, year, optional private words to skip, and optional **"Roast Me About..."** chips → click **Generate My AI Wrapped**.
+4. **Toggle Regular vs. 🔥 Roast Mode & Share like Spotify:**
+   - **🔥 Roast Mode:** Tap **Roast** in the top bar (or add `?roast=1`) anytime to flip between your classic 17-card Wrapped and a sharp pop-culture Roast cut (complete with Fire Blaze + table-flip reaction on the Heat Index and a dynamic pulsing **Company Heart Badge** on Card 07).
    - **Stories:** Tap **Share Story** on any card (or pick from 4 colorways on Card 17) to export clean chrome-free 9:16 PNGs via your phone's Share Sheet.
-   - **Reels:** Click **Reel** (or add `?reel=1` to the URL) for a clean ~60-second auto-play vertical run ready to screen-record.
+   - **Reels:** Click **Reel** (or add `?reel=1` or `?roast=1&reel=1` to the URL) for a clean ~60-second auto-play vertical run ready to screen-record.
 
 ---
 
@@ -57,10 +58,8 @@ npm run dev
 ## What's Inside (17 Cards + 3-Tab Thermal Receipts)
 
 - **Spotify Wrapped 2025/2026 Aesthetic:** Audio-reactive topographic contours, risograph grain, bold colorways, kinetic odometers, and 118 BPM beat-synced Web Audio groove.
-- **12-Card Tight Cut (~38s Reel) + Built-in 🔥 Roasted Edition (`?vibe=roast`):**
-  1. **Title Drop** · 2. **The Scale** · 3. **Unbroken Streak** · 4. **Top Companion Quiz** · 5. **Platform Sprint** · 6. **Top 5 Projects/Themes** · 7. **Agent Army & Firepower** · 8. **24h Peak Clock** · 9. **The Heat Index** (Praise vs. Frustration pull-quotes) · 10. **Evolution × Vibe-Coder Flex** (Q1→Q4 depth climb, AI Leverage, Ship Bias, 1-Word Commands, Learning Curve) · 11. **Archetype + Flippable 3D Book** · 12. **4-Colorway Share Card**.
-- **Classic ↔ 🔥 Roasted Switcher:** Flip live between Classic Spotify Wrapped and an unhinged comedy Roast Edition (`?vibe=roast` or `?vibe=roast&reel=1`)—full savage comedian energy in Personal Mode and sharp PG-13 snark in Safe-to-Share Mode.
-- **3-Tab Receipts Drawer:** Monthly ledger, **Rubber Duck vs. Shipyard + Deep Cuts Archive** (First Prompt, Top 5 Models, Wildest Day, Voice DNA), and full **Frustration/Praise Triggers & 6 Prompt Categories**.
+- **17 Bespoke Cards:** Title Drop · Intro Track · Scale & Novels Written · Unbroken Streak Heatmap · Interactive Quiz · Top 5 Models · Monthly Platform Sprint · Top 5 Projects/Themes · Under the Hood · 24h Peak Clock · **The Heat Index** (Praise vs. Frustration pull-quotes) · **Prompt Evolution** (Q1→Q4 arc, Taste vs. Plumbing, Learning Curve) · **Vibe-Coder Flex** (Leverage, Ship vs. Scratch, 1-Word Approvals) · Prompt DNA · Wildest Day · AI Archetype + Flippable 3D Book · 4-Colorway Share Card.
+- **3-Tab Receipts Drawer:** Monthly ledger, **Rubber Duck vs. Shipyard** session split, and full **Frustration/Praise Triggers & 6 Prompt Categories**.
 - **Privacy First:** Run `npm run build:public` before publishing your own Wrapped online—it physically strips all `personal` strings and masks profanity into `dist-public/` while keeping your local `wrapped-data.json` untouched and gitignored.
 
 ## License

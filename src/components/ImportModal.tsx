@@ -13,17 +13,25 @@ import {
   Lock,
   Flame,
 } from 'lucide-react';
-import { WrappedData, WrappedVibe } from '../types/wrapped';
+import { WrappedData } from '../types/wrapped';
 import { parseExportFiles } from '../utils/parseWebExports';
+import { ROAST_TRAIT_OPTIONS, RoastTraitId } from '../data/roastEngine';
 
 interface ImportModalProps {
   open: boolean;
   hasCustomData: boolean;
-  vibe: WrappedVibe;
-  onChangeVibe: (vibe: WrappedVibe) => void;
   onClose: () => void;
-  onLoaded: (data: WrappedData, summary: { sources: string[]; prompts: number }) => void;
-  onTryDemo: () => void;
+  onLoaded: (
+    data: WrappedData,
+    summary: {
+      sources: string[];
+      prompts: number;
+      roastTraits: RoastTraitId[];
+      customQuirk: string;
+      startInRoast: boolean;
+    }
+  ) => void;
+  onTryDemo: (startInRoast?: boolean) => void;
 }
 
 /**
@@ -33,8 +41,6 @@ interface ImportModalProps {
 export const ImportModal: React.FC<ImportModalProps> = ({
   open,
   hasCustomData,
-  vibe,
-  onChangeVibe,
   onClose,
   onLoaded,
   onTryDemo,
@@ -45,9 +51,18 @@ export const ImportModal: React.FC<ImportModalProps> = ({
   const [ownerName, setOwnerName] = useState('');
   const [year, setYear] = useState<number | 'all'>(2026);
   const [excludeText, setExcludeText] = useState('therapy, medical, password');
+  const [selectedTraits, setSelectedTraits] = useState<RoastTraitId[]>([]);
+  const [customQuirk, setCustomQuirk] = useState('');
+  const [startInRoast, setStartInRoast] = useState(false);
   const [showHowTo, setShowHowTo] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const toggleTrait = (id: RoastTraitId) => {
+    setSelectedTraits((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
 
   const addFiles = (incoming: FileList | File[]) => {
     const arr = Array.from(incoming).filter(
@@ -90,6 +105,9 @@ export const ImportModal: React.FC<ImportModalProps> = ({
       onLoaded(result.data, {
         sources: result.detectedSources,
         prompts: result.parsedPrompts,
+        roastTraits: selectedTraits,
+        customQuirk: customQuirk.trim(),
+        startInRoast,
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Could not parse export file.';
@@ -263,6 +281,51 @@ export const ImportModal: React.FC<ImportModalProps> = ({
               />
             </div>
 
+            {/* Optional Opt-In Roast Context Chips */}
+            <div className="mt-3 rounded-2xl border border-[#FF4632]/25 bg-[#FF4632]/[0.07] p-3">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#FF8A7A]">
+                  <Flame className="h-3 w-3 text-[#FF4632]" />
+                  Optional: Roast Me About...
+                </span>
+                <label className="flex cursor-pointer items-center gap-1.5 text-[10px] font-bold text-white/80">
+                  <input
+                    type="checkbox"
+                    checked={startInRoast}
+                    onChange={(e) => setStartInRoast(e.target.checked)}
+                    className="accent-[#FF3B30]"
+                  />
+                  Start in Roast Mode
+                </label>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {ROAST_TRAIT_OPTIONS.map((t) => {
+                  const active = selectedTraits.includes(t.id);
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => toggleTrait(t.id)}
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold transition ${
+                        active
+                          ? 'bg-[#FF3B30] text-white'
+                          : 'border border-white/15 bg-black/35 text-white/75 hover:border-white/35'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <input
+                type="text"
+                value={customQuirk}
+                onChange={(e) => setCustomQuirk(e.target.value)}
+                placeholder="Optional custom quirk (e.g. '40 open tabs')"
+                className="mt-2 w-full rounded-xl border border-white/12 bg-black/40 px-2.5 py-1.5 text-[11px] font-semibold text-white placeholder:text-white/35 focus:border-[#FF5A36] focus:outline-none"
+              />
+            </div>
+
             {/* Expandable 30-Second Export Guide */}
             <button
               type="button"
@@ -297,55 +360,21 @@ export const ImportModal: React.FC<ImportModalProps> = ({
               </div>
             )}
 
-            {/* Edition Vibe Picker: Classic vs Roasted */}
-            <div className="mt-3.5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/12 bg-black/40 p-1">
-              <button
-                type="button"
-                onClick={() => onChangeVibe('classic')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-[11px] font-extrabold uppercase tracking-wider transition ${
-                  vibe === 'classic'
-                    ? 'bg-[#1DB954] text-black'
-                    : 'text-white/65 hover:text-white'
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5" /> Classic Wrapped
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeVibe('roast')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-[11px] font-extrabold uppercase tracking-wider transition ${
-                  vibe === 'roast'
-                    ? 'bg-[#FF3B00] text-white'
-                    : 'text-white/65 hover:text-white'
-                }`}
-              >
-                <Flame className="h-3.5 w-3.5" /> Roast Me
-              </button>
-            </div>
-
             {/* Primary CTA Buttons */}
-            <div className="mt-3 space-y-2">
+            <div className="mt-4 space-y-2">
               <button
                 type="button"
                 disabled={selectedFiles.length === 0 || loading}
                 onClick={handleGenerate}
-                className={`flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold uppercase tracking-wider transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
-                  vibe === 'roast'
-                    ? 'bg-[#FF3B00] text-white'
-                    : 'bg-[#D9FF00] text-black'
-                }`}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D9FF00] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-black transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {vibe === 'roast' ? <Flame className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
-                {loading
-                  ? 'Analyzing Your Year Locally...'
-                  : vibe === 'roast'
-                    ? 'Generate My AI Roast'
-                    : 'Generate My AI Wrapped'}
+                <Sparkles className="h-4 w-4" />
+                {loading ? 'Analyzing Your Year Locally...' : 'Generate My AI Wrapped'}
               </button>
 
               <button
                 type="button"
-                onClick={onTryDemo}
+                onClick={() => onTryDemo(startInRoast)}
                 className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-white/85 transition hover:bg-white/[0.12]"
               >
                 <Play className="h-3.5 w-3.5 text-[#1DB954]" />

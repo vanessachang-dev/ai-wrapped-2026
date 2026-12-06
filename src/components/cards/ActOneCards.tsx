@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Flame, Sparkles, Terminal, Disc3, BookOpen, Volume2 } from 'lucide-react';
-import { PrivacyMode, WrappedData, WrappedVibe } from '../../types/wrapped';
-import { buildRoastDeck } from '../../utils/roastCopy';
+import { PrivacyMode, WrappedData } from '../../types/wrapped';
 import { CountUp } from '../CountUp';
 import { EyebrowPill, pickText } from '../StickerBadge';
 
@@ -11,7 +10,7 @@ const SPRING = { type: 'spring' as const, stiffness: 260, damping: 24 };
 interface CardProps {
   data: WrappedData;
   mode: PrivacyMode;
-  vibe?: WrappedVibe;
+  roastMode?: boolean;
   onStartAudio?: () => void;
   audioStarted?: boolean;
 }
@@ -19,12 +18,8 @@ interface CardProps {
 /* ============================================================================
  * CARD 01 — TITLE DROP
  * ========================================================================== */
-export const Card01Intro: React.FC<CardProps> = ({ data, mode, vibe = 'classic', onStartAudio, audioStarted }) => {
+export const Card01Intro: React.FC<CardProps> = ({ data, onStartAudio, audioStarted }) => {
   const { card01_intro, meta } = data;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card01 : null;
-  const words = isRoast ? roast!.words : [String(meta.year), 'AI', 'WRAPPED'];
-
   return (
     <div className="relative flex h-full w-full flex-col justify-between px-6 pt-16 pb-20 text-white">
       <motion.div
@@ -33,12 +28,9 @@ export const Card01Intro: React.FC<CardProps> = ({ data, mode, vibe = 'classic',
         transition={{ delay: 0.1, duration: 0.45 }}
         className="flex items-center justify-between"
       >
-        <EyebrowPill
-          bg={isRoast ? 'rgba(255, 59, 0, 0.25)' : 'rgba(217, 255, 0, 0.16)'}
-          color={isRoast ? '#FFE600' : '#D9FF00'}
-        >
-          {isRoast ? <Flame className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
-          {isRoast ? roast!.eyebrow : card01_intro.eyebrow}
+        <EyebrowPill bg="rgba(217, 255, 0, 0.16)" color="#D9FF00">
+          <Sparkles className="h-3 w-3" />
+          {card01_intro.eyebrow}
         </EyebrowPill>
         <span className="font-mono-tabular text-[11px] font-semibold tracking-wider text-white/60">
           JAN – DEC {meta.year}
@@ -51,15 +43,13 @@ export const Card01Intro: React.FC<CardProps> = ({ data, mode, vibe = 'classic',
           initial={{ opacity: 0, scale: 0.82, rotate: -4 }}
           animate={{ opacity: 1, scale: 1, rotate: -2 }}
           transition={{ delay: 0.18, ...SPRING }}
-          className={`inline-block rounded-xl px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] zine-shadow-sm ${
-            isRoast ? 'bg-[#FF3B00] text-white' : 'bg-[#D9FF00] text-[#111]'
-          }`}
+          className="inline-block rounded-xl bg-[#D9FF00] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#111] zine-shadow-sm"
         >
           {meta.dateRange.start} → {meta.dateRange.end}
         </motion.div>
 
         <div className="mt-4 space-y-0.5">
-          {words.map((word, idx) => (
+          {['2026', 'AI', 'WRAPPED'].map((word, idx) => (
             <motion.h1
               key={word}
               initial={{ opacity: 0, y: 42, skewY: 4 }}
@@ -69,13 +59,9 @@ export const Card01Intro: React.FC<CardProps> = ({ data, mode, vibe = 'classic',
                 idx === 2 ? 'text-[38px] sm:text-[40px]' : 'text-[52px] sm:text-[56px]'
               } font-extrabold uppercase leading-[0.88] tracking-[-0.04em] ${
                 idx === 1
-                  ? isRoast
-                    ? 'text-[#FF3B00]'
-                    : 'text-[#1DB954]'
+                  ? 'text-[#1DB954]'
                   : idx === 2
-                    ? isRoast
-                      ? 'text-[#FFE600]'
-                      : 'text-[#D9FF00]'
+                    ? 'text-[#D9FF00]'
                     : 'text-white'
               }`}
             >
@@ -88,9 +74,9 @@ export const Card01Intro: React.FC<CardProps> = ({ data, mode, vibe = 'classic',
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.68, duration: 0.45 }}
-          className="mt-5 max-w-[295px] text-[14.5px] font-medium leading-snug text-white/85"
+          className="mt-5 max-w-[290px] text-[15px] font-medium leading-snug text-white/80"
         >
-          {isRoast ? roast!.subline : card01_intro.subline}
+          {card01_intro.subline}
         </motion.p>
 
         {/* Platform Split Pills */}
@@ -168,7 +154,7 @@ export const Card01Intro: React.FC<CardProps> = ({ data, mode, vibe = 'classic',
 /* ============================================================================
  * CARD 02 — INTRO TRACK (FIRST PROMPT OF 2026)
  * ========================================================================== */
-export const Card02FirstPrompt: React.FC<CardProps> = ({ data, mode }) => {
+export const Card02FirstPrompt: React.FC<CardProps> = ({ data, mode, roastMode }) => {
   const c = data.card02_firstPrompt;
   return (
     <div className="relative flex h-full w-full flex-col justify-between px-6 pt-16 pb-20 text-[#121212]">
@@ -179,7 +165,7 @@ export const Card02FirstPrompt: React.FC<CardProps> = ({ data, mode }) => {
       >
         <EyebrowPill bg="#121212" color="#F59B23">
           <Disc3 className="h-3.5 w-3.5 animate-spin" style={{ animationDuration: '5s' }} />
-          Intro Track · 2026
+          {roastMode ? 'Exhibit 01 · The Opening Crime' : `Intro Track · ${data.meta.year}`}
         </EyebrowPill>
       </motion.div>
 
@@ -188,9 +174,13 @@ export const Card02FirstPrompt: React.FC<CardProps> = ({ data, mode }) => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-[38px] font-extrabold leading-[0.95] tracking-[-0.04em]"
+          className={`font-display ${
+            roastMode ? 'text-[30px] leading-[0.98]' : 'text-[38px] leading-[0.95]'
+          } font-extrabold tracking-[-0.04em]`}
         >
-          Every big year starts with one prompt.
+          {roastMode
+            ? `Not you kicking off ${data.meta.year} on ${c.displayDate} at ${c.time}.`
+            : 'Every big year starts with one prompt.'}
         </motion.h2>
 
         {/* Physical Cassette / Label Sticker */}
@@ -251,11 +241,9 @@ export const Card02FirstPrompt: React.FC<CardProps> = ({ data, mode }) => {
 /* ============================================================================
  * CARD 03 — TOTAL SCALE (MINUTES LISTENED EQUIVALENT)
  * ========================================================================== */
-export const Card03Scale: React.FC<CardProps> = ({ data, mode, vibe = 'classic' }) => {
+export const Card03Scale: React.FC<CardProps> = ({ data, roastMode }) => {
   const s = data.card03_scale;
   const billions = s.totalTokens / 1e9;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card02_scale : null;
   const p1 = data.meta.platforms[0];
   const p2 = data.meta.platforms[1];
   const p1Name = p1?.name ?? 'Primary AI';
@@ -267,11 +255,8 @@ export const Card03Scale: React.FC<CardProps> = ({ data, mode, vibe = 'classic' 
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.08 }}
       >
-        <EyebrowPill
-          bg={isRoast ? 'rgba(255, 230, 0, 0.2)' : 'rgba(255,255,255,0.18)'}
-          color={isRoast ? '#FFE600' : '#FFFFFF'}
-        >
-          {isRoast ? roast!.eyebrow : 'The Scale of Your Year'}
+        <EyebrowPill bg="rgba(255,255,255,0.18)" color="#FFFFFF">
+          {roastMode ? 'The Audacity of Scale' : 'The Scale of Your Year'}
         </EyebrowPill>
       </motion.div>
 
@@ -282,7 +267,7 @@ export const Card03Scale: React.FC<CardProps> = ({ data, mode, vibe = 'classic' 
           transition={{ delay: 0.16 }}
           className="text-sm font-bold uppercase tracking-[0.14em] text-[#FFD8F0]"
         >
-          {isRoast ? roast!.kicker : 'Tokens Processed Together'}
+          Tokens Processed Together
         </motion.p>
 
         <motion.div
@@ -352,8 +337,10 @@ export const Card03Scale: React.FC<CardProps> = ({ data, mode, vibe = 'classic' 
               {s.totalWords.toLocaleString()} WORDS WRITTEN BY YOU
             </div>
             <div className="text-xs font-medium text-white/85">
-              {isRoast ? (
-                roast!.novelsPunchline
+              {roastMode ? (
+                <>
+                  <strong className="text-white">{s.novelsEquivalent} novels</strong>—like George R.R. Martin on an iced matcha IV. Unhinged? Yes. Prolific diva? Also yes.
+                </>
               ) : (
                 <>
                   That’s roughly <strong className="text-white">{s.novelsEquivalent} full-length novels</strong> typed &amp; dictated to AI.
@@ -365,26 +352,18 @@ export const Card03Scale: React.FC<CardProps> = ({ data, mode, vibe = 'classic' 
       </div>
 
       <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-        {isRoast ? (
-          roast!.footer
-        ) : (
-          <>
-            {s.claudePrompts.toLocaleString()} {p1Name}
-            {p2Name && s.codexPrompts > 0 ? ` · ${s.codexPrompts.toLocaleString()} ${p2Name}` : ''}
-          </>
-        )}
+        {s.claudePrompts.toLocaleString()} {p1Name}
+        {p2Name && s.codexPrompts > 0 ? ` · ${s.codexPrompts.toLocaleString()} ${p2Name}` : ''}
       </div>
     </div>
   );
 };
 
 /* ============================================================================
- * CARD 04 — UNBROKEN STREAK
+ * CARD 04 — 190-DAY UNBROKEN STREAK
  * ========================================================================== */
-export const Card04Streak: React.FC<CardProps> = ({ data, mode, vibe = 'classic' }) => {
+export const Card04Streak: React.FC<CardProps> = ({ data, roastMode }) => {
   const st = data.card04_streak;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card03_streak : null;
   const maxDay = Math.max(1, ...st.dailyActivity.map((d) => d.count));
 
   // Sample down cleanly into a crisp 18-column x 19-row equalizer grid (or exact days)
@@ -393,11 +372,6 @@ export const Card04Streak: React.FC<CardProps> = ({ data, mode, vibe = 'classic'
   const cellColor = (count: number) => {
     if (count === 0) return 'rgba(255, 255, 255, 0.08)';
     const ratio = count / maxDay;
-    if (isRoast) {
-      if (ratio > 0.45) return '#FFE600';
-      if (ratio > 0.18) return '#FF3B00';
-      return '#8B1E12';
-    }
     if (ratio > 0.45) return '#D9FF00';
     if (ratio > 0.18) return '#1DB954';
     return '#0E7B38';
@@ -410,17 +384,14 @@ export const Card04Streak: React.FC<CardProps> = ({ data, mode, vibe = 'classic'
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center justify-between"
       >
-        <EyebrowPill
-          bg={isRoast ? 'rgba(255,59,0,0.28)' : 'rgba(217,255,0,0.16)'}
-          color={isRoast ? '#FFE600' : '#D9FF00'}
-        >
-          <Flame className={`h-3.5 w-3.5 ${isRoast ? 'fill-[#FF3B00] text-[#FFE600]' : 'fill-[#D9FF00] text-[#D9FF00]'}`} />
-          {isRoast ? roast!.eyebrow : 'Unbroken Momentum'}
+        <EyebrowPill bg="rgba(217,255,0,0.16)" color="#D9FF00">
+          <Flame className="h-3.5 w-3.5 fill-[#D9FF00] text-[#D9FF00]" />
+          {roastMode ? 'No Days Off? Hates It.' : 'Unbroken Momentum'}
         </EyebrowPill>
         {st.isStillActive && (
-          <span className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-black ${isRoast ? 'bg-[#FFE600]' : 'bg-[#1DB954]'}`}>
+          <span className="flex items-center gap-1.5 rounded-full bg-[#1DB954] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-black">
             <span className="h-1.5 w-1.5 rounded-full bg-black animate-ping" />
-            {isRoast ? 'Send Help' : 'Still Live'}
+            Still Live
           </span>
         )}
       </motion.div>
@@ -432,7 +403,7 @@ export const Card04Streak: React.FC<CardProps> = ({ data, mode, vibe = 'classic'
           transition={{ delay: 0.15, ...SPRING }}
           className="flex items-baseline gap-2.5"
         >
-          <span className={`font-display text-[84px] font-extrabold leading-[0.84] ${isRoast ? 'text-[#FFE600]' : 'text-[#D9FF00]'}`}>
+          <span className="font-display text-[84px] font-extrabold leading-[0.84] text-[#D9FF00]">
             <CountUp end={st.longestStreakDays} duration={1400} />
           </span>
           <span className="font-display text-[28px] font-extrabold uppercase text-white">
@@ -444,10 +415,12 @@ export const Card04Streak: React.FC<CardProps> = ({ data, mode, vibe = 'classic'
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.32 }}
-          className="mt-2 text-[14px] font-semibold leading-snug text-white/90"
+          className="mt-2 text-[15px] font-semibold leading-snug text-white/90"
         >
-          {isRoast ? (
-            roast!.subline
+          {roastMode ? (
+            <>
+              <span className="text-[#D9FF00]">Zero life.</span> Zero grass touched.
+            </>
           ) : (
             <>
               Not a single day off from{' '}
@@ -503,11 +476,11 @@ export const Card04Streak: React.FC<CardProps> = ({ data, mode, vibe = 'classic'
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.9 }}
-        className="text-xs font-medium text-white/75"
+        className="text-xs font-medium text-white/70"
       >
-        {isRoast
-          ? roast!.footer
-          : 'Even during your quieter weeks, the streak never dropped once.'}
+        {roastMode
+          ? 'Look at you, nerd. Honestly? Fire.'
+          : 'Even during your quieter stretches, your AI momentum kept rolling.'}
       </motion.p>
     </div>
   );

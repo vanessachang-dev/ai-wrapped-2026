@@ -2,16 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { HelpCircle, Trophy, TrendingUp, FolderGit2, CheckCircle2, XCircle } from 'lucide-react';
-import { PrivacyMode, WrappedData, WrappedVibe } from '../../types/wrapped';
-import { buildRoastDeck } from '../../utils/roastCopy';
+import { PrivacyMode, WrappedData } from '../../types/wrapped';
 import { EyebrowPill, pickText } from '../StickerBadge';
+import { CompanyHeartBadge } from '../CompanyHeartBadge';
 
 const SPRING = { type: 'spring' as const, stiffness: 250, damping: 23 };
 
 interface ActTwoProps {
   data: WrappedData;
   mode: PrivacyMode;
-  vibe?: WrappedVibe;
   paused?: boolean;
   reelMode?: boolean;
   onQuizAnswered?: (correct: boolean) => void;
@@ -21,10 +20,8 @@ interface ActTwoProps {
 /* ============================================================================
  * CARD 05 — INTERACTIVE TOP COMPANION QUIZ (2025/26 SPOTIFY SIGNATURE)
  * ========================================================================== */
-export const Card05Quiz: React.FC<ActTwoProps> = ({ data, mode, vibe = 'classic', reelMode, onQuizAnswered }) => {
+export const Card05Quiz: React.FC<ActTwoProps> = ({ data, reelMode, onQuizAnswered }) => {
   const q = data.card05_quiz;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card04_quiz : null;
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const selectedOption = q.options.find((o) => o.id === selectedId);
@@ -79,7 +76,7 @@ export const Card05Quiz: React.FC<ActTwoProps> = ({ data, mode, vibe = 'classic'
       >
         <EyebrowPill bg="rgba(255, 224, 71, 0.2)" color="#FFE047">
           <HelpCircle className="h-3.5 w-3.5" />
-          {isRoast ? roast!.eyebrow : q.eyebrow}
+          {q.eyebrow}
         </EyebrowPill>
         {!answered && (
           <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/85">
@@ -95,7 +92,7 @@ export const Card05Quiz: React.FC<ActTwoProps> = ({ data, mode, vibe = 'classic'
           transition={{ delay: 0.12, duration: 0.45 }}
           className="font-display text-[25px] font-extrabold leading-[1.0] tracking-[-0.03em]"
         >
-          {isRoast ? roast!.question : q.question}
+          {q.question}
         </motion.h2>
 
         <div className={`mt-3.5 ${answered ? 'space-y-1.5' : 'space-y-2'}`}>
@@ -163,19 +160,13 @@ export const Card05Quiz: React.FC<ActTwoProps> = ({ data, mode, vibe = 'classic'
               className="mt-3 rounded-2xl bg-[#121212] p-3 text-white zine-shadow-light"
             >
               <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#FFE047]">
-                {selectedOption?.isCorrect
-                  ? isRoast
-                    ? roast!.correctBanner
-                    : 'NAILED IT · INSTINCT CHECK PASSED'
-                  : isRoast
-                    ? roast!.wrongBanner
-                    : 'PLOT TWIST · NOT QUITE'}
+                {selectedOption?.isCorrect ? 'NAILED IT · INSTINCT CHECK PASSED' : 'PLOT TWIST · NOT QUITE'}
               </div>
               <div className="mt-0.5 font-display text-[15px] font-extrabold leading-tight">
                 {q.winnerHeadline}
               </div>
               <p className="mt-1 text-[11px] leading-snug text-white/75">
-                {isRoast ? roast!.winnerBody : q.winnerBody}
+                {q.winnerBody}
               </p>
             </motion.div>
           )}
@@ -284,10 +275,8 @@ export const Card06TopModels: React.FC<ActTwoProps> = ({ data }) => {
 /* ============================================================================
  * CARD 07 — THE 2026 PLATFORM SPRINT (ANIMATED MONTH-BY-MONTH RACE)
  * ========================================================================== */
-export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, mode, vibe = 'classic', paused, reelMode, onTapSfx }) => {
+export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, paused, reelMode, onTapSfx }) => {
   const sp = data.card07_platformSprint;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card05_sprint : null;
   const months = sp.months;
   const [activeIdx, setActiveIdx] = useState(0);
   const [autoRunning, setAutoRunning] = useState(true);
@@ -331,26 +320,33 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, mode, vibe =
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center justify-between"
       >
-        <EyebrowPill
-          bg={isRoast ? 'rgba(255, 59, 0, 0.25)' : 'rgba(0, 229, 163, 0.18)'}
-          color={isRoast ? '#FFE600' : '#00E5A3'}
-        >
+        <EyebrowPill bg="rgba(0, 229, 163, 0.18)" color="#00E5A3">
           <TrendingUp className="h-3.5 w-3.5" />
-          {isRoast ? roast!.eyebrow : sp.eyebrow}
+          {sp.eyebrow}
         </EyebrowPill>
         <span className="rounded-full bg-white/15 px-3 py-1 font-mono-tabular text-xs font-extrabold text-[#D9FF00]">
-          {current.label.toUpperCase()} {data.meta.year}
+          {current.label.toUpperCase()} 2026
         </span>
       </motion.div>
 
       <div className="my-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-display text-[22px] font-extrabold leading-[1.04] tracking-[-0.03em]"
-        >
-          {isRoast ? roast!.headline : sp.headline}
-        </motion.h2>
+        <div className="flex items-center justify-between gap-3">
+          <motion.h2
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="min-w-0 flex-1 font-display text-[21px] font-extrabold leading-[1.04] tracking-[-0.03em]"
+          >
+            {sp.headline}
+          </motion.h2>
+          <CompanyHeartBadge
+            platformName={
+              current.winner && current.winner !== 'Tie'
+                ? current.winner
+                : p1Name
+            }
+            size={54}
+          />
+        </div>
 
         {/* Live Racing Bars */}
         <div className="mt-3.5 space-y-3 rounded-2xl border border-white/15 bg-black/35 p-3.5 backdrop-blur-md">
@@ -455,10 +451,10 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, mode, vibe =
           className="mt-3 rounded-2xl border border-[#D9FF00]/30 bg-[#D9FF00]/12 px-3.5 py-2.5"
         >
           <div className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#D9FF00]">
-            {isRoast ? roast!.twistTitle : current.callout || sp.plotTwistTitle}
+            {current.callout || sp.plotTwistTitle}
           </div>
           <p className="mt-0.5 text-[11.5px] leading-snug text-white/85">
-            {isRoast ? roast!.twistBody : sp.plotTwistSubtitle}
+            {sp.plotTwistSubtitle}
           </p>
         </motion.div>
       </div>
@@ -473,17 +469,15 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, mode, vibe =
 /* ============================================================================
  * CARD 08 — TOP OBSESSIONS / PROJECTS (2025 VISUAL MIXTAPE PAPER ZINE)
  * ========================================================================== */
-export const Card08TopProjects: React.FC<ActTwoProps> = ({ data, mode, vibe = 'classic' }) => {
+export const Card08TopProjects: React.FC<ActTwoProps> = ({ data, mode }) => {
   const p = data.card08_topProjects;
-  const isRoast = vibe === 'roast';
-  const roast = isRoast ? buildRoastDeck(data, mode).card06_projects : null;
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-[#121212]">
       <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
-        <EyebrowPill bg="#121212" color={isRoast ? '#FFE600' : '#F6EFE2'}>
-          <FolderGit2 className={`h-3.5 w-3.5 ${isRoast ? 'text-[#FF3B00]' : 'text-[#1DB954]'}`} />
-          {isRoast ? roast!.eyebrow : p.eyebrow}
+        <EyebrowPill bg="#121212" color="#F6EFE2">
+          <FolderGit2 className="h-3.5 w-3.5 text-[#1DB954]" />
+          {p.eyebrow}
         </EyebrowPill>
       </motion.div>
 
@@ -491,9 +485,9 @@ export const Card08TopProjects: React.FC<ActTwoProps> = ({ data, mode, vibe = 'c
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-display text-[25px] font-extrabold leading-[1.0] tracking-[-0.03em]"
+          className="font-display text-[26px] font-extrabold leading-[1.0] tracking-[-0.03em]"
         >
-          {isRoast ? roast!.headline : p.headline}
+          {p.headline}
         </motion.h2>
 
         <div className="mt-4 space-y-2">
@@ -537,9 +531,9 @@ export const Card08TopProjects: React.FC<ActTwoProps> = ({ data, mode, vibe = 'c
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[#121212]/65">
-        <span className="truncate">{isRoast ? roast!.footer : 'Worktrees & threads grouped cleanly'}</span>
-        <span className="shrink-0 ml-2">{mode === 'safe' ? 'Safe Mode' : 'Personal'}</span>
+      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[#121212]/60">
+        <span>Git worktrees collapsed into repos</span>
+        <span>{mode === 'safe' ? 'Safe Aliases On' : 'Personal Mode'}</span>
       </div>
     </div>
   );
