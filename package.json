@@ -7,9 +7,11 @@
   "scripts": {
     "extract": "python3 scripts/extract_wrapped.py",
     "dev": "vite",
+    "dev:twv": "VITE_BRAND=twv vite",
     "wrapped": "python3 scripts/extract_wrapped.py && vite",
     "build": "tsc && vite build",
     "build:public": "node scripts/build_public.mjs",
+    "build:twv": "tsc && VITE_BRAND=twv VITE_BASE_PATH=/ai-wrapped-2026/ vite build --outDir dist-twv",
     "preview": "vite preview"
   },
   "dependencies": {

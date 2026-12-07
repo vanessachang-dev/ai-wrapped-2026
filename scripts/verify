@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root=$(cd "$(dirname "$0")/.." && pwd)
+cd "$repo_root"
+
+echo "[1/4] TypeScript typecheck..."
+./node_modules/.bin/tsc --noEmit
+
+echo "[2/4] Python extractor & example data checks..."
+python3 -m py_compile scripts/extract_wrapped.py
+python3 -c 'import json; json.load(open("src/data/wrapped-data.example.json", encoding="utf-8"))'
+
+echo "[3/4] Production builds (default + TWV brand)..."
+npm run build >/dev/null
+npm run build:twv >/dev/null
+
+echo "[4/4] Built-artifact behavioral smoke assertions..."
+python3 - <<'PY'
+import pathlib, re, sys
+
+def assert_bundle(dist_dir: str, base_url: str, required_snippets: list[str]) -> None:
+    root = pathlib.Path(dist_dir)
+    index = root / "index.html"
+    if not index.is_file():
+        sys.exit(f"FAIL: missing {index}")
+    html = index.read_text(encoding="utf-8")
+    for snippet in required_snippets:
+        if snippet not in html:
+            sys.exit(f"FAIL: {index} missing expected snippet: {snippet!r}")
+    refs = re.findall(r'(?:src|href)="([^"]*/assets/[^"]+)"', html)
+    if not refs:
+        sys.exit(f"FAIL: {index} references no /assets/ bundles")
+    asset_prefix = base_url.rstrip("/") + "/assets/"
+    for ref in refs:
+        if not ref.startswith(asset_prefix):
+            sys.exit(f"FAIL: {index} asset ref {ref!r} does not start with {asset_prefix!r}")
+        rel = ref[len(base_url):].lstrip("/")
+        asset = root / rel
+        if not asset.is_file() or asset.stat().st_size == 0:
+            sys.exit(f"FAIL: missing or empty emitted asset {asset} (from {ref!r})")
+
+assert_bundle(
+    "dist",
+    "/",
+    ["<title>2026 AI Wrapped</title>", 'class="dark"'],
+)
+assert_bundle(
+    "dist-twv",
+    "/ai-wrapped-2026/",
+    [
+        'data-brand="twv"',
+        "<title>Make Your Own AI Wrapped — Think with V</title>",
+        'class="twv-body antialiased"',
+    ],
+)
+print("OK: dist/ and dist-twv/ HTML transforms and emitted assets verified.")
+PY
+
+echo "PASS: ai-wrapped verification complete."

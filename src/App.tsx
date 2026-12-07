@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Film,
@@ -282,6 +283,12 @@ const TOTAL_CARDS = CARD_THEMES.length;
 const PUBLIC_SAFE_ONLY =
   ((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_PUBLIC_SAFE_ONLY ??
     'false') === 'true';
+const TWV_BRAND =
+  ((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_BRAND ?? '') === 'twv';
+
+const TwvLandingPage = lazy(() =>
+  import('./components/TwvLandingPage').then((m) => ({ default: m.TwvLandingPage }))
+);
 
 function getInitialReelMode(): boolean {
   if (typeof window === 'undefined') return false;
@@ -324,8 +331,9 @@ const cardVariants = {
 export function App() {
   const [activeData, setActiveData] = useState<WrappedData>(initialWrappedData);
   const [hasCustomData, setHasCustomData] = useState(!isDemoData);
+  const [showLanding, setShowLanding] = useState<boolean>(TWV_BRAND && !getInitialReelMode());
   const [importOpen, setImportOpen] = useState<boolean>(
-    isDemoData && !getInitialReelMode()
+    !TWV_BRAND && isDemoData && !getInitialReelMode()
   );
   const [cardIndex, setCardIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -359,7 +367,7 @@ export function App() {
   const isSummary = cardIndex === TOTAL_CARDS - 1;
   const isQuizWaiting = cardIndex === 4 && !quizAnswered && !reelMode;
   const effectivePaused =
-    isPaused || isHolding || receiptsOpen || importOpen || isQuizWaiting || isSummary;
+    isPaused || isHolding || receiptsOpen || importOpen || showLanding || isQuizWaiting || isSummary;
   const activeDurationMs = reelMode
     ? cardIndex === 4 || cardIndex === 6
       ? 3800
@@ -446,6 +454,9 @@ export function App() {
   // Keyboard ergonomics
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (showLanding || importOpen) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         goNext();
@@ -472,7 +483,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goNext, goPrev, ensureAudioStarted]);
+  }, [goNext, goPrev, ensureAudioStarted, showLanding, importOpen]);
 
   // Press-and-hold to pause + tap left/right navigation
   const handlePointerDown = () => {
@@ -661,6 +672,61 @@ export function App() {
     }
   };
 
+  const handleReturnToLanding = useCallback(
+    (scrollToWorkbench = false) => {
+      setReceiptsOpen(false);
+      setReelMode(false);
+      if (audioStarted && !wrappedAudio.isMuted()) {
+        wrappedAudio.toggleMute();
+        setMuted(true);
+      }
+      setShowLanding(true);
+      if (scrollToWorkbench) {
+        window.setTimeout(() => {
+          document.getElementById('build-title')?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+    },
+    [audioStarted]
+  );
+
+  if (TWV_BRAND && showLanding) {
+    return (
+      <Suspense fallback={<div className="min-h-screen w-full bg-[#f3f4f1]" />}>
+        <TwvLandingPage
+          hasCustomData={hasCustomData}
+          onOpenExisting={() => {
+            setShowLanding(false);
+            setIsPaused(false);
+          }}
+          onTryDemo={(startRoast) => {
+            if (typeof startRoast === 'boolean') setRoastMode(startRoast);
+            setShowLanding(false);
+            setIsPaused(false);
+          }}
+          onLoaded={(loadedData, summary) => {
+            setActiveData(loadedData);
+            setRoastTraits(summary.roastTraits);
+            setRoastCustomQuirk(summary.customQuirk);
+            setRoastMode(summary.startInRoast);
+            setHasCustomData(true);
+            setShowLanding(false);
+            setQuizAnswered(false);
+            setCardIndex(0);
+            setProgress(0);
+            setIsPaused(false);
+            wrappedAudio.start();
+            wrappedAudio.setCardMood(0);
+            setAudioStarted(true);
+            setMuted(false);
+          }}
+        />
+      </Suspense>
+    );
+  }
+
   const chromeText = theme.lightChrome ? 'text-[#121212]' : 'text-white';
   const chromePill = theme.lightChrome
     ? 'bg-black/10 hover:bg-black/20 text-[#121212]'
@@ -669,7 +735,21 @@ export function App() {
   const barFill = theme.lightChrome ? 'bg-[#121212]' : 'bg-white';
 
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#08080A] px-0 sm:px-6 sm:py-4">
+    <div
+      className={`${
+        TWV_BRAND ? 'fixed inset-0 z-40 h-dvh w-screen' : 'relative h-full w-full'
+      } flex items-center justify-center overflow-hidden bg-[#08080A] px-0 sm:px-6 sm:py-4`}
+    >
+      {/* Desktop Back to Guide pill (TWV branded build only) */}
+      {TWV_BRAND && !reelMode && (
+        <button
+          type="button"
+          onClick={() => handleReturnToLanding(false)}
+          className="fixed left-4 top-4 z-50 hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-bold tracking-wide text-white/90 backdrop-blur-md transition hover:bg-white/20 md:flex"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to Guide
+        </button>
+      )}
       {/* Ambient dynamic desktop glow synced to card theme + audio beat */}
       <motion.div
         animate={{
@@ -756,8 +836,23 @@ export function App() {
 
             {/* Control Row */}
             <div className={`mt-2.5 flex items-center justify-between gap-1 ${chromeText}`}>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.12em] opacity-85">
+              <div className="flex items-center gap-1 shrink-0">
+                {TWV_BRAND && !reelMode && (
+                  <button
+                    type="button"
+                    data-no-export="true"
+                    aria-label="Back to guide"
+                    title="Back to Think with V guide"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleReturnToLanding(false);
+                    }}
+                    className={`flex h-6 w-6 items-center justify-center rounded-full backdrop-blur-md transition md:hidden ${chromePill}`}
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </button>
+                )}
+                <span className="font-mono-tabular text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.12em] opacity-85">
                   {String(cardIndex + 1).padStart(2, '0')}/{TOTAL_CARDS}
                 </span>
                 {isHolding && (
@@ -778,7 +873,7 @@ export function App() {
                   <X className="h-3 w-3" /> Reel
                 </button>
               ) : (
-              <div data-no-export="true" className="flex items-center gap-1">
+              <div data-no-export="true" className="flex items-center gap-0.5 sm:gap-1">
                 {/* Roast Mode Toggle */}
                 <button
                   type="button"
@@ -788,7 +883,7 @@ export function App() {
                     setRoastMode((r) => !r);
                     wrappedAudio.playTap();
                   }}
-                  className={`flex h-7 items-center gap-1 rounded-full px-2 text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${
+                  className={`flex h-6 sm:h-7 items-center gap-0.5 sm:gap-1 rounded-full px-1.5 sm:px-2 text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${
                     roastMode
                       ? 'bg-[#FF3B30] text-white shadow-[0_0_12px_rgba(255,59,48,0.5)]'
                       : chromePill
@@ -803,9 +898,13 @@ export function App() {
                   title="Upload ChatGPT or Claude.ai export to generate your own Wrapped"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setImportOpen(true);
+                    if (TWV_BRAND) {
+                      handleReturnToLanding(true);
+                    } else {
+                      setImportOpen(true);
+                    }
                   }}
-                  className={`flex h-7 items-center gap-1 rounded-full px-2 text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${
+                  className={`flex h-6 sm:h-7 items-center gap-0.5 sm:gap-1 rounded-full px-1.5 sm:px-2 text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${
                     !hasCustomData
                       ? 'bg-[#D9FF00] text-black hover:brightness-105'
                       : chromePill
@@ -818,10 +917,11 @@ export function App() {
                 <button
                   type="button"
                   title="Play clean 9:16 Reel auto-play"
+                  aria-label="Play Reel auto-play"
                   onClick={handleStartReel}
-                  className={`flex h-7 items-center gap-1 rounded-full px-2 text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${chromePill}`}
+                  className={`flex h-6 sm:h-7 items-center gap-1 rounded-full px-1.5 sm:px-2 text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${chromePill}`}
                 >
-                  <Film className="h-3 w-3" /> Reel
+                  <Film className="h-3 w-3" /> <span className="hidden min-[410px]:inline">Reel</span>
                 </button>
 
                 {/* Personal vs Safe-to-Share global toggle (hidden on public safe-only builds) */}
@@ -834,7 +934,7 @@ export function App() {
                     setMode((m) => (m === 'personal' ? 'safe' : 'personal'));
                     wrappedAudio.playTap();
                   }}
-                  className={`flex h-7 items-center gap-1 rounded-full px-2 text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${
+                  className={`flex h-6 sm:h-7 items-center gap-0.5 sm:gap-1 rounded-full px-1.5 sm:px-2 text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider backdrop-blur-md transition ${
                     mode === 'safe'
                       ? 'bg-[#1DB954] text-black'
                       : chromePill
@@ -861,9 +961,9 @@ export function App() {
                       e.stopPropagation();
                       setIsPaused((p) => !p);
                     }}
-                    className={`flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-md transition ${chromePill}`}
+                    className={`flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full backdrop-blur-md transition ${chromePill}`}
                   >
-                    {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                    {isPaused ? <Play className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> : <Pause className="h-3 w-3 sm:h-3.5 sm:w-3.5" />}
                   </button>
                 )}
 
@@ -872,12 +972,12 @@ export function App() {
                   type="button"
                   aria-label={muted || !audioStarted ? 'Unmute audio' : 'Mute audio'}
                   onClick={handleToggleAudio}
-                  className={`flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-md transition ${chromePill}`}
+                  className={`flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full backdrop-blur-md transition ${chromePill}`}
                 >
                   {muted || !audioStarted ? (
-                    <VolumeX className="h-3.5 w-3.5" />
+                    <VolumeX className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   ) : (
-                    <Volume2 className="h-3.5 w-3.5" />
+                    <Volume2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   )}
                 </button>
               </div>
