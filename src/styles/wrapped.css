@@ -38,6 +38,20 @@ body,
   -webkit-user-select: none;
 }
 
+/* Allow full normal document scrolling and text selection on the Think with V landing page */
+html[data-brand='twv'],
+html[data-brand='twv'] body,
+html[data-brand='twv'] #root {
+  height: auto;
+  min-height: 100%;
+  background: #f3f4f1;
+  color: #17150f;
+  overflow-x: clip;
+  overflow-y: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.04em;

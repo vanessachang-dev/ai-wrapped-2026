@@ -1,0 +1,1133 @@
+/* Think with V — Neo-Utopian Scholastic (2026-08-03 Anti-Default Addendum)
+   Scoped strictly to .twv-page so the inner 9:16 Spotify-style Wrapped stage
+   keeps its full original dark neon aesthetic untouched. */
+
+.twv-page {
+  --bone: #f3f4f1;
+  --bone-2: #e9ebe6;
+  --paper: #fafbf9;
+  --ink: #17150f;
+  --muted: #615f5b;
+  --line: #d6d8d1;
+  --cobalt: #1b3fd1;
+  --cobalt-deep: #122a92;
+  --cobalt-tint: #e8edff;
+  --pink: #ff5da2;
+  --display: 'Abril Fatface', Georgia, serif;
+  --body: 'Newsreader', Georgia, serif;
+  --mono: 'Special Elite', 'Courier New', monospace;
+  --hand: 'Gaegu', cursive;
+  --sig: 'Rock Salt', cursive;
+  --sans: 'Libre Franklin', system-ui, -apple-system, sans-serif;
+
+  min-height: 100vh;
+  width: 100%;
+  padding: 0 1.2rem;
+  background: var(--bone);
+  color: var(--ink);
+  font: 400 1.08rem/1.58 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.twv-page *,
+.twv-page *::before,
+.twv-page *::after {
+  box-sizing: border-box;
+}
+
+.twv-wrap {
+  width: min(100%, 730px);
+  margin: 0 auto;
+  padding: 1.55rem 0 2.8rem;
+}
+
+/* Top wordmark */
+.twv-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.7rem;
+  color: var(--ink);
+  font: 700 1rem var(--hand);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.twv-wordmark a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.twv-wordmark a:hover {
+  color: var(--cobalt);
+}
+
+.twv-sep {
+  color: #7e7d78;
+}
+
+.twv-handle {
+  color: var(--cobalt);
+}
+
+/* Hero */
+.twv-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  align-items: center;
+  gap: 1.4rem;
+  padding: 2.15rem 0 1.3rem;
+}
+
+.twv-hero--ruled {
+  border-top: 1px solid var(--ink);
+  padding-top: 2rem;
+}
+
+.twv-hero-text {
+  min-width: 0;
+}
+
+.twv-fig-label,
+.twv-fig-number,
+.twv-notebook-top {
+  font: 0.72rem var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.twv-fig-label {
+  margin: 0;
+  color: var(--cobalt);
+}
+
+.twv-hero h1 {
+  margin: 0.55rem 0 0.75rem;
+  font: 400 clamp(2.85rem, 7.2vw, 4.85rem)/0.93 var(--display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.twv-hero h1 em,
+.twv-fig h2 em,
+.twv-lead-headline em {
+  color: var(--cobalt);
+  font-style: normal;
+}
+
+.twv-subhand {
+  max-width: 24ch;
+  margin: 0.75rem 0 0;
+  font: 700 clamp(1.22rem, 3.3vw, 1.52rem)/1.2 var(--hand);
+  color: var(--ink);
+  transform: rotate(-1deg);
+}
+
+.twv-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.twv-hero-art {
+  width: 100%;
+  margin: 0;
+  justify-self: end;
+}
+
+.twv-hero-art--collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Silhouette LIFT shadow belongs on collage/engraving imagery ONLY */
+  filter: drop-shadow(5px 6px 0 rgba(23, 21, 15, 0.12));
+}
+
+/* Flat Cobalt Primary & Hairline Secondary Buttons — zero black offset shadows */
+.twv-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.15rem;
+  border: 1px solid var(--cobalt);
+  background: var(--cobalt);
+  color: #ffffff;
+  font: 600 0.78rem var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.twv-btn-primary:hover:not(:disabled) {
+  background: var(--cobalt-deep);
+  border-color: var(--cobalt-deep);
+}
+
+.twv-btn-primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.twv-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--cobalt);
+  font: 600 0.78rem var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.twv-btn-secondary:hover {
+  border-color: var(--cobalt);
+  background: var(--cobalt-tint);
+}
+
+/* Interactive Cobalt Carousel */
+.twv-idea {
+  position: relative;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 1.55rem 1.3rem;
+  color: #ffffff;
+  background: var(--cobalt);
+}
+
+.twv-idea::before {
+  content: 'V';
+  position: absolute;
+  top: -0.95rem;
+  right: 1.2rem;
+  color: var(--pink);
+  font: 1.9rem var(--sig);
+  transform: rotate(7deg);
+}
+
+.twv-carousel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.twv-carousel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.twv-carousel-tab {
+  padding: 0.28rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.twv-carousel-tab:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.twv-carousel-tab--active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--cobalt);
+}
+
+.twv-carousel-tab--active:hover {
+  color: var(--cobalt);
+}
+
+.twv-carousel-arrows {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.twv-carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.twv-carousel-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.twv-carousel-slide {
+  padding: 1.15rem 0 0.85rem;
+  min-height: 7.4rem;
+  cursor: pointer;
+}
+
+.twv-carousel-slide h2 {
+  margin: 0 0 0.5rem;
+  max-width: 24ch;
+  font: 400 clamp(1.55rem, 3.8vw, 2.2rem)/1.09 var(--display);
+  color: #ffffff;
+}
+
+.twv-carousel-slide p {
+  margin: 0;
+  max-width: 58ch;
+  line-height: 1.48;
+  color: #e9eeff;
+}
+
+.twv-carousel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.twv-carousel-next-link {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+}
+
+.twv-carousel-next-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Lead-in Headline + Obvious Interactive Path Switcher */
+.twv-path-section {
+  margin-top: 2.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.twv-lead-headline {
+  margin: 0 0 1.8rem;
+  max-width: 30ch;
+  font: 400 clamp(1.65rem, 4.2vw, 2.35rem)/1.12 var(--display);
+  color: var(--ink);
+}
+
+.twv-path-header {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--ink);
+  margin-bottom: 1.05rem;
+}
+
+.twv-path-step {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font: 0.74rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.twv-path-header h2 {
+  margin: 0;
+  font: 400 clamp(2rem, 4.8vw, 2.85rem)/1.02 var(--display);
+  color: var(--ink);
+}
+
+.twv-path-header p {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.twv-path-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.twv-path-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 1.25rem 1.3rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.twv-path-card:hover:not(.twv-path-card--selected) {
+  border-color: var(--cobalt);
+  background: var(--cobalt-tint);
+}
+
+.twv-path-card--selected {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.twv-path-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin-bottom: 0.45rem;
+}
+
+.twv-path-kicker {
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.twv-path-card--selected .twv-path-kicker {
+  color: #dce4ff;
+}
+
+.twv-path-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.16rem 0.48rem;
+  background: #ffffff;
+  color: var(--cobalt);
+  font: 600 0.66rem var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.twv-path-card h3 {
+  margin: 0 0 0.5rem;
+  font: 400 1.42rem/1.12 var(--display);
+  color: inherit;
+}
+
+.twv-path-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.46;
+  color: var(--muted);
+}
+
+.twv-path-card--selected p {
+  color: #e8eeff;
+}
+
+.twv-path-card code {
+  font: 0.85em var(--mono);
+  color: var(--cobalt-deep);
+}
+
+.twv-path-card--selected code {
+  color: #ffffff;
+}
+
+.twv-path-panel {
+  animation: twvFadeIn 180ms ease-out;
+}
+
+@keyframes twvFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Numbered Step Sections */
+.twv-fig {
+  margin: 2.4rem 0 0;
+}
+
+.twv-fig-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.twv-fig-head--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.twv-fig-title {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.twv-fig-number {
+  color: var(--cobalt);
+  flex: 0 0 5.4rem;
+}
+
+.twv-fig h2 {
+  margin: 0;
+  scroll-margin-top: 2rem;
+  font: 400 clamp(1.8rem, 4.3vw, 2.55rem)/1.03 var(--display);
+  color: var(--ink);
+}
+
+.twv-fig-art {
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.twv-fig > p {
+  max-width: 62ch;
+  margin: 0.9rem 0;
+}
+
+.twv-fig code {
+  font: 0.84em var(--mono);
+  color: var(--cobalt-deep);
+}
+
+/* Notebook table */
+.twv-notebook {
+  margin-top: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.twv-notebook-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.55rem 0.9rem;
+  color: var(--cobalt);
+  border-bottom: 1px solid var(--line);
+}
+
+.twv-notebook ul {
+  margin: 0;
+  padding: 0.2rem 1rem;
+  list-style: none;
+}
+
+.twv-notebook li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  line-height: 1.44;
+  font-size: 0.98rem;
+}
+
+.twv-notebook li + li {
+  border-top: 1px solid var(--line);
+}
+
+.twv-notebook b {
+  color: var(--cobalt);
+  font: 0.86rem var(--mono);
+  font-weight: 400;
+}
+
+.twv-margin-note {
+  margin-top: 0.85rem !important;
+  color: var(--cobalt-deep);
+  font: 700 1.15rem/1.25 var(--hand);
+  transform: rotate(-0.5deg);
+}
+
+/* Interactive Generator Workbench */
+.twv-workbench {
+  margin-top: 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.twv-workbench-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.52rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bone-2);
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.twv-window-dots {
+  display: flex;
+  gap: 0.32rem;
+  align-items: center;
+}
+
+.twv-window-dots i {
+  display: block;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+}
+
+.twv-window-dots i:first-child {
+  background: var(--pink);
+}
+
+.twv-window-dots i:nth-child(2) {
+  background: #f6d449;
+}
+
+.twv-window-dots i:nth-child(3) {
+  background: #5bb978;
+}
+
+.twv-local-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cobalt-deep);
+}
+
+.twv-workbench-body {
+  padding: 1.25rem;
+}
+
+.twv-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.85rem 1.2rem;
+  border: 1px dashed #8fa3f2;
+  background: var(--cobalt-tint);
+  text-align: center;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.twv-dropzone:hover,
+.twv-dropzone--dragging {
+  border-color: var(--cobalt);
+  background: #dde5ff;
+}
+
+.twv-dropzone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.twv-dropzone-title {
+  margin-top: 0.8rem;
+  font: 400 1.35rem/1.15 var(--display);
+  color: var(--ink);
+}
+
+.twv-dropzone-title span {
+  color: var(--cobalt);
+}
+
+.twv-dropzone-sub {
+  margin-top: 0.3rem;
+  font: 400 0.84rem/1.4 var(--sans);
+  color: var(--muted);
+}
+
+.twv-file-list {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.twv-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  font: 500 0.84rem var(--sans);
+  color: var(--ink);
+}
+
+.twv-file-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.twv-file-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twv-file-remove {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.twv-file-remove:hover {
+  color: var(--ink);
+}
+
+/* Form controls */
+.twv-field-grid {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.twv-field {
+  margin-top: 0.9rem;
+}
+
+.twv-field-grid .twv-field {
+  margin-top: 0;
+}
+
+.twv-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.twv-input,
+.twv-select {
+  width: 100%;
+  padding: 0.56rem 0.72rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font: 400 0.92rem/1.35 var(--sans);
+}
+
+.twv-input::placeholder {
+  color: #8b8880;
+}
+
+.twv-input:focus,
+.twv-select:focus {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -1px;
+  border-color: var(--cobalt);
+}
+
+/* Optional Roast Context Panel */
+.twv-roast-box {
+  margin-top: 1.15rem;
+  padding: 1rem 1.1rem;
+  background: var(--bone);
+  border-left: 3px solid var(--cobalt);
+}
+
+.twv-roast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.twv-roast-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 0.72rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.twv-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font: 500 0.8rem var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.twv-check-label input {
+  accent-color: var(--cobalt);
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.twv-roast-desc {
+  margin: 0.38rem 0 0.7rem;
+  font: 400 0.88rem/1.4 var(--body);
+  color: var(--muted);
+}
+
+.twv-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.twv-chip {
+  padding: 0.34rem 0.68rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 0.78rem var(--sans);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.twv-chip:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+
+.twv-chip--active {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.twv-chip--active:hover {
+  background: var(--cobalt-deep);
+  border-color: var(--cobalt-deep);
+  color: #ffffff;
+}
+
+.twv-error {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d9483b;
+  background: #fff3f2;
+  color: #8f1d14;
+  font: 500 0.84rem/1.4 var(--sans);
+}
+
+.twv-workbench-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.twv-workbench-actions .twv-btn-primary {
+  flex: 1 1 230px;
+}
+
+.twv-workbench-actions .twv-btn-secondary {
+  flex: 0 1 auto;
+}
+
+/* GitHub + CLI Terminal Window */
+.twv-cli-window {
+  margin-top: 1.15rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.twv-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--cobalt);
+  background: var(--cobalt);
+  color: #ffffff;
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.twv-copy-btn:hover {
+  background: var(--cobalt-deep);
+  border-color: var(--cobalt-deep);
+}
+
+.twv-cli-pre {
+  margin: 0;
+  padding: 1.05rem 1.15rem;
+  border-left: 3px solid var(--cobalt);
+  background: var(--paper);
+  color: var(--ink);
+  font: 0.84rem/1.6 var(--mono);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.twv-cli-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Compact Privacy & Artwork Footnote */
+.twv-footnote {
+  margin-top: 2.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 400 0.84rem/1.55 var(--body);
+}
+
+.twv-footnote p {
+  margin: 0;
+}
+
+.twv-footnote strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.twv-footnote-credit {
+  margin-top: 0.55rem !important;
+  font-size: 0.78rem;
+}
+
+.twv-footnote a {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Optional in-flow Substack Signup (Zero gate) */
+.twv-signup {
+  margin-top: 2rem;
+  padding: 1.35rem 1.45rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.twv-signup-kicker {
+  display: block;
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.twv-signup h3 {
+  margin: 0.35rem 0 0.45rem;
+  font: 400 1.6rem/1.12 var(--display);
+  color: var(--ink);
+}
+
+.twv-signup p {
+  margin: 0 0 1rem;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.48;
+}
+
+/* Footer */
+.twv-footer {
+  width: min(100%, 730px);
+  margin: 0 auto;
+  padding: 1.4rem 0 2.6rem;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.twv-foot-mark {
+  color: var(--ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  font: 700 1.18rem var(--hand);
+  letter-spacing: 0.06em;
+}
+
+.twv-foot-mark span {
+  color: var(--cobalt);
+  font: 1.15rem var(--sig);
+  text-transform: none;
+}
+
+.twv-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.twv-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--cobalt);
+  opacity: 0.72;
+  transition: opacity 120ms ease;
+}
+
+.twv-socials a:hover {
+  opacity: 1;
+}
+
+.twv-socials svg {
+  width: 18px;
+  height: 18px;
+}
+
+.twv-page a:focus-visible,
+.twv-page button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* Mobile <= 620px */
+@media (max-width: 620px) {
+  .twv-page {
+    padding: 0 1rem;
+  }
+
+  .twv-hero {
+    grid-template-columns: 1fr;
+    padding-top: 1.55rem;
+    gap: 1.4rem;
+  }
+
+  .twv-hero-art {
+    max-width: 260px;
+    justify-self: start;
+  }
+
+  .twv-carousel-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .twv-carousel-arrows {
+    align-self: flex-end;
+  }
+
+  .twv-fig-head {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    gap: 0.5rem;
+  }
+
+  .twv-fig-title {
+    display: block;
+  }
+
+  .twv-fig-number {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .twv-fig-art {
+    width: 84px;
+    height: 84px;
+  }
+
+  .twv-notebook li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .twv-field-grid,
+  .twv-path-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .twv-cli-pre {
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .twv-workbench-bar {
+    font-size: 0.62rem;
+    flex-wrap: wrap;
+  }
+
+  .twv-workbench-body {
+    padding: 1rem;
+  }
+
+  .twv-workbench-actions .twv-btn-primary,
+  .twv-workbench-actions .twv-btn-secondary {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twv-subhand,
+  .twv-idea::before,
+  .twv-margin-note {
+    transform: none;
+  }
+
+  .twv-path-panel {
+    animation: none;
+  }
+}
