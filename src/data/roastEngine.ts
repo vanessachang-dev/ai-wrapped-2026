@@ -84,6 +84,49 @@ export function applyDynamicRoast(
       ? `${projectsCount} top obsessions—tweaked to death until every pixel obeyed.`
       : `${projectsCount} full-blown fixations. Zero chill.`;
 
+  const isWebThreadsOverview =
+    base.card08_topProjects.buildOverview?.rightBadge?.toLowerCase().includes('rabbit') ?? false;
+  const roastedBuildOverview = base.card08_topProjects.buildOverview
+    ? {
+        ...base.card08_topProjects.buildOverview,
+        totalLabel: isWebThreadsOverview
+          ? 'THREADS & UNFINISHED SPIRALS'
+          : 'THINGS STARTED (SOME SURVIVED)',
+        subtitle: isWebThreadsOverview
+          ? traits.has('serial_starter')
+            ? 'Half recurring obsessions, half 1-day rabbit holes you swore would change your life.'
+            : 'Recurring obsessions vs. intense 1-day rabbit holes you ghosted by sunrise.'
+          : traits.has('serial_starter')
+            ? 'Serial starter behavior in 4K. Shipped the hits, quietly buried the rest.'
+            : 'Built a small tech company’s worth of experiments—and ran an active graveyard.',
+      }
+    : undefined;
+
+  const dp = base.card_driverPassenger;
+  const roastedDriverPassenger = dp
+    ? {
+        ...dp,
+        eyebrow:
+          dp.driverPct >= 65
+            ? 'NIGHTMARE CLIENT ENERGY'
+            : dp.driverPct < 50
+              ? 'NAPPING IN THE BACKSEAT'
+              : 'BACKSEAT CO-PILOT',
+        headline:
+          dp.driverPct >= 65
+            ? `${dp.driverPct}% Driver. ${dp.passengerPct}% Passenger. ${dp.wtfWhyCount.toLocaleString()} “wtf / why?” checks.`
+            : dp.driverPct < 50
+              ? `${dp.passengerPct}% Passenger. Babe, you basically handed AI the aux cord and the wheel.`
+              : `${dp.driverPct}% Driver, ${dp.passengerPct}% Passenger—and ${dp.wtfWhyCount.toLocaleString()} side-eyes.`,
+        verdict:
+          dp.driverPct >= 65
+            ? `You pushed back ${dp.pushbackRatio}× more than you rubber-stamped—and asked “explain / compare” ${dp.thinkRatio}× more than “just pick.” Exhausting to work for? Probably. Kept your own brain? Undeniably.`
+            : dp.driverPct < 50
+              ? `You hit “yes / proceed” ${dp.deferCount.toLocaleString()} times vs. ${dp.pushbackCount.toLocaleString()} pushbacks. Smooth ride—maybe check the mirrors once in a while.`
+              : `A ${dp.pushbackRatio}× pushback ratio and ${dp.medianTurns}-turn median sprint. You let AI drive the straights and grabbed the wheel on the turns.`,
+      }
+    : undefined;
+
   const heatHeadline =
     heatLeader && heatSecond
       ? `${heatLeader.exclCount.toLocaleString()} exclamation marks at ${heatLeader.platform}. ${heatSecond.exclCount.toLocaleString()} at ${heatSecond.platform}.`
@@ -138,8 +181,9 @@ export function applyDynamicRoast(
     },
     card08_topProjects: {
       ...base.card08_topProjects,
-      eyebrow: 'SERIAL OBSESSIVE',
+      eyebrow: isWebThreadsOverview ? 'OBSESSIONS VS. RABBIT HOLES' : 'SHIPPED VS. GRAVEYARD',
       headline: projectsHeadline,
+      ...(roastedBuildOverview ? { buildOverview: roastedBuildOverview } : {}),
     },
     card09_agentArmy: {
       ...base.card09_agentArmy,
@@ -177,6 +221,7 @@ export function applyDynamicRoast(
           : `${base.card_vibeCoderFlex.autonomyRatio}× leverage. Zero heavy lifting.`,
       autonomySubline: `It’s giving Queen Charlotte in a chat window—one line from you, ${base.card_vibeCoderFlex.autonomyRatio}× output back. Ate and left no crumbs. No notes.`,
     },
+    ...(roastedDriverPassenger ? { card_driverPassenger: roastedDriverPassenger } : {}),
     card11_quirks: {
       ...base.card11_quirks,
       eyebrow: 'CAUGHT IN 4K',

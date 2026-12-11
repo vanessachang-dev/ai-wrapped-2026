@@ -33,13 +33,11 @@ import {
   Card04Streak,
 } from './components/cards/ActOneCards';
 import {
-  Card05Quiz,
   Card06TopModels,
   Card07PlatformSprint,
   Card08TopProjects,
 } from './components/cards/ActTwoCards';
 import {
-  Card09AgentArmy,
   Card10PeakHours,
   Card11Quirks,
   Card12WildestDay,
@@ -49,9 +47,9 @@ import {
   Card14Summary,
 } from './components/cards/ActFourCards';
 import {
+  Card08DriverPassenger,
   Card11HeatIndex,
   Card12PromptEvolution,
-  Card13VibeCoderFlex,
 } from './components/cards/DirectorCutCards';
 
 interface CardThemeConfig {
@@ -119,18 +117,6 @@ const CARD_THEMES: CardThemeConfig[] = [
     durationMs: 8500,
   },
   {
-    id: 'quiz',
-    label: 'Quiz',
-    bg: 'linear-gradient(155deg, #E83A28 0%, #B71B5B 55%, #2B0B34 100%)',
-    halo: '#FF4632',
-    topoPrimary: '#FFE047',
-    topoSecondary: '#FFFFFF',
-    topoVariant: 'waves',
-    topoOpacity: 0.2,
-    lightChrome: false,
-    durationMs: 9000,
-  },
-  {
     id: 'top-models',
     label: 'Top 5 Models',
     bg: 'linear-gradient(165deg, #151519 0%, #101014 60%, #0A0A0D 100%)',
@@ -156,7 +142,7 @@ const CARD_THEMES: CardThemeConfig[] = [
   },
   {
     id: 'top-projects',
-    label: 'Top Projects',
+    label: 'What You Built',
     bg: 'linear-gradient(160deg, #F7F1E5 0%, #EFE5D1 100%)',
     halo: '#F59B23',
     topoPrimary: '#121212',
@@ -164,43 +150,18 @@ const CARD_THEMES: CardThemeConfig[] = [
     topoVariant: 'grid',
     topoOpacity: 0.11,
     lightChrome: true,
-    durationMs: 8500,
+    durationMs: 9000,
     halftone: true,
   },
   {
-    id: 'agent-army',
-    label: 'Agent Army',
-    bg: 'linear-gradient(155deg, #D4FA00 0%, #B8EE00 58%, #9DE000 100%)',
-    halo: '#D4FA00',
-    topoPrimary: '#121212',
-    topoSecondary: '#FF2E93',
-    topoVariant: 'rings',
-    topoOpacity: 0.16,
-    lightChrome: true,
-    durationMs: 8500,
-    halftone: true,
-  },
-  {
-    id: 'peak-hours',
-    label: 'Peak Hours',
-    bg: 'linear-gradient(165deg, #090E29 0%, #1D1A4B 52%, #592618 100%)',
-    halo: '#FF8A2B',
-    topoPrimary: '#FF8A2B',
-    topoSecondary: '#7B61FF',
-    topoVariant: 'radial',
-    topoOpacity: 0.28,
-    lightChrome: false,
-    durationMs: 8500,
-  },
-  {
-    id: 'heat-index',
-    label: 'Heat Index',
-    bg: 'linear-gradient(155deg, #3B0812 0%, #240710 55%, #110509 100%)',
-    halo: '#FF4632',
-    topoPrimary: '#FF5A36',
-    topoSecondary: '#FFE047',
-    topoVariant: 'waves',
-    topoOpacity: 0.24,
+    id: 'driver-passenger',
+    label: 'Driver vs. Passenger',
+    bg: 'linear-gradient(155deg, #161045 0%, #2B1063 55%, #120929 100%)',
+    halo: '#D9FF00',
+    topoPrimary: '#D9FF00',
+    topoSecondary: '#FF49B4',
+    topoVariant: 'grid',
+    topoOpacity: 0.2,
     lightChrome: false,
     durationMs: 9000,
   },
@@ -217,14 +178,14 @@ const CARD_THEMES: CardThemeConfig[] = [
     durationMs: 9000,
   },
   {
-    id: 'vibe-coder-flex',
-    label: 'Vibe-Coder Flex',
-    bg: 'linear-gradient(155deg, #161045 0%, #2B1063 55%, #120929 100%)',
-    halo: '#D9FF00',
-    topoPrimary: '#D9FF00',
-    topoSecondary: '#FF49B4',
-    topoVariant: 'grid',
-    topoOpacity: 0.2,
+    id: 'heat-index',
+    label: 'Heat Index',
+    bg: 'linear-gradient(155deg, #3B0812 0%, #240710 55%, #110509 100%)',
+    halo: '#FF4632',
+    topoPrimary: '#FF5A36',
+    topoSecondary: '#FFE047',
+    topoVariant: 'waves',
+    topoOpacity: 0.24,
     lightChrome: false,
     durationMs: 9000,
   },
@@ -239,6 +200,18 @@ const CARD_THEMES: CardThemeConfig[] = [
     topoOpacity: 0.2,
     lightChrome: false,
     durationMs: 9500,
+  },
+  {
+    id: 'peak-hours',
+    label: 'Peak Hours',
+    bg: 'linear-gradient(165deg, #090E29 0%, #1D1A4B 52%, #592618 100%)',
+    halo: '#FF8A2B',
+    topoPrimary: '#FF8A2B',
+    topoSecondary: '#7B61FF',
+    topoVariant: 'radial',
+    topoOpacity: 0.28,
+    lightChrome: false,
+    durationMs: 8500,
   },
   {
     id: 'wildest-day',
@@ -340,7 +313,6 @@ export function App() {
   const [progress, setProgress] = useState(0); // 0..100
   const [isPaused, setIsPaused] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
-  const [quizAnswered, setQuizAnswered] = useState(false);
   const [reelMode, setReelMode] = useState<boolean>(getInitialReelMode);
   const [roastMode, setRoastMode] = useState<boolean>(getInitialRoastMode);
   const [roastTraits, setRoastTraits] = useState<RoastTraitId[]>([]);
@@ -365,13 +337,12 @@ export function App() {
 
   const theme = CARD_THEMES[cardIndex];
   const isSummary = cardIndex === TOTAL_CARDS - 1;
-  const isQuizWaiting = cardIndex === 4 && !quizAnswered && !reelMode;
   const effectivePaused =
-    isPaused || isHolding || receiptsOpen || importOpen || showLanding || isQuizWaiting || isSummary;
+    isPaused || isHolding || receiptsOpen || importOpen || showLanding || isSummary;
   const activeDurationMs = reelMode
-    ? cardIndex === 4 || cardIndex === 6
+    ? cardIndex === 5
       ? 3800
-      : cardIndex === 15
+      : cardIndex === 13
         ? 4100
         : 3200
     : theme.durationMs;
@@ -565,7 +536,6 @@ export function App() {
       return;
     }
     setReceiptsOpen(false);
-    setQuizAnswered(false);
     setIsPaused(false);
     setDirection(1);
     setCardIndex(0);
@@ -601,21 +571,8 @@ export function App() {
       case 3:
         return <Card04Streak data={displayData} mode={mode} roastMode={roastMode} />;
       case 4:
-        return (
-          <Card05Quiz
-            data={displayData}
-            mode={mode}
-            reelMode={reelMode}
-            onQuizAnswered={(correct) => {
-              ensureAudioStarted();
-              setQuizAnswered(true);
-              wrappedAudio.playQuizReveal(correct);
-            }}
-          />
-        );
+        return <Card06TopModels data={displayData} mode={mode} roastMode={roastMode} />;
       case 5:
-        return <Card06TopModels data={displayData} mode={mode} />;
-      case 6:
         return (
           <Card07PlatformSprint
             data={displayData}
@@ -625,23 +582,21 @@ export function App() {
             onTapSfx={() => wrappedAudio.playTap()}
           />
         );
+      case 6:
+        return <Card08TopProjects data={displayData} mode={mode} roastMode={roastMode} />;
       case 7:
-        return <Card08TopProjects data={displayData} mode={mode} />;
+        return <Card08DriverPassenger data={displayData} mode={mode} roastMode={roastMode} />;
       case 8:
-        return <Card09AgentArmy data={displayData} mode={mode} />;
-      case 9:
-        return <Card10PeakHours data={displayData} mode={mode} />;
-      case 10:
-        return <Card11HeatIndex data={displayData} mode={mode} roastMode={roastMode} />;
-      case 11:
         return <Card12PromptEvolution data={displayData} mode={mode} />;
-      case 12:
-        return <Card13VibeCoderFlex data={displayData} mode={mode} />;
-      case 13:
+      case 9:
+        return <Card11HeatIndex data={displayData} mode={mode} roastMode={roastMode} />;
+      case 10:
         return <Card11Quirks data={displayData} mode={mode} />;
-      case 14:
+      case 11:
+        return <Card10PeakHours data={displayData} mode={mode} />;
+      case 12:
         return <Card12WildestDay data={displayData} mode={mode} />;
-      case 15:
+      case 13:
         return (
           <Card13ArchetypeBook
             data={displayData}
@@ -650,7 +605,7 @@ export function App() {
             onTapSfx={() => wrappedAudio.playTap()}
           />
         );
-      case 16:
+      case 14:
         return (
           <Card14Summary
             data={displayData}
@@ -713,7 +668,6 @@ export function App() {
             setRoastMode(summary.startInRoast);
             setHasCustomData(true);
             setShowLanding(false);
-            setQuizAnswered(false);
             setCardIndex(0);
             setProgress(0);
             setIsPaused(false);
@@ -1056,7 +1010,6 @@ export function App() {
           setRoastMode(summary.startInRoast);
           setHasCustomData(true);
           setImportOpen(false);
-          setQuizAnswered(false);
           setCardIndex(0);
           setProgress(0);
           setIsPaused(false);
@@ -1083,10 +1036,7 @@ export function App() {
         {isSummary && (
           <button
             type="button"
-            onClick={() => {
-              setQuizAnswered(false);
-              goToCard(0);
-            }}
+            onClick={() => goToCard(0)}
             title="Replay from start"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#D9FF00] text-black transition hover:scale-105"
           >

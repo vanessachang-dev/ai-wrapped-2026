@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { HelpCircle, Trophy, TrendingUp, FolderGit2, CheckCircle2, XCircle } from 'lucide-react';
+import { HelpCircle, Trophy, TrendingUp, FolderGit2, CheckCircle2, XCircle, Rocket, Skull } from 'lucide-react';
 import { PrivacyMode, WrappedData } from '../../types/wrapped';
 import { EyebrowPill, pickText } from '../StickerBadge';
 import { CompanyHeartBadge } from '../CompanyHeartBadge';
@@ -11,6 +11,7 @@ const SPRING = { type: 'spring' as const, stiffness: 250, damping: 23 };
 interface ActTwoProps {
   data: WrappedData;
   mode: PrivacyMode;
+  roastMode?: boolean;
   paused?: boolean;
   reelMode?: boolean;
   onQuizAnswered?: (correct: boolean) => void;
@@ -197,14 +198,20 @@ export const Card06TopModels: React.FC<ActTwoProps> = ({ data }) => {
       </motion.div>
 
       <div className="my-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="font-display text-[23px] font-extrabold leading-[1.04] tracking-[-0.03em]"
-        >
-          {m.headline}
-        </motion.h2>
+        <div className="flex items-center justify-between gap-3">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="min-w-0 flex-1 font-display text-[22px] font-extrabold leading-[1.04] tracking-[-0.03em]"
+          >
+            {m.headline}
+          </motion.h2>
+          <CompanyHeartBadge
+            platformName={m.models[0]?.platform ?? data.meta.platforms[0]?.name ?? 'Claude Code'}
+            size={54}
+          />
+        </div>
 
         <div className="mt-4 space-y-2">
           {m.models.slice(0, 5).map((item, i) => {
@@ -467,73 +474,213 @@ export const Card07PlatformSprint: React.FC<ActTwoProps> = ({ data, paused, reel
 };
 
 /* ============================================================================
- * CARD 08 — TOP OBSESSIONS / PROJECTS (2025 VISUAL MIXTAPE PAPER ZINE)
+ * CARD 07 — WHAT YOU BUILT / RECURRING OBSESSIONS VS. GRAVEYARD / RABBIT HOLES
  * ========================================================================== */
-export const Card08TopProjects: React.FC<ActTwoProps> = ({ data, mode }) => {
+export const Card08TopProjects: React.FC<ActTwoProps> = ({ data, mode, roastMode }) => {
   const p = data.card08_topProjects;
+  const overview = p.buildOverview;
+
+  if (!overview) {
+    return (
+      <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-[#121212]">
+        <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
+          <EyebrowPill bg="#121212" color="#F6EFE2">
+            <FolderGit2 className="h-3.5 w-3.5 text-[#1DB954]" />
+            {p.eyebrow}
+          </EyebrowPill>
+        </motion.div>
+
+        <div className="my-auto">
+          <motion.h2
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="font-display text-[26px] font-extrabold leading-[1.0] tracking-[-0.03em]"
+          >
+            {p.headline}
+          </motion.h2>
+
+          <div className="mt-4 space-y-2">
+            {p.projects.slice(0, 5).map((proj, idx) => {
+              const tilt = idx % 2 === 0 ? -0.7 : 0.7;
+              return (
+                <motion.div
+                  key={proj.rank}
+                  initial={{ opacity: 0, y: 24, rotate: tilt * 3 }}
+                  animate={{ opacity: 1, y: 0, rotate: tilt }}
+                  transition={{ delay: 0.18 + idx * 0.08, ...SPRING }}
+                  className="flex items-center gap-3 rounded-2xl border-2 border-[#121212] bg-white px-3 py-2.5 zine-shadow-sm"
+                >
+                  <div
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#121212] font-display text-base font-extrabold text-[#121212]"
+                    style={{ backgroundColor: proj.accentColor }}
+                  >
+                    0{proj.rank}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="truncate font-grotesk text-[15px] font-extrabold text-[#121212]">
+                        {pickText(proj.name, mode)}
+                      </span>
+                    </div>
+                    <div className="truncate text-[11px] font-semibold text-[#121212]/65">
+                      {pickText(proj.tagline, mode)}
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="font-mono-tabular text-sm font-extrabold text-[#121212]">
+                      {proj.prompts.toLocaleString()}
+                    </div>
+                    <div className="rounded bg-[#121212] px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                      {proj.primaryPlatform}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[#121212]/60">
+          <span>Git worktrees collapsed into repos</span>
+          <span>{mode === 'safe' ? 'Safe Aliases On' : 'Personal Mode'}</span>
+        </div>
+      </div>
+    );
+  }
+
+  const leftBadge = overview.leftBadge ?? 'Live & Shipped';
+  const rightBadge = overview.rightBadge ?? 'Evolved / RIP';
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-[#121212]">
+    <div className="relative flex h-full w-full flex-col justify-between px-4 pt-14 pb-16 text-[#121212]">
       <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
-        <EyebrowPill bg="#121212" color="#F6EFE2">
-          <FolderGit2 className="h-3.5 w-3.5 text-[#1DB954]" />
+        <EyebrowPill bg={roastMode ? '#FF3B30' : '#121212'} color="#FAF4E8">
+          <FolderGit2 className={`h-3.5 w-3.5 ${roastMode ? 'text-white' : 'text-[#1DB954]'}`} />
           {p.eyebrow}
         </EyebrowPill>
       </motion.div>
 
-      <div className="my-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 18 }}
+      <div className="my-auto space-y-2.5">
+        {/* Hero Total Builds Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-display text-[26px] font-extrabold leading-[1.0] tracking-[-0.03em]"
+          transition={SPRING}
+          className="rounded-2xl border-2 border-[#121212] bg-[#121212] px-3.5 py-2.5 text-[#FAF4E8] zine-shadow-sm"
         >
-          {p.headline}
-        </motion.h2>
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-display text-[42px] font-extrabold leading-none tracking-[-0.04em] text-[#D9FF00]">
+              {overview.totalCount.toLocaleString()}
+            </span>
+            <div className="min-w-0">
+              <div className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#1DB954]">
+                {overview.totalLabel}
+              </div>
+              <div className="mt-0.5 text-[11px] font-semibold leading-tight text-white/85">
+                {overview.subtitle}
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
-        <div className="mt-4 space-y-2">
-          {p.projects.slice(0, 5).map((proj, idx) => {
-            const tilt = idx % 2 === 0 ? -0.7 : 0.7;
-            return (
-              <motion.div
-                key={proj.rank}
-                initial={{ opacity: 0, y: 24, rotate: tilt * 3 }}
-                animate={{ opacity: 1, y: 0, rotate: tilt }}
-                transition={{ delay: 0.18 + idx * 0.08, ...SPRING }}
-                className="flex items-center gap-3 rounded-2xl border-2 border-[#121212] bg-white px-3 py-2.5 zine-shadow-sm"
+        {/* By The Numbers — 2x2 Breakdown Grid */}
+        <div className="grid grid-cols-2 gap-1.5">
+          {overview.byTheNumbers.slice(0, 4).map((bucket, idx) => (
+            <motion.div
+              key={bucket.label}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 + idx * 0.05, ...SPRING }}
+              className="flex items-center gap-2 rounded-xl border-2 border-[#121212] bg-white px-2.5 py-2 zine-shadow-sm"
+            >
+              <div
+                className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-[#121212] px-1 font-grotesk text-[12.5px] font-extrabold tracking-tight text-[#121212]"
+                style={{ backgroundColor: bucket.accentColor }}
               >
-                <div
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#121212] font-display text-base font-extrabold text-[#121212]"
-                  style={{ backgroundColor: proj.accentColor }}
-                >
-                  0{proj.rank}
+                {bucket.count >= 1000 ? `${(bucket.count / 1000).toFixed(1)}k` : bucket.count}
+              </div>
+              <div className="min-w-0">
+                <div className="truncate font-grotesk text-[11.5px] font-extrabold leading-tight text-[#121212]">
+                  {bucket.label}
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate font-grotesk text-[15px] font-extrabold text-[#121212]">
-                      {pickText(proj.name, mode)}
-                    </span>
+                <div className="truncate text-[9.5px] font-semibold text-[#121212]/60">
+                  {bucket.sublabel}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Two-Column Split: Live & Shipped vs. Evolved / RIP (or Obsessions vs. 1-Day Rabbit Holes) */}
+        <div className="grid grid-cols-2 gap-2">
+          <motion.div
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.28, ...SPRING }}
+            className="rounded-2xl border-2 border-[#121212] bg-white p-2.5 zine-shadow-sm"
+          >
+            <div className="mb-1.5 inline-flex max-w-full items-center gap-1 rounded-md bg-[#1DB954] px-1.5 py-0.5 font-mono-tabular text-[8.5px] font-extrabold uppercase tracking-wider text-[#121212]">
+              <Rocket className="h-2.5 w-2.5 shrink-0" />
+              <span className="truncate">{leftBadge}</span>
+            </div>
+            <div className="space-y-1.5">
+              {overview.shipped.slice(0, 6).map((item, idx) => (
+                <div key={`${item.name.safe}-${idx}`} className="leading-tight">
+                  <div className="truncate font-grotesk text-[11px] font-extrabold text-[#121212]">
+                    {pickText(item.name, mode)}
                   </div>
-                  <div className="truncate text-[11px] font-semibold text-[#121212]/65">
-                    {pickText(proj.tagline, mode)}
+                  <div className="truncate text-[9.5px] font-semibold text-[#0B6E3B]">
+                    {pickText(item.note, mode)}
                   </div>
                 </div>
-                <div className="shrink-0 text-right">
-                  <div className="font-mono-tabular text-sm font-extrabold text-[#121212]">
-                    {proj.prompts.toLocaleString()}
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.34, ...SPRING }}
+            className="rounded-2xl border-2 border-[#121212] bg-[#FAF0E6] p-2.5 zine-shadow-sm"
+          >
+            <div className="mb-1.5 inline-flex max-w-full items-center gap-1 rounded-md bg-[#121212] px-1.5 py-0.5 font-mono-tabular text-[8.5px] font-extrabold uppercase tracking-wider text-[#FF6B57]">
+              <Skull className="h-2.5 w-2.5 shrink-0" />
+              <span className="truncate">{rightBadge}</span>
+            </div>
+            <div className="space-y-1.5">
+              {overview.graveyard.slice(0, 6).map((item, idx) => {
+                const badgeText =
+                  item.statusLabel ?? (item.status === 'evolved' ? 'EVOLVED' : 'RIP');
+                return (
+                  <div key={`${item.name.safe}-${idx}`} className="leading-tight">
+                    <div className="flex items-center gap-1">
+                      <span className="truncate font-grotesk text-[11px] font-extrabold text-[#121212]">
+                        {pickText(item.name, mode)}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded px-1 py-[1px] font-mono-tabular text-[7.5px] font-extrabold uppercase ${
+                          item.status === 'evolved'
+                            ? 'bg-[#5B2EFF]/15 text-[#5B2EFF]'
+                            : 'bg-[#FF3B30]/15 text-[#C81E1E]'
+                        }`}
+                      >
+                        {badgeText}
+                      </span>
+                    </div>
+                    <div className="truncate text-[9.5px] font-semibold text-[#121212]/60">
+                      {pickText(item.note, mode)}
+                    </div>
                   </div>
-                  <div className="rounded bg-[#121212] px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
-                    {proj.primaryPlatform}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[#121212]/60">
-        <span>Git worktrees collapsed into repos</span>
-        <span>{mode === 'safe' ? 'Safe Aliases On' : 'Personal Mode'}</span>
+      <div className="flex items-center justify-between gap-2 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#121212]/60">
+        <span className="truncate">{overview.footerLeft ?? 'Receipts → Builds for full ledger'}</span>
+        <span className="shrink-0">{mode === 'safe' ? 'Safe Mode' : 'Personal'}</span>
       </div>
     </div>
   );

@@ -2333,7 +2333,7 @@
     ]
   },
   "card08_topProjects": {
-    "eyebrow": "WHAT YOU BUILT",
+    "eyebrow": "WHAT YOU ACTUALLY BUILT",
     "headline": "10 named repos, collapsed across every git worktree.",
     "projects": [
       {
@@ -2496,7 +2496,203 @@
         },
         "accentColor": "#EAB308"
       }
-    ]
+    ],
+    "buildOverview": {
+      "totalCount": 64,
+      "totalLabel": "BUILDS & EXPERIMENTS",
+      "subtitle": "Across standalone repos, custom agents, CLI utilities, and live demos.",
+      "leftBadge": "Live & Shipped",
+      "rightBadge": "Evolved / RIP",
+      "leftReceiptTitle": "LIVE & SHIPPED",
+      "rightReceiptTitle": "EVOLVED & GRAVEYARD (RIP)",
+      "footerLeft": "Receipts \u2192 Builds for full ledger",
+      "byTheNumbers": [
+        {
+          "label": "Repos & Apps",
+          "count": 28,
+          "sublabel": "Apps & prototypes",
+          "accentColor": "#1DB954"
+        },
+        {
+          "label": "Custom Agents",
+          "count": 11,
+          "sublabel": "Skills & MCPs",
+          "accentColor": "#A855F7"
+        },
+        {
+          "label": "CLI & Scripts",
+          "count": 14,
+          "sublabel": "Internal utilities",
+          "accentColor": "#F59E0B"
+        },
+        {
+          "label": "Live Demos",
+          "count": 11,
+          "sublabel": "alex.dev playground",
+          "accentColor": "#F037A5"
+        }
+      ],
+      "shipped": [
+        {
+          "name": {
+            "personal": "orbit-app",
+            "safe": "SaaS App"
+          },
+          "status": "live",
+          "note": {
+            "personal": "Live prod \u00b7 1,420 prompts",
+            "safe": "Live prod \u00b7 1,420 prompts"
+          }
+        },
+        {
+          "name": {
+            "personal": "agent-kit",
+            "safe": "Agent Toolkit"
+          },
+          "status": "live",
+          "note": {
+            "personal": "11 skills + MCP bridge",
+            "safe": "11 skills + MCP bridge"
+          }
+        },
+        {
+          "name": {
+            "personal": "pixel-studio",
+            "safe": "Design Lab"
+          },
+          "status": "shipped",
+          "note": {
+            "personal": "Shader & motion library",
+            "safe": "Shader & motion library"
+          }
+        },
+        {
+          "name": {
+            "personal": "cli-forge",
+            "safe": "Dev CLI"
+          },
+          "status": "live",
+          "note": {
+            "personal": "Daily release runner",
+            "safe": "Daily release runner"
+          }
+        },
+        {
+          "name": {
+            "personal": "alex-dev",
+            "safe": "Portfolio Site"
+          },
+          "status": "live",
+          "note": {
+            "personal": "11 interactive guides",
+            "safe": "11 interactive guides"
+          }
+        },
+        {
+          "name": {
+            "personal": "cron-pilot",
+            "safe": "Task Runner"
+          },
+          "status": "live",
+          "note": {
+            "personal": "Daily digests + alerts",
+            "safe": "Daily digests + alerts"
+          }
+        }
+      ],
+      "graveyard": [
+        {
+          "name": {
+            "personal": "docs-brain v1",
+            "safe": "Knowledge Base v1"
+          },
+          "status": "evolved",
+          "note": {
+            "personal": "Slimmed \u2192 plain Markdown",
+            "safe": "Slimmed \u2192 plain Markdown"
+          }
+        },
+        {
+          "name": {
+            "personal": "voice-deck",
+            "safe": "Audio Tool"
+          },
+          "status": "rip",
+          "note": {
+            "personal": "RIP \u00b7 290 Codex prompts",
+            "safe": "RIP \u00b7 290 Codex prompts"
+          }
+        },
+        {
+          "name": {
+            "personal": "note-sync",
+            "safe": "Sync Engine"
+          },
+          "status": "evolved",
+          "note": {
+            "personal": "Merged into orbit-app",
+            "safe": "Merged into flagship app"
+          }
+        },
+        {
+          "name": {
+            "personal": "pulse-api v1",
+            "safe": "Backend API v1"
+          },
+          "status": "rip",
+          "note": {
+            "personal": "RIP \u00b7 replaced by queue",
+            "safe": "RIP \u00b7 replaced by queue"
+          }
+        },
+        {
+          "name": {
+            "personal": "canvas-notes",
+            "safe": "Canvas Prototype"
+          },
+          "status": "rip",
+          "note": {
+            "personal": "Archived after weekend",
+            "safe": "Archived after weekend"
+          }
+        },
+        {
+          "name": {
+            "personal": "prompt-arcade",
+            "safe": "Game Prototype"
+          },
+          "status": "rip",
+          "note": {
+            "personal": "RIP \u00b7 3-day rabbit hole",
+            "safe": "RIP \u00b7 3-day rabbit hole"
+          }
+        }
+      ],
+      "subprojectHighlights": [
+        {
+          "group": "AGENT-KIT SUBSYSTEMS (11 SKILLS)",
+          "items": [
+            {
+              "personal": "PR Reviewer, Release Notes, Test Scaffolder, SQL Explainer, Bug Triager",
+              "safe": "PR Reviewer, Release Notes, Test Scaffolder, SQL Explainer, Bug Triager"
+            },
+            {
+              "personal": "MCP Connectors: Local Docs, Issue Tracker, Metrics Snapshot",
+              "safe": "MCP Connectors: Local Docs, Issue Tracker, Metrics Snapshot"
+            }
+          ]
+        },
+        {
+          "group": "CLI-FORGE & PLAYGROUND DEMOS",
+          "items": [
+            {
+              "personal": "14 single-purpose terminal utilities + 11 interactive web toys on alex.dev",
+              "safe": "14 single-purpose terminal utilities + 11 interactive web demos"
+            }
+          ]
+        }
+      ]
+    }
   },
   "card09_agentArmy": {
     "eyebrow": "BEHIND THE SCENES",
@@ -3381,5 +3577,25 @@
         "accentColor": "#FF5A36"
       }
     ]
+  },
+  "card_driverPassenger": {
+    "eyebrow": "DRIVER VS. PASSENGER",
+    "headline": "You kept your hands on the wheel 84% of the time.",
+    "driverPct": 84,
+    "passengerPct": 16,
+    "pushbackCount": 1980,
+    "deferCount": 374,
+    "pushbackRatio": 5.3,
+    "wtfWhyCount": 62,
+    "askThinkCount": 945,
+    "decideForMeCount": 45,
+    "thinkRatio": 21.0,
+    "medianTurns": 4,
+    "avgTurns": 6.8,
+    "maxTurns": 148,
+    "quickHitPct": 42,
+    "workingPct": 37,
+    "deepPct": 21,
+    "verdict": "You pushed back 5.3\u00d7 more than you rubber-stamped, and asked AI to explain or compare 21\u00d7 more than \"just pick.\""
   }
 }

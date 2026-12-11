@@ -1,6 +1,6 @@
 # AI Wrapped 2026
 
-A Spotify Wrapped-style **17-card interactive year-in-review** for **ChatGPT**, **Claude.ai**, **Claude Code**, and **Codex**.
+A Spotify Wrapped-style **15-card interactive year-in-review** for **ChatGPT**, **Claude.ai**, **Claude Code**, and **Codex**.
 
 **No coding required** for ChatGPT & Claude.ai users—just drop your data export `.zip` or `conversations.json` right into the browser. Everything runs **100% locally in your browser tab**; your chats are never uploaded anywhere.
 
@@ -14,8 +14,8 @@ A Spotify Wrapped-style **17-card interactive year-in-review** for **ChatGPT**, 
 2. **Open the AI Wrapped Generator** (live web link, or run `npm install && npm run dev` locally).
 3. **Drag & drop** your `.zip` or `conversations.json` (one or both!) → pick your name, year, optional private words to skip, and optional **"Roast Me About..."** chips → click **Generate My AI Wrapped**.
 4. **Toggle Regular vs. 🔥 Roast Mode & Share like Spotify:**
-   - **🔥 Roast Mode:** Tap **Roast** in the top bar (or add `?roast=1`) anytime to flip between your classic 17-card Wrapped and a sharp pop-culture Roast cut (complete with Fire Blaze + table-flip reaction on the Heat Index and a dynamic pulsing **Company Heart Badge** on Card 07).
-   - **Stories:** Tap **Share Story** on any card (or pick from 4 colorways on Card 17) to export clean chrome-free 9:16 PNGs via your phone's Share Sheet.
+   - **🔥 Roast Mode:** Tap **Roast** in the top bar (or add `?roast=1`) anytime to flip between your classic 15-card Wrapped and a sharp pop-culture Roast cut (complete with Fire Blaze + table-flip reaction on the Heat Index and a dynamic pulsing **Company Heart Badge** on Card 05 & Card 06).
+   - **Stories:** Tap **Share Story** on any card (or pick from 4 colorways on Card 15) to export clean chrome-free 9:16 PNGs via your phone's Share Sheet.
    - **Reels:** Click **Reel** (or add `?reel=1` or `?roast=1&reel=1` to the URL) for a clean ~60-second auto-play vertical run ready to screen-record.
 
 ---
@@ -55,11 +55,11 @@ npm run dev
 
 ---
 
-## What's Inside (17 Cards + 3-Tab Thermal Receipts)
+## What's Inside (15 Cards + 4-Tab Thermal Receipts)
 
 - **Spotify Wrapped 2025/2026 Aesthetic:** Audio-reactive topographic contours, risograph grain, bold colorways, kinetic odometers, and 118 BPM beat-synced Web Audio groove.
-- **17 Bespoke Cards:** Title Drop · Intro Track · Scale & Novels Written · Unbroken Streak Heatmap · Interactive Quiz · Top 5 Models · Monthly Platform Sprint · Top 5 Projects/Themes · Under the Hood · 24h Peak Clock · **The Heat Index** (Praise vs. Frustration pull-quotes) · **Prompt Evolution** (Q1→Q4 arc, Taste vs. Plumbing, Learning Curve) · **Vibe-Coder Flex** (Leverage, Ship vs. Scratch, 1-Word Approvals) · Prompt DNA · Wildest Day · AI Archetype + Flippable 3D Book · 4-Colorway Share Card.
-- **3-Tab Receipts Drawer:** Monthly ledger, **Rubber Duck vs. Shipyard** session split, and full **Frustration/Praise Triggers & 6 Prompt Categories**.
+- **15 Bespoke Cards:** Title Drop · Intro Track · Scale & Novels Written · Unbroken Streak Heatmap · Top 5 Models (with pulsing Company Heart Badge) · Monthly Platform Sprint · **What You Built** (By The Numbers + Live & Shipped vs. Evolved / RIP for coders, or **Recurring Obsessions vs. 1-Day Rabbit Holes** for ChatGPT / Claude.ai exports) · **Driver vs. Passenger** (Pushback & Steering vs. Rubber-Stamping, WTF/Why? checks, Think-Partner Ratio, and Turns to Answer) · **Prompt Evolution** (Q1→Q4 arc, Taste vs. Plumbing, Learning Curve) · **The Heat Index** (Praise vs. Frustration pull-quotes) · Prompt DNA · 24h Peak Clock · Wildest Day · AI Archetype + Flippable 3D Book · 4-Colorway Share Card.
+- **4-Tab Receipts Drawer:** Monthly ledger, **Builds / Threads** breakdown, **Rubber Duck vs. Shipyard** session split, and full **Frustration/Praise Triggers & 6 Prompt Categories**.
 - **Privacy First:** Run `npm run build:public` before publishing your own Wrapped online—it physically strips all `personal` strings and masks profanity into `dist-public/` while keeping your local `wrapped-data.json` untouched and gitignored.
 
 ## License

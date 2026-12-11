@@ -155,7 +155,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
               Make Your Own AI Wrapped
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-              Drop your <strong>ChatGPT</strong> or <strong>Claude.ai</strong> data export (or both!) to build your 17-card Spotify Wrapped in seconds.
+              Drop your <strong>ChatGPT</strong> or <strong>Claude.ai</strong> data export (or both!) to build your 15-card Spotify Wrapped in seconds.
             </p>
 
             {/* 100% Local Privacy Trust Pill */}
