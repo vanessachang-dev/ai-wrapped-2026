@@ -1,5 +1,8 @@
 import type {
+  BuildOutcomeItem,
+  BuildOverview,
   DailyActivity,
+  DriverPassengerData,
   DualText,
   HeatPlatformRank,
   HourStat,
@@ -1345,6 +1348,24 @@ function buildWrappedData(
   let plumbingCount = 0;
   let learningCount = 0;
 
+  // Driver vs. Passenger & judgment counters
+  let dpPushback = 0;
+  let dpDefer = 0;
+  let dpWtfWhy = 0;
+  let dpAskThink = 0;
+  let dpDecideForMe = 0;
+
+  const PUSHBACK_RE =
+    /\b(actually|wait|no,|nope|instead|not quite|don't|do not|wrong|too long|too generic|rewrite|try again|make it|change that|fix this|why did you|that's not|stop|keep it|shorter|more specific|push back|challenge|don't like|doesn't work|not working)\b/i;
+  const DEFER_RE =
+    /^(yes|yep|yeah|ok|okay|sounds good|proceed|go ahead|looks good|perfect|ship it|do it|thanks|thank you|great|cool|sure|continue|approved|lgtm|nice|agreed|go for it|do that)[\s.!?,]*$/i;
+  const WTF_WHY_RE =
+    /\b(wtf|what the|why did you|why would|why is|why are|wait why|huh\?|seriously\??|no way|stop doing)\b|\?\?+/i;
+  const ASK_THINK_RE =
+    /\b(explain|compare|critique|pros and cons|tradeoffs?|trade-offs?|teach me|break down|why does|how does|how do|stress[- ]?test|push back|what am i missing|what do you think|help me think|walk me through)\b/i;
+  const DECIDE_FOR_ME_RE =
+    /\b(just pick|you decide|whatever you think|just write it|just do it|surprise me|your call|dealer's choice|pick one for me)\b/i;
+
   const categoryBuckets: Record<
     string,
     { name: string; p1: number; p2: number; group: PromptCategoryStat['group']; color: string }
@@ -1459,6 +1480,14 @@ function buildWrappedData(
     if (isDesign) tasteCount++;
     else if (isDebug || isOps) plumbingCount++;
     else if (isBuild) tasteCount++;
+
+    const isPushback = PUSHBACK_RE.test(txt);
+    const isDefer = p.words <= 6 && !isPushback && DEFER_RE.test(txt.trim());
+    if (isPushback) dpPushback++;
+    else if (isDefer) dpDefer++;
+    if (WTF_WHY_RE.test(txt)) dpWtfWhy++;
+    if (ASK_THINK_RE.test(txt)) dpAskThink++;
+    if (DECIDE_FOR_ME_RE.test(txt)) dpDecideForMe++;
 
     let catKey = 'think';
     if (isDebug) catKey = 'debug';
@@ -1685,6 +1714,170 @@ function buildWrappedData(
 
   const avgPromptWords = Math.round(totalWords / totalPrompts);
 
+  // Driver vs. Passenger + Turns-to-Answer metrics
+  const dpTotal = Math.max(1, dpPushback + dpDefer);
+  const driverPct = Math.round((dpPushback / dpTotal) * 100);
+  const passengerPct = Math.max(0, 100 - driverPct);
+  const pushbackRatio = Number((dpPushback / Math.max(1, dpDefer)).toFixed(1));
+  const thinkRatio = Number((dpAskThink / Math.max(1, dpDecideForMe)).toFixed(1));
+
+  const turnCounts = conversations.map((c) => c.prompts.length).sort((a, b) => a - b);
+  const medianTurns =
+    turnCounts.length > 0 ? turnCounts[Math.floor(turnCounts.length / 2)] : 1;
+  const avgTurns = Number(
+    (turnCounts.reduce((s, n) => s + n, 0) / Math.max(1, turnCounts.length)).toFixed(1)
+  );
+  const maxTurns = turnCounts.length > 0 ? turnCounts[turnCounts.length - 1] : 1;
+  const quickCount = turnCounts.filter((n) => n <= 2).length;
+  const workingCount = turnCounts.filter((n) => n >= 3 && n <= 9).length;
+  const quickHitPct = Math.round((quickCount / Math.max(1, turnCounts.length)) * 100);
+  const workingPct = Math.round((workingCount / Math.max(1, turnCounts.length)) * 100);
+  const deepPct = Math.max(0, 100 - quickHitPct - workingPct);
+
+  const driverPassenger: DriverPassengerData = {
+    eyebrow: 'DRIVER VS. PASSENGER',
+    headline:
+      driverPct >= 60
+        ? `You kept your hands on the wheel ${driverPct}% of the time.`
+        : `You rode shotgun ${passengerPct}% of the time—and steered ${driverPct}%.`,
+    driverPct,
+    passengerPct,
+    pushbackCount: dpPushback,
+    deferCount: dpDefer,
+    pushbackRatio,
+    wtfWhyCount: dpWtfWhy,
+    askThinkCount: dpAskThink,
+    decideForMeCount: dpDecideForMe,
+    thinkRatio,
+    medianTurns,
+    avgTurns,
+    maxTurns,
+    quickHitPct,
+    workingPct,
+    deepPct,
+    verdict:
+      driverPct >= 60
+        ? `You pushed back ${pushbackRatio}× more than you rubber-stamped, and asked AI to explain or compare ${thinkRatio}× more than "just pick."`
+        : `Averaging ${avgTurns} turns per thread with ${dpWtfWhy.toLocaleString()} reality checks across ${totalSessions.toLocaleString()} conversations.`,
+  };
+
+  // ChatGPT Work / Claude Cowork Card 07 Build Overview: Recurring Obsessions vs. 1-Day Rabbit Holes
+  const deepDive6Count = conversations.filter((c) => c.prompts.length >= 6).length;
+  const oneDayRabbitHolesAll = conversations
+    .filter((c) => {
+      const uniqueDays = new Set(c.prompts.map((p) => p.dateStr));
+      return uniqueDays.size === 1 && c.prompts.length >= 3;
+    })
+    .sort((a, b) => b.prompts.length - a.prompts.length);
+
+  const recurringObsessions: BuildOutcomeItem[] = topThemesList.slice(0, 6).map((t) => ({
+    name: { personal: t.personal, safe: t.safe },
+    status: 'live',
+    note: {
+      personal: `${t.sessions} threads · ${t.prompts.toLocaleString()} prompts`,
+      safe: `${t.sessions} threads · ${t.prompts.toLocaleString()} prompts`,
+    },
+  }));
+
+  const rabbitHoleItems: BuildOutcomeItem[] = oneDayRabbitHolesAll.slice(0, 6).map((c, idx) => {
+    const shortTitle =
+      c.title.length > 22 ? `${c.title.slice(0, 21).trim()}…` : c.title;
+    const dateLabel = toDisplayDate(c.prompts[0]?.dateStr ?? '').replace(/, \d{4}$/, '');
+    return {
+      name: {
+        personal: shortTitle === 'Untitled Chat' ? `${c.themeName} #${idx + 1}` : shortTitle,
+        safe: `${c.safeThemeName} #${idx + 1}`,
+      },
+      status: 'rip',
+      statusLabel: '1-DAY',
+      note: {
+        personal: `${c.prompts.length} prompts · ${dateLabel}`,
+        safe: `${c.prompts.length} prompts · 1 day only`,
+      },
+    };
+  });
+
+  if (rabbitHoleItems.length === 0) {
+    const quickOneOffs = [...conversations]
+      .sort((a, b) => a.prompts.length - b.prompts.length)
+      .slice(0, 4);
+    quickOneOffs.forEach((c, idx) => {
+      rabbitHoleItems.push({
+        name: {
+          personal: c.title.length > 22 ? `${c.title.slice(0, 21).trim()}…` : c.title,
+          safe: `${c.safeThemeName} #${idx + 1}`,
+        },
+        status: 'rip',
+        statusLabel: '1-DAY',
+        note: {
+          personal: `${c.prompts.length} prompts · quick detour`,
+          safe: `${c.prompts.length} prompts · quick detour`,
+        },
+      });
+    });
+  }
+
+  const subprojectHighlights = topThemesList.slice(0, 3).map((t) => {
+    const topTitles = Array.from(t.sampleTitles.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+    return {
+      group: `${t.safe.toUpperCase()} (${t.sessions} THREADS)`,
+      items:
+        topTitles.length > 0
+          ? topTitles.map(([title, count], idx) => ({
+              personal: `${title} (${count} prompts)`,
+              safe: `${t.safe} thread #${idx + 1} (${count} prompts)`,
+            }))
+          : [
+              {
+                personal: `${t.prompts.toLocaleString()} total prompts across ${t.sessions} threads`,
+                safe: `${t.prompts.toLocaleString()} total prompts across ${t.sessions} threads`,
+              },
+            ],
+    };
+  });
+
+  const webBuildOverview: BuildOverview = {
+    totalCount: totalSessions,
+    totalLabel: 'THREADS & WORKSPACES',
+    subtitle: `Across recurring work themes, deep dives, plans, and 1-day rabbit holes.`,
+    leftBadge: 'Recurring Obsessions',
+    rightBadge: '1-Day Rabbit Holes',
+    leftReceiptTitle: 'RECURRING OBSESSIONS',
+    rightReceiptTitle: '1-DAY RABBIT HOLES',
+    footerLeft: 'Receipts → Builds for thread breakdown',
+    byTheNumbers: [
+      {
+        label: 'Total Threads',
+        count: totalSessions,
+        sublabel: detectedSources.join(' & '),
+        accentColor: '#1DB954',
+      },
+      {
+        label: 'Deep Dives',
+        count: deepDive6Count,
+        sublabel: '6+ turn sessions',
+        accentColor: '#A855F7',
+      },
+      {
+        label: 'Plans & Briefs',
+        count: plansWritten,
+        sublabel: 'Structured outputs',
+        accentColor: '#F59E0B',
+      },
+      {
+        label: '1-Day Spikes',
+        count: oneDayRabbitHolesAll.length,
+        sublabel: 'Intense single-day',
+        accentColor: '#F037A5',
+      },
+    ],
+    shipped: recurringObsessions,
+    graveyard: rabbitHoleItems,
+    subprojectHighlights,
+  };
+
   const dataNotes: string[] = [
     `Parsed 100% locally in your browser from ${detectedSources.join(' & ')} export files.`,
     'Token totals are estimated at ~1.35× word count across user prompts and assistant replies.',
@@ -1779,9 +1972,10 @@ function buildWrappedData(
       months: sprintMonths,
     },
     card08_topProjects: {
-      eyebrow: 'WHAT YOU KEPT COMING BACK TO',
+      eyebrow: 'OBSESSIONS VS. RABBIT HOLES',
       headline: `Your top ${topProjects.length} themes of ${displayYear}.`,
       projects: topProjects,
+      buildOverview: webBuildOverview,
     },
     card09_agentArmy: {
       eyebrow: 'CONVERSATION DEPTH',
@@ -1984,6 +2178,7 @@ function buildWrappedData(
       shipToScratchRatio,
       oneWordApprovals,
     },
+    card_driverPassenger: driverPassenger,
     extraReceipts: {
       rubberDuckVsShipyard: {
         rubberDuckSessions,

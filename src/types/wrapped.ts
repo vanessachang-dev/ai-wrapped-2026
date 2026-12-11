@@ -61,6 +61,59 @@ export interface TopProject {
   accentColor: string;
 }
 
+export interface BuildStatBucket {
+  label: string;
+  count: number;
+  sublabel: string;
+  accentColor: string;
+}
+
+export interface BuildOutcomeItem {
+  name: DualText;
+  status: 'live' | 'shipped' | 'evolved' | 'rip';
+  statusLabel?: string;
+  note: DualText;
+}
+
+export interface BuildOverview {
+  totalCount: number;
+  totalLabel: string;
+  subtitle: string;
+  leftBadge?: string;
+  rightBadge?: string;
+  leftReceiptTitle?: string;
+  rightReceiptTitle?: string;
+  footerLeft?: string;
+  byTheNumbers: BuildStatBucket[];
+  shipped: BuildOutcomeItem[];
+  graveyard: BuildOutcomeItem[];
+  subprojectHighlights: {
+    group: string;
+    items: DualText[];
+  }[];
+}
+
+export interface DriverPassengerData {
+  eyebrow: string;
+  headline: string;
+  driverPct: number;
+  passengerPct: number;
+  pushbackCount: number;
+  deferCount: number;
+  pushbackRatio: number;
+  wtfWhyCount: number;
+  askThinkCount: number;
+  decideForMeCount: number;
+  thinkRatio: number;
+  medianTurns: number;
+  avgTurns: number;
+  maxTurns: number;
+  quickHitPct: number;
+  workingPct: number;
+  deepPct: number;
+  verdict: string;
+}
+
 export interface HourStat {
   hour: number; // 0-23
   label: string; // 12 AM, 1 AM...
@@ -204,6 +257,7 @@ export interface WrappedData {
     eyebrow: string;
     headline: string;
     projects: TopProject[];
+    buildOverview?: BuildOverview;
   };
   card09_agentArmy: {
     eyebrow: string;
@@ -357,6 +411,7 @@ export interface WrappedData {
     shipToScratchRatio: number;
     oneWordApprovals: { word: string; count: number }[];
   };
+  card_driverPassenger?: DriverPassengerData;
   extraReceipts: {
     rubberDuckVsShipyard: RubberDuckReceipt;
     frustrationTriggers: KeywordCount[];

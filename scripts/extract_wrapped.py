@@ -381,6 +381,34 @@ def analyze_prompt_text(
     cat = classify_prompt(low)
     ext["categories"][cat][stats["platform"]] += 1
 
+    # Driver vs. Passenger & judgment signals
+    is_pushback = bool(re.search(
+        r"\b(actually|wait|no,|nope|instead|not quite|don't|do not|wrong|too long|too generic|"
+        r"rewrite|try again|make it|change that|fix this|why did you|that's not|stop|keep it|"
+        r"shorter|more specific|push back|challenge|don't like|doesn't work|not working)\b",
+        low,
+    ))
+    is_defer = (
+        len(words) <= 6
+        and not is_pushback
+        and bool(re.match(
+            r"^(yes|yep|yeah|ok|okay|sounds good|proceed|go ahead|looks good|perfect|ship it|"
+            r"do it|thanks|thank you|great|cool|sure|continue|approved|lgtm|nice|agreed|"
+            r"go for it|do that)[\s.!?,]*$",
+            low.strip(),
+        ))
+    )
+    if is_pushback:
+        ext["dp_pushback"] += 1
+    elif is_defer:
+        ext["dp_defer"] += 1
+    if re.search(r"\b(wtf|what the|why did you|why would|why is|why are|wait why|huh\?|seriously\??|no way|stop doing)\b|\?\?+", low):
+        ext["dp_wtf_why"] += 1
+    if re.search(r"\b(explain|compare|critique|pros and cons|tradeoffs?|trade-offs?|teach me|break down|why does|how does|how do|stress[- ]?test|push back|what am i missing|what do you think|help me think|walk me through)\b", low):
+        ext["dp_ask_think"] += 1
+    if re.search(r"\b(just pick|you decide|whatever you think|just write it|just do it|surprise me|your call|dealer's choice|pick one for me)\b", low):
+        ext["dp_decide_for_me"] += 1
+
 
 def extract_codex_user_text(item_json_str: str) -> str:
     try:
@@ -646,6 +674,137 @@ def _build_vibe_coder_flex(
     }
 
 
+def _build_driver_passenger(
+    ext: dict[str, Any],
+    session_turns: Counter[str],
+    total_sessions: int,
+) -> dict[str, Any]:
+    pushback = int(ext.get("dp_pushback", 0))
+    defer = int(ext.get("dp_defer", 0))
+    wtf_why = int(ext.get("dp_wtf_why", 0))
+    ask_think = int(ext.get("dp_ask_think", 0))
+    decide_for_me = int(ext.get("dp_decide_for_me", 0))
+
+    dp_tot = max(1, pushback + defer)
+    driver_pct = round(100 * pushback / dp_tot)
+    passenger_pct = max(0, 100 - driver_pct)
+    pushback_ratio = round(pushback / max(1, defer), 1)
+    think_ratio = round(ask_think / max(1, decide_for_me), 1)
+
+    turns_list = sorted(v for v in session_turns.values() if v > 0)
+    n_sess = max(1, len(turns_list))
+    median_turns = turns_list[len(turns_list) // 2] if turns_list else 1
+    avg_turns = round(sum(turns_list) / n_sess, 1) if turns_list else 1.0
+    max_turns = turns_list[-1] if turns_list else 1
+    quick_cnt = sum(1 for v in turns_list if v <= 2)
+    working_cnt = sum(1 for v in turns_list if 3 <= v <= 9)
+    quick_pct = round(100 * quick_cnt / n_sess)
+    working_pct = round(100 * working_cnt / n_sess)
+    deep_pct = max(0, 100 - quick_pct - working_pct)
+
+    headline = (
+        f"You kept your hands on the wheel {driver_pct}% of the time."
+        if driver_pct >= 60
+        else f"You rode shotgun {passenger_pct}% of the time—and steered {driver_pct}%."
+    )
+    verdict = (
+        f'You pushed back {pushback_ratio}× more than you rubber-stamped, and asked AI to explain or compare {think_ratio}× more than "just pick."'
+        if driver_pct >= 60
+        else f"Averaging {avg_turns} turns per session with {wtf_why:,} reality checks across {total_sessions:,} sessions."
+    )
+    return {
+        "eyebrow": "DRIVER VS. PASSENGER",
+        "headline": headline,
+        "driverPct": driver_pct,
+        "passengerPct": passenger_pct,
+        "pushbackCount": pushback,
+        "deferCount": defer,
+        "pushbackRatio": pushback_ratio,
+        "wtfWhyCount": wtf_why,
+        "askThinkCount": ask_think,
+        "decideForMeCount": decide_for_me,
+        "thinkRatio": think_ratio,
+        "medianTurns": median_turns,
+        "avgTurns": avg_turns,
+        "maxTurns": max_turns,
+        "quickHitPct": quick_pct,
+        "workingPct": working_pct,
+        "deepPct": deep_pct,
+        "verdict": verdict,
+    }
+
+
+def _build_build_overview(
+    proj_prompts_total: Counter[str],
+    proj_sessions: defaultdict[str, set[str]],
+    proj_days: defaultdict[str, set[str]],
+    safe_proj_map: dict[str, tuple[str, str, str, str]],
+    custom_skills: int,
+    plans_written: int,
+    subagents_dispatched: int,
+) -> dict[str, Any]:
+    total_projects = len(proj_prompts_total)
+    # Classify projects heuristically by active-day span & prompt depth
+    shipped_items: list[dict[str, Any]] = []
+    graveyard_items: list[dict[str, Any]] = []
+    multi_day_count = 0
+    one_day_sprints = 0
+
+    for pkey, pcnt in proj_prompts_total.most_common():
+        days_n = len(proj_days.get(pkey, set()))
+        sess_n = len(proj_sessions.get(pkey, set()))
+        safe_name, _cat, _ptag, _stag = safe_proj_map[pkey]
+        if days_n >= 4 or pcnt >= 80:
+            multi_day_count += 1
+            if len(shipped_items) < 6:
+                shipped_items.append({
+                    "name": {"personal": pkey, "safe": safe_name},
+                    "status": "live",
+                    "note": {
+                        "personal": f"{pcnt:,} prompts · {days_n} active days",
+                        "safe": f"{pcnt:,} prompts · {days_n} active days",
+                    },
+                })
+        else:
+            one_day_sprints += 1
+            if len(graveyard_items) < 6:
+                is_evolved = days_n >= 2 or sess_n >= 3
+                graveyard_items.append({
+                    "name": {"personal": pkey, "safe": safe_name},
+                    "status": "evolved" if is_evolved else "rip",
+                    "note": {
+                        "personal": f"{pcnt:,} prompts · {days_n}d sprint",
+                        "safe": f"{pcnt:,} prompts · {days_n}d sprint",
+                    },
+                })
+
+    if not graveyard_items and len(shipped_items) > 3:
+        tail = shipped_items[3:]
+        shipped_items = shipped_items[:3]
+        for item in tail:
+            graveyard_items.append({**item, "status": "evolved"})
+
+    return {
+        "totalCount": total_projects,
+        "totalLabel": "REPOS & EXPERIMENTS",
+        "subtitle": "Across sustained builds, multi-day prototypes, skills, and short sprints.",
+        "leftBadge": "Sustained Builds",
+        "rightBadge": "Sprints / RIP",
+        "leftReceiptTitle": "SUSTAINED & ACTIVE BUILDS",
+        "rightReceiptTitle": "SHORT SPRINTS & ARCHIVED EXPERIMENTS",
+        "footerLeft": "Receipts → Builds for full ledger",
+        "byTheNumbers": [
+            {"label": "Total Repos", "count": total_projects, "sublabel": "Collapsed worktrees", "accentColor": "#1DB954"},
+            {"label": "Sustained", "count": multi_day_count, "sublabel": "4+ active days", "accentColor": "#A855F7"},
+            {"label": "Custom Skills", "count": custom_skills, "sublabel": f"{plans_written:,} plans written", "accentColor": "#F59E0B"},
+            {"label": "Quick Sprints", "count": one_day_sprints, "sublabel": f"{subagents_dispatched:,} subagents", "accentColor": "#F037A5"},
+        ],
+        "shipped": shipped_items,
+        "graveyard": graveyard_items,
+        "subprojectHighlights": [],
+    }
+
+
 def _build_extra_receipts(
     proj_sids_seen: set[str],
     claude_session_edits: Counter[str],
@@ -784,6 +943,8 @@ def main() -> None:
     proj_prompts_claude: Counter[str] = Counter()
     proj_prompts_codex: Counter[str] = Counter()
     proj_sessions: defaultdict[str, set[str]] = defaultdict(set)
+    proj_days: defaultdict[str, set[str]] = defaultdict(set)
+    session_turns: Counter[str] = Counter()
 
     month_proj_counts: defaultdict[str, Counter[str]] = defaultdict(Counter)
     month_model_counts: defaultdict[str, Counter[str]] = defaultdict(Counter)
@@ -805,6 +966,11 @@ def main() -> None:
         "scratch_count": 0,
         "categories": defaultdict(Counter),
         "q_words_all": defaultdict(list),
+        "dp_pushback": 0,
+        "dp_defer": 0,
+        "dp_wtf_why": 0,
+        "dp_ask_think": 0,
+        "dp_decide_for_me": 0,
     }
     claude_session_edits: Counter[str] = Counter()
     codex_session_edits: Counter[str] = Counter()
@@ -926,11 +1092,13 @@ def main() -> None:
                     hourly_claude[hr] += 1
                     weekday_counts[dt.weekday()] += 1
                     day_sessions[day].add(f"cl:{sid}")
+                    session_turns[f"cl:{sid}"] += 1
                     day_hours[day][hr] += 1
                     if canon_proj:
                         proj_prompts_total[canon_proj] += 1
                         proj_prompts_claude[canon_proj] += 1
                         proj_sessions[canon_proj].add(f"cl:{sid}")
+                        proj_days[canon_proj].add(day)
                         month_proj_counts[mon][canon_proj] += 1
                         day_proj_counts[day][canon_proj] += 1
                     analyze_prompt_text(txt, claude_quirks, dt, ext_stats)
@@ -966,12 +1134,14 @@ def main() -> None:
                 hourly_claude[hr] += 1
                 weekday_counts[dt.weekday()] += 1
                 day_sessions[day].add(f"cl:{sid}")
+                session_turns[f"cl:{sid}"] += 1
                 day_hours[day][hr] += 1
                 canon_proj = collapse_project(proj_raw, home_dir)
                 if canon_proj:
                     proj_prompts_total[canon_proj] += 1
                     proj_prompts_claude[canon_proj] += 1
                     proj_sessions[canon_proj].add(f"cl:{sid}")
+                    proj_days[canon_proj].add(day)
                     month_proj_counts[mon][canon_proj] += 1
                     day_proj_counts[day][canon_proj] += 1
                 analyze_prompt_text(disp, claude_quirks, dt, ext_stats)
@@ -1081,6 +1251,7 @@ def main() -> None:
                 hourly_codex[hr] += 1
                 weekday_counts[dt.weekday()] += 1
                 day_sessions[day].add(f"cx:{tid}")
+                session_turns[f"cx:{tid}"] += 1
                 day_hours[day][hr] += 1
 
                 if t["model"]:
@@ -1091,6 +1262,7 @@ def main() -> None:
                     proj_prompts_total[canon_proj] += 1
                     proj_prompts_codex[canon_proj] += 1
                     proj_sessions[canon_proj].add(f"cx:{tid}")
+                    proj_days[canon_proj].add(day)
                     month_proj_counts[mon][canon_proj] += 1
                     day_proj_counts[day][canon_proj] += 1
 
@@ -1175,6 +1347,7 @@ def main() -> None:
                 hourly_codex[hr] += 1
                 weekday_counts[dt.weekday()] += 1
                 day_sessions[day].add(f"cgpt:{cid}")
+                session_turns[f"cgpt:{cid}"] += 1
                 day_hours[day][hr] += 1
                 if m_slug:
                     month_model_counts[mon][m_slug] += 1
@@ -1236,6 +1409,7 @@ def main() -> None:
                 hourly_claude[hr] += 1
                 weekday_counts[dt.weekday()] += 1
                 day_sessions[day].add(f"cweb:{cid}")
+                session_turns[f"cweb:{cid}"] += 1
                 day_hours[day][hr] += 1
                 if m_slug:
                     month_model_counts[mon][m_slug] += 1
@@ -1642,6 +1816,15 @@ def main() -> None:
             "eyebrow": "WHAT YOU BUILT",
             "headline": f"{len(proj_prompts_total)} named projects, collapsed across every worktree.",
             "projects": top_projects,
+            "buildOverview": _build_build_overview(
+                proj_prompts_total,
+                proj_sessions,
+                proj_days,
+                safe_proj_map,
+                claude_skills_cnt + codex_skills_cnt,
+                plans_cnt + codex_item_counts.get("plan", 0),
+                subagents_dispatched,
+            ),
         },
         "card09_agentArmy": {
             "eyebrow": "BEHIND THE SCENES",
@@ -1817,6 +2000,7 @@ def main() -> None:
             shell_commands, file_edits, mcp_calls, web_searches, subagents_dispatched,
             total_prompts, ext_stats["ship_count"], ext_stats["scratch_count"], ext_stats["one_word"],
         ),
+        "card_driverPassenger": _build_driver_passenger(ext_stats, session_turns, total_sessions),
         "extraReceipts": _build_extra_receipts(
             proj_sids_seen, claude_session_edits, codex_tool_logged_sessions, codex_session_edits,
             claude_quirks, codex_quirks, ext_stats["categories"], total_prompts,

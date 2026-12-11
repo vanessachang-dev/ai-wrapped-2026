@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Flame, Sparkles, TrendingUp, GraduationCap, Zap, Rocket, Quote } from 'lucide-react';
+import { Flame, Sparkles, TrendingUp, GraduationCap, Zap, Rocket, Quote, Compass, MessageSquare } from 'lucide-react';
 import { PrivacyMode, WrappedData } from '../../types/wrapped';
 import { CountUp } from '../CountUp';
 import { EyebrowPill } from '../StickerBadge';
@@ -285,7 +285,7 @@ export const Card12PromptEvolution: React.FC<DirectorCutProps> = ({ data }) => {
         >
           <div className="mb-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.13em] text-white/65">
             <span>Avg Words / Prompt (Q1 → Q4)</span>
-            <span className="text-[#D9FF00]">Claude Code Arc</span>
+            <span className="text-[#D9FF00]">{data.meta.platforms[0]?.name ?? 'Primary AI'} Arc</span>
           </div>
 
           <div className="grid grid-cols-4 gap-2 items-end h-[118px]">
@@ -511,6 +511,174 @@ export const Card13VibeCoderFlex: React.FC<DirectorCutProps> = ({ data }) => {
 
       <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/55">
         You set direction · the fleet executed {v.totalActions.toLocaleString()} steps
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================================
+ * CARD 08 — DRIVER VS. PASSENGER (PUSHBACK, JUDGMENT & TURNS TO ANSWER)
+ * ========================================================================== */
+export const Card08DriverPassenger: React.FC<DirectorCutProps> = ({ data, roastMode }) => {
+  const dp = data.card_driverPassenger;
+  if (!dp) {
+    return <Card13VibeCoderFlex data={data} mode="personal" roastMode={roastMode} />;
+  }
+
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between px-5 pt-14 pb-16 text-white">
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center justify-between gap-2"
+      >
+        <EyebrowPill
+          bg={roastMode ? 'rgba(255, 73, 180, 0.25)' : 'rgba(217, 255, 0, 0.18)'}
+          color={roastMode ? '#FF80CC' : '#D9FF00'}
+        >
+          <Compass className="h-3.5 w-3.5" />
+          {dp.eyebrow}
+        </EyebrowPill>
+        <span className="shrink-0 rounded-full bg-[#D9FF00] px-2.5 py-0.5 font-mono-tabular text-[10px] font-extrabold text-[#111]">
+          {dp.pushbackRatio}× PUSHBACK
+        </span>
+      </motion.div>
+
+      <div className="my-auto space-y-2.5">
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="font-display text-[23px] font-extrabold leading-[1.03] tracking-[-0.03em]"
+        >
+          {dp.headline}
+        </motion.h2>
+
+        {/* Driver vs. Passenger Main Split Card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.12, ...SPRING }}
+          className="rounded-2xl border border-white/15 bg-black/35 p-3.5 backdrop-blur-md"
+        >
+          <div className="flex items-end justify-between">
+            <div>
+              <div className="font-mono-tabular text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#D9FF00]">
+                DRIVER (STEERING &amp; PUSHBACK)
+              </div>
+              <div className="font-display text-[36px] font-extrabold leading-none text-[#D9FF00]">
+                <CountUp end={dp.driverPct} suffix="%" />
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="font-mono-tabular text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#FF80CC]">
+                PASSENGER
+              </div>
+              <div className="font-display text-[26px] font-extrabold leading-none text-[#FF80CC]">
+                {dp.passengerPct}%
+              </div>
+            </div>
+          </div>
+
+          {/* Dual Progress Bar */}
+          <div className="mt-2.5 flex h-3.5 w-full overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${Math.max(8, dp.driverPct)}%` }}
+              transition={{ delay: 0.24, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full bg-gradient-to-r from-[#D9FF00] to-[#1DB954]"
+            />
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${Math.max(5, dp.passengerPct)}%` }}
+              transition={{ delay: 0.32, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="h-full bg-gradient-to-r from-[#FF49B4] to-[#FF6B57]"
+            />
+          </div>
+
+          <div className="mt-2 flex items-center justify-between font-mono-tabular text-[10px] text-white/70">
+            <span>{dp.pushbackCount.toLocaleString()} steers &amp; pushbacks</span>
+            <span>{dp.deferCount.toLocaleString()} “proceed / yes”</span>
+          </div>
+        </motion.div>
+
+        {/* Two Judgment Signal Pills: WTF/Why + Ask-to-Think vs Decide-for-Me */}
+        <div className="grid grid-cols-2 gap-2">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.32, ...SPRING }}
+            className="rounded-2xl border border-[#FF49B4]/35 bg-[#FF49B4]/12 px-3 py-2.5"
+          >
+            <div className="font-mono-tabular text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#FF80CC]">
+              WTF? / WHY? CHECKS
+            </div>
+            <div className="mt-0.5 font-display text-[26px] font-extrabold leading-none text-white">
+              {dp.wtfWhyCount.toLocaleString()}
+            </div>
+            <div className="mt-1 text-[10px] font-semibold leading-tight text-white/75">
+              Times you stopped AI to challenge it
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.38, ...SPRING }}
+            className="rounded-2xl border border-[#00E5A3]/35 bg-[#00E5A3]/12 px-3 py-2.5"
+          >
+            <div className="font-mono-tabular text-[9px] font-extrabold uppercase tracking-[0.13em] text-[#00E5A3]">
+              THINK PARTNER RATIO
+            </div>
+            <div className="mt-0.5 font-display text-[26px] font-extrabold leading-none text-white">
+              {dp.thinkRatio}×
+            </div>
+            <div className="mt-1 text-[10px] font-semibold leading-tight text-white/75">
+              {dp.askThinkCount.toLocaleString()} “explain/compare” vs {dp.decideForMeCount} “just pick”
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Turns to Answer Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.48, ...SPRING }}
+          className="rounded-2xl border-2 border-[#121212] bg-[#FAF4E8] p-3 text-[#121212] zine-shadow-sm"
+        >
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1 font-mono-tabular text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#5B2EFF]">
+              <MessageSquare className="h-3 w-3" /> Turns to Answer
+            </span>
+            <span className="font-mono-tabular text-[11px] font-extrabold text-[#121212]">
+              {dp.medianTurns} median · {dp.maxTurns} max
+            </span>
+          </div>
+
+          <div className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full border border-[#121212]/25 bg-black/10">
+            <div style={{ width: `${dp.quickHitPct}%` }} className="h-full bg-[#1DB954]" />
+            <div style={{ width: `${dp.workingPct}%` }} className="h-full bg-[#5B2EFF]" />
+            <div style={{ width: `${dp.deepPct}%` }} className="h-full bg-[#FF49B4]" />
+          </div>
+
+          <div className="mt-1.5 flex items-center justify-between font-mono-tabular text-[9.5px] font-bold text-[#121212]/75">
+            <span>Quick 1–2: {dp.quickHitPct}%</span>
+            <span>Working 3–9: {dp.workingPct}%</span>
+            <span>Deep 10+: {dp.deepPct}%</span>
+          </div>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.58 }}
+          className="text-[11px] font-semibold leading-snug text-white/85"
+        >
+          {dp.verdict}
+        </motion.p>
+      </div>
+
+      <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/55">
+        In-chat steering ratio · real judgment also happens off-screen
       </div>
     </div>
   );

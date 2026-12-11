@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Receipt, Calendar, Anchor, Flame } from 'lucide-react';
+import { X, Receipt, Calendar, Anchor, Flame, FolderGit2 } from 'lucide-react';
 import { PrivacyMode, WrappedData } from '../types/wrapped';
 import { pickText } from './StickerBadge';
 
@@ -11,7 +11,7 @@ interface ReceiptsDrawerProps {
   mode: PrivacyMode;
 }
 
-type ReceiptTab = 'monthly' | 'sessions' | 'triggers';
+type ReceiptTab = 'monthly' | 'builds' | 'sessions' | 'triggers';
 
 /**
  * Thermal-paper styled "Listening Receipts" drawer (Spotify Wrapped 2026 signature),
@@ -81,11 +81,12 @@ export const ReceiptsDrawer: React.FC<ReceiptsDrawerProps> = ({
               </button>
             </div>
 
-            {/* 3-Tab Switcher */}
-            <div className="grid grid-cols-3 gap-1.5 border-b border-[#121212]/15 bg-[#EFE6D4] px-4 py-2">
+            {/* 4-Tab Switcher */}
+            <div className="grid grid-cols-4 gap-1 border-b border-[#121212]/15 bg-[#EFE6D4] px-3 py-2">
               {[
                 { id: 'monthly' as const, label: 'Monthly', icon: Calendar },
-                { id: 'sessions' as const, label: 'Duck vs Ship', icon: Anchor },
+                { id: 'builds' as const, label: 'Builds', icon: FolderGit2 },
+                { id: 'sessions' as const, label: 'Duck/Ship', icon: Anchor },
                 { id: 'triggers' as const, label: 'Triggers', icon: Flame },
               ].map((t) => {
                 const Icon = t.icon;
@@ -95,13 +96,13 @@ export const ReceiptsDrawer: React.FC<ReceiptsDrawerProps> = ({
                     key={t.id}
                     type="button"
                     onClick={() => setTab(t.id)}
-                    className={`flex items-center justify-center gap-1 rounded-xl py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider transition ${
+                    className={`flex items-center justify-center gap-1 rounded-xl py-1.5 text-[9.5px] font-extrabold uppercase tracking-wider transition ${
                       active
                         ? 'bg-[#121212] text-[#D9FF00] shadow-sm'
                         : 'text-[#121212]/65 hover:bg-black/5'
                     }`}
                   >
-                    <Icon className="h-3 w-3" />
+                    <Icon className="h-3 w-3 shrink-0" />
                     {t.label}
                   </button>
                 );
@@ -139,6 +140,123 @@ export const ReceiptsDrawer: React.FC<ReceiptsDrawerProps> = ({
                       </div>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {tab === 'builds' && (
+                <div className="space-y-3">
+                  {data.card08_topProjects.buildOverview && (
+                    <>
+                      <div className="rounded-2xl border-2 border-[#121212] bg-[#121212] p-3.5 text-[#FAF4E8]">
+                        <div className="flex items-baseline justify-between">
+                          <span className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#D9FF00]">
+                            {data.meta.year} BUILD &amp; THEME LEDGER
+                          </span>
+                          <span className="font-display text-2xl font-extrabold text-[#1DB954]">
+                            {data.card08_topProjects.buildOverview.totalCount.toLocaleString()} TOTAL
+                          </span>
+                        </div>
+                        <div className="mt-2 grid grid-cols-2 gap-1.5">
+                          {data.card08_topProjects.buildOverview.byTheNumbers.map((b) => (
+                            <div
+                              key={b.label}
+                              className="rounded-xl bg-white/10 px-2.5 py-1.5 text-[10.5px]"
+                            >
+                              <span className="font-display text-sm font-extrabold text-[#D9FF00]">
+                                {b.count.toLocaleString()}
+                              </span>{' '}
+                              <span className="font-bold text-white/90">{b.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {data.card08_topProjects.buildOverview.subprojectHighlights.map((sec) => (
+                        <div
+                          key={sec.group}
+                          className="rounded-2xl border-2 border-[#121212] bg-white p-3.5"
+                        >
+                          <div className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#5B2EFF]">
+                            {sec.group}
+                          </div>
+                          <ul className="mt-2 space-y-1.5 text-[11px] font-semibold leading-snug text-[#121212]/85">
+                            {sec.items.map((it, idx) => (
+                              <li
+                                key={`${it.safe}-${idx}`}
+                                className="border-b border-[#121212]/10 pb-1 last:border-0 last:pb-0"
+                              >
+                                {pickText(it, mode)}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+
+                      <div className="rounded-2xl border-2 border-[#121212] bg-white p-3.5">
+                        <div className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#0B6E3B]">
+                          {data.card08_topProjects.buildOverview.leftReceiptTitle ?? 'LIVE & SHIPPED'}
+                        </div>
+                        <div className="mt-2 space-y-1.5">
+                          {data.card08_topProjects.buildOverview.shipped.map((item, idx) => (
+                            <div
+                              key={`${item.name.safe}-${idx}`}
+                              className="flex items-center justify-between gap-2 text-[11px]"
+                            >
+                              <span className="truncate font-extrabold text-[#121212]">
+                                {pickText(item.name, mode)}
+                              </span>
+                              <span className="shrink-0 font-mono-tabular text-[10px] text-[#0B6E3B]">
+                                {pickText(item.note, mode)}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl border-2 border-[#121212] bg-[#FAF0E6] p-3.5">
+                        <div className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#C81E1E]">
+                          {data.card08_topProjects.buildOverview.rightReceiptTitle ??
+                            'EVOLVED & GRAVEYARD (RIP)'}
+                        </div>
+                        <div className="mt-2 space-y-1.5">
+                          {data.card08_topProjects.buildOverview.graveyard.map((item, idx) => (
+                            <div
+                              key={`${item.name.safe}-${idx}`}
+                              className="flex items-center justify-between gap-2 text-[11px]"
+                            >
+                              <span className="truncate font-extrabold text-[#121212]">
+                                {pickText(item.name, mode)}
+                              </span>
+                              <span className="shrink-0 font-mono-tabular text-[10px] text-[#121212]/65">
+                                {pickText(item.note, mode)}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  <div className="rounded-2xl border-2 border-[#121212] bg-white p-3.5">
+                    <div className="font-mono-tabular text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#121212]/65">
+                      TOP PROJECTS &amp; THEMES BY PROMPT VOLUME
+                    </div>
+                    <div className="mt-2 space-y-1.5">
+                      {data.card08_topProjects.projects.map((proj) => (
+                        <div
+                          key={proj.rank}
+                          className="flex items-center justify-between gap-2 text-[11px]"
+                        >
+                          <span className="truncate font-extrabold text-[#121212]">
+                            {String(proj.rank).padStart(2, '0')} · {pickText(proj.name, mode)}
+                          </span>
+                          <span className="shrink-0 font-mono-tabular text-[10px] font-bold text-[#121212]/70">
+                            {proj.prompts.toLocaleString()} prompts
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
 

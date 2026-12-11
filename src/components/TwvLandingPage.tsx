@@ -65,7 +65,7 @@ const IDEA_SLIDES = [
  * Think with V — Neo-Utopian Scholastic landing page for vanessachang.com/ai-wrapped-2026.
  * Features an interactive click/swipe Cobalt carousel and a dynamic two-path switcher
  * (No-Code Browser Builder vs. GitHub + Claude Code / Codex) that launches the intact
- * Spotify-esque 17-card 9:16 Wrapped player on Generate / Watch Demo.
+ * Spotify-esque 15-card 9:16 Wrapped player on Generate / Watch Demo.
  */
 export const TwvLandingPage: React.FC<TwvLandingPageProps> = ({
   hasCustomData,
@@ -700,7 +700,7 @@ npm run wrapped`;
                     <b>1 · Terminal</b>
                     <span>
                       Run the 3 lines above — it extracts your local logs into JSON and opens your
-                      17-card Wrapped in the browser.
+                      15-card Wrapped in the browser.
                     </span>
                   </li>
                   <li>
